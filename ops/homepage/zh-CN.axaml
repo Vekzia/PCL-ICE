@@ -1,0 +1,6 @@
+<StackPanel xmlns="https://github.com/avaloniaui" Margin="24" Spacing="14">
+  <TextBlock FontSize="28" FontWeight="Bold" Foreground="#168BE0" Text="PCL Ice Edition" />
+  <TextBlock TextWrapping="Wrap" Text="基于 PCL / PCL 社区版独立开发的第三方修改版。升级时请保留 IceData，帮助与反馈请使用本 Fork。" />
+  <TextBlock TextWrapping="Wrap" Text="Original PCL author: LTCat / 龙腾猫跃 · PCL Community" />
+  <TextBlock Text="https://github.com/Vekzia/PCL-ICE" />
+</StackPanel>

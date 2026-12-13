@@ -2,6 +2,7 @@ using System.Collections;
 using System.Globalization;
 using System.Text;
 using PCL.Core.App;
+using PCL.Core.App.Storage;
 using PCL.Core.App.Localization;
 using PCL.Core.IO;
 using PCL.Core.Utils;
@@ -48,7 +49,7 @@ public static class GameFolders
     public static void ApplySelectedFolder(string? value)
     {
         if (string.IsNullOrWhiteSpace(value)) return;
-        mcFolderSelected = value.Replace("$", LauncherPaths.UserDataRoot);
+        mcFolderSelected = PortablePathReference.Resolve(value.Replace("$", LauncherPaths.UserDataRoot));
     }
 
     private static void McFolderListLoadSub()
@@ -66,7 +67,8 @@ public static class GameFolders
             _SaveFolderConfig(cacheMcFolderList, fallbackFolder);
 
             foreach (var folder in cacheMcFolderList)
-                McFolderLauncherProfilesJsonCreate(folder.Location);
+                if (PortablePathReference.IsWithin(folder.Location, Paths.Layout.Root))
+                    McFolderLauncherProfilesJsonCreate(folder.Location);
             if (Config.Debug.AddRandomDelay)
                 Thread.Sleep(RandomUtils.NextInt(200, 2000));
 
@@ -92,8 +94,7 @@ public static class GameFolders
             if (string.IsNullOrEmpty(folder))
                 continue;
 
-            if (!folder.Contains('>')
-                || !folder.EndsWithF(Path.DirectorySeparatorChar.ToString()))
+            if (!folder.Contains('>'))
             {
                 LauncherUi.Interaction?.ShowHint(
                     Lang.Text("Select.Folder.Invalid", folder),
@@ -105,8 +106,10 @@ public static class GameFolders
             var path = folder.Split(">")[1];
             try
             {
+                path = PortablePathReference.Resolve(path);
                 _EnsureLauncherOwnedFolder(path);
-                Directories.EnsureWritable(path);
+                if (!Directory.Exists(path)) throw new DirectoryNotFoundException(path);
+                path = Path.TrimEndingDirectorySeparator(path) + Path.DirectorySeparatorChar;
                 cacheMcFolderList.Add(
                     new McFolder
                     {
@@ -170,7 +173,7 @@ public static class GameFolders
         }
         catch (Exception ex)
         {
-            LauncherCommon.Log(ex, "扫描 PCL CE 所在文件夹中是否有 MC 文件夹失败");
+            LauncherCommon.Log(ex, "扫描 PCL Ice Edition 所在文件夹中是否有 MC 文件夹失败");
         }
 
         var mojangPath = LauncherPaths.OfficialMinecraftDirectory;
@@ -225,7 +228,7 @@ public static class GameFolders
     {
         var config = cacheMcFolderList
             .Where(folder => !ReferenceEquals(folder, fallbackFolder))
-            .Select(folder => $"{folder.Name}>{folder.Location}")
+            .Select(folder => $"{folder.Name}>{PortablePathReference.Encode(folder.Location)}")
             .ToList();
         if (config.Count == 0)
             config.Add("");
@@ -264,7 +267,7 @@ public static class GameFolders
                       "profiles":  {
                           "PCL": {
                               "icon": "Grass",
-                              "name": "PCL CE",
+                              "name": "PCL Ice Edition",
                               "lastVersionId": "latest-release",
                               "type": "latest-release",
                               "lastUsed": "{{now.ToString("yyyy'-'MM'-'dd", CultureInfo.InvariantCulture)}}T{{now.ToString("HH':'mm':'ss", CultureInfo.InvariantCulture)}}.0000Z"

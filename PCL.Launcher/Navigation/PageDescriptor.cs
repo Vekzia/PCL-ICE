@@ -104,7 +104,6 @@ public sealed record MainTabDescriptor(
     public Func<bool>? IsVisible { get; init; }
 
     public static MainTab Normalize(MainTab tab) =>
-        PageCatalog.MainTabs.FirstOrDefault(item => item.Id == tab)?.IsVisible?.Invoke() == false
-            ? MainTab.Launch
-            : tab;
+        PageCatalog.MainTabs.FirstOrDefault(item => item.Id == tab) is { } descriptor
+            && descriptor.IsVisible?.Invoke() != false ? tab : MainTab.Launch;
 }

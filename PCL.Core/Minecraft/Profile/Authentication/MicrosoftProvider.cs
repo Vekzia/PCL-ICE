@@ -1,4 +1,5 @@
-﻿using System;
+using System;
+using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using PCL.Core.App;
@@ -6,70 +7,96 @@ using PCL.Core.App.Localization;
 using PCL.Core.IO.Net;
 using PCL.Core.Minecraft.IdentityModel;
 using PCL.Core.Minecraft.IdentityModel.OAuth;
-using PCL.Core.Minecraft.Profile.Authentication.Utils;
 using PCL.Core.Minecraft.Profile.Models;
 
 namespace PCL.Core.Minecraft.Profile.Authentication;
 
-/// <summary>
-/// Microsoft 消费者账号认证：按请求选择授权命令（刷新令牌、授权码 + PKCE 或设备代码）获取 OAuth 令牌，
-/// 再交由 <see cref="IMinecraftTokenExchanger" /> 兑换为 Minecraft 档案。
-/// </summary>
+/// <summary>Microsoft consumer OAuth and Minecraft credential exchange.</summary>
 public sealed class MicrosoftProvider(
     IOAuthClient client,
     Func<IAuthorizationCodeReceiver> receiverFactory,
-    IMinecraftTokenExchanger exchanger) : IAuthenticateProvider
+    IMinecraftTokenExchanger exchanger,
+    OAuthClientMetadata? metadata = null,
+    TokenImportService? validator = null) : IAuthenticateProvider
 {
-    private const string Authority = "https://login.microsoftonline.com/consumers/oauth2/v2.0/";
+    public const string Authority = "https://login.microsoftonline.com/consumers/oauth2/v2.0/";
     private static readonly string[] _Scopes = ["XboxLive.signin", "offline_access"];
 
-    /// <summary>使用内置 Client ID、回环回调与 Xbox 兑换链组装默认实例。</summary>
-    /// <exception cref="InvalidOperationException">未配置 MS_CLIENT_ID。</exception>
-    public static MicrosoftProvider Create()
+    public static OAuthClientMetadata Metadata(string clientId) => new()
     {
-        var clientId = Secrets.MSOAuthClientId;
-        if (string.IsNullOrWhiteSpace(clientId))
-            throw new InvalidOperationException("Microsoft OAuth client id is not configured.");
-        return new MicrosoftProvider(
-            new SimpleOAuthClient(new OAuthClientOptions
+        ClientId = clientId, Authority = Authority, Scopes = (string[])_Scopes.Clone()
+    };
+
+    public static IOAuthClient CreateOAuthClient(string clientId, Func<HttpClient>? getClient = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(clientId);
+        return new SimpleOAuthClient(new OAuthClientOptions
+        {
+            ClientId = clientId,
+            Meta = new EndpointMeta
             {
-                ClientId = clientId,
-                Meta = new EndpointMeta
-                {
-                    AuthorizeEndpoint = Authority + "authorize",
-                    DeviceEndpoint = Authority + "devicecode",
-                    TokenEndpoint = Authority + "token"
-                },
-                RedirectUri = string.Empty, // 由每次授权的回调通道提供
-                GetClient = () => NetworkService.GetClient(NetworkService.MicrosoftEntraId)
-            }),
+                AuthorizeEndpoint = Authority + "authorize", DeviceEndpoint = Authority + "devicecode", TokenEndpoint = Authority + "token"
+            },
+            RedirectUri = string.Empty,
+            GetClient = getClient ?? (() => NetworkService.GetClient(NetworkService.MicrosoftEntraId))
+        });
+    }
+
+    public static MicrosoftProvider Create(string? clientId = null)
+    {
+        clientId = string.IsNullOrWhiteSpace(clientId) ? Secrets.MSOAuthClientId : clientId;
+        if (string.IsNullOrWhiteSpace(clientId)) throw new InvalidOperationException("Microsoft OAuth client id is not configured.");
+        return new MicrosoftProvider(CreateOAuthClient(clientId),
             () => new LoopbackAuthorizationCodeReceiver(Lang.Text("Launch.Account.LoginDialog.BrowserCompleted")),
-            new XboxMinecraftTokenExchanger());
+            new XboxMinecraftTokenExchanger(), Metadata(clientId));
     }
 
     public async Task<AuthenticationResult> AuthenticateAsync(AuthenticationRequest request, CancellationToken token)
     {
         ArgumentNullException.ThrowIfNull(request);
-        var oauth = await _CreateCommand(request).ExecuteAsync(token).ConfigureAwait(false);
-        return await exchanger.ExchangeAsync(oauth, token).ConfigureAwait(false);
+        token.ThrowIfCancellationRequested();
+        var oauth = request.OAuthResult ?? await _CreateCommand(request).ExecuteAsync(token).ConfigureAwait(false);
+        oauth.EnsureSuccess();
+        var result = await exchanger.ExchangeAsync(oauth, token).ConfigureAwait(false);
+        var refresh = string.IsNullOrWhiteSpace(oauth.RefreshToken) ? request.RefreshToken ?? string.Empty : oauth.RefreshToken;
+        return result with
+        {
+            RefreshToken = refresh,
+            RefreshCapability = string.IsNullOrWhiteSpace(refresh) ? RefreshCapability.None : RefreshCapability.RefreshToken,
+            OAuthClientMetadata = metadata?.Copy() ?? (request.ClientId is { Length: > 0 } id ? Metadata(id) : null)
+        };
     }
 
-    public Task<AuthenticationResult> RefreshAsync(McProfile profile, CancellationToken token) =>
-        string.IsNullOrWhiteSpace(profile.RefreshToken)
-            ? throw new IdentityModelAuthenticationException("invalid_grant", "Microsoft refresh token is empty.")
-            : AuthenticateAsync(new AuthenticationRequest { RefreshToken = profile.RefreshToken }, token);
+    public async Task<AuthenticationResult> RefreshAsync(McProfile profile, CancellationToken token)
+    {
+        if (profile.EffectiveRefreshCapability != RefreshCapability.RefreshToken || string.IsNullOrWhiteSpace(profile.RefreshToken))
+            throw new IdentityModelAuthenticationException("reimport_required", "Import a new access token to sign in again.");
+        AuthenticationResult result;
+        try
+        {
+            var scopes = profile.OAuthClientMetadata?.Scopes is { Length: > 0 } savedScopes ? savedScopes : metadata?.Scopes ?? _Scopes;
+            var oauth = await new RefreshTokenCommand(client, profile.RefreshToken, scopes).ExecuteAsync(token).ConfigureAwait(false);
+            result = await AuthenticateAsync(new AuthenticationRequest { OAuthResult = oauth, RefreshToken = profile.RefreshToken }, token).ConfigureAwait(false);
+        }
+        catch (IdentityModelAuthenticationException ex) when (profile.CredentialOrigin == CredentialOrigin.ImportedMicrosoftRt && ex.Error == "invalid_grant")
+        {
+            throw new IdentityModelAuthenticationException("reimport_required", "The refresh token expired. Import a new token.");
+        }
+        return result with { CredentialOrigin = profile.CredentialOrigin, OAuthClientMetadata = profile.OAuthClientMetadata?.Copy() ?? result.OAuthClientMetadata };
+    }
 
-    public async Task<bool> ValidateAsync(McProfile profile, CancellationToken token) =>
-        !profile.IsExpired && !string.IsNullOrWhiteSpace(profile.AccessToken)
-        && await MojangUtils.CheckLicenseAsync(profile, token).ConfigureAwait(false);
+    public async Task<bool> ValidateAsync(McProfile profile, CancellationToken token)
+    {
+        if (profile.IsExpired || string.IsNullOrWhiteSpace(profile.AccessToken)) return false;
+        var result = await (validator ?? new TokenImportService()).ValidateMinecraftAccessTokenAsync(profile.AccessToken, token).ConfigureAwait(false);
+        return string.Equals(profile.Uuid, result.Uuid, StringComparison.OrdinalIgnoreCase);
+    }
 
-    /// <summary>有刷新令牌时静默刷新，否则按调用方提供的交互界面选择授权代码流或设备代码流。</summary>
     private IOAuthTokenCommand _CreateCommand(AuthenticationRequest request) => request switch
     {
-        { RefreshToken: { Length: > 0 } refreshToken } => new RefreshTokenCommand(client, refreshToken, _Scopes),
+        { RefreshToken: { Length: > 0 } refreshToken } => new RefreshTokenCommand(client, refreshToken, metadata?.Scopes ?? _Scopes),
         { AuthorizationPrompt: { } prompt } => new AuthorizationCodeCommand(client, receiverFactory, prompt, _Scopes),
         { DeviceCodeHandler: { } handler } => new DeviceCodeCommand(client, handler, _Scopes),
-        _ => throw new IdentityModelConfigurationException(
-            "Microsoft login requires a refresh token, an authorization prompt or a device code handler.")
+        _ => throw new IdentityModelConfigurationException("Microsoft login requires a refresh token, an authorization prompt or a device code handler.")
     };
 }

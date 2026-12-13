@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using PCL.Core.App;
 using PCL.Core.Logging;
 using PCL.Core.Utils.Exts;
@@ -26,8 +27,7 @@ public static class HttpSenderExtension
             if(addMetedata)
             {
                 request
-                    .WithHeader("User-Agent", $"PCL-Community/PCL2-CE/{Basics.VersionName} (pclc.cc)")
-                    .WithHeader("Referer", $"https://{Basics.VersionCode}.ce.open.pcl2.server/");
+                    .WithHeader("User-Agent", IceBrandProfile.Current.UserAgent);
             }
 
             var requestId = Guid.NewGuid().ToString();

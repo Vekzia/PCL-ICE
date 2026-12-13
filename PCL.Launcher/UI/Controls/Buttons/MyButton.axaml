@@ -2,7 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="PCL.UI.Controls.MyButton">
     <Border.Styles>
-        <StyleInclude Source="avares://PCL.Launcher/UI/Styles/Controls/MyButton.axaml" />
+        <StyleInclude Source="avares://PCL.Launcher.UI.Common/UI/Styles/Controls/MyButton.axaml" />
     </Border.Styles>
     <Grid>
         <Border x:Name="PanFore"

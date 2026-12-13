@@ -164,7 +164,7 @@ public class LogService : ILifecycleLogService
 
         _logger?.Enqueue(entry);
 
-        var plain = entry.Message;
+        var plain = CredentialRedactor.Redact(entry.Message);
         switch (actionLevel)
         {
             case <= ActionLevel.NormalLog:

@@ -1,9 +1,8 @@
+using PCL.Core.App.Branding;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Layout;
 using Avalonia.Markup.Xaml.MarkupExtensions;
-using Avalonia.VisualTree;
 using PCL.Core.App;
 using PCL.Core.App.Configuration;
 using PCL.Core.App.Localization;
@@ -19,7 +18,7 @@ using PCL.Core.Utils.Validate;
 using PCL.Navigation;
 using PCL.UI.Controls;
 using PCL.UI.Controls.Common;
-using PCL.Views.Pages.Launch;
+using PCL.Launcher.Contracts;
 using PCL.Views.Shell;
 
 namespace PCL.Views.Pages.Setup;
@@ -220,11 +219,11 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
         BtnMusicClear.Click += async (_, _) => await ClearMusicAsync();
         BtnCustomRefresh.Click += (_, _) =>
         {
-            PageLaunchRight.Current?.ForceRefresh();
+            PCL.Launcher.Contracts.ShellEvents.RequestRefresh();
             HintService.Show(Hints.Success(Lang.Text("Setup.Ui.Homepage.Refresh.Success")));
         };
         BtnCustomTutorial.Click += (_, _) =>
-            Basics.OpenPath("https://docs.pclc.cc/ce/customization/xaml-format");
+            Basics.OpenPath(EndpointCatalog.Current.CustomHomepageHelp.AbsoluteUri);
         BtnCustomFolder.Click += (_, _) => OpenFolder(Paths.Data);
 
         BuildHideGrid();
@@ -485,7 +484,7 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
             CustomEventService.SetEventData(
                 HintCustom,
                 type == 2
-                    ? "https://github.com/PCL-Community/PCL-CE/discussions"
+                    ? EndpointCatalog.Current.Discussions.AbsoluteUri
                     : "");
         }
 
@@ -494,19 +493,7 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
 
     private static void RefreshTitleBar()
     {
-        var window = Application.Current?.ApplicationLifetime is
-            IClassicDesktopStyleApplicationLifetime desktop
-            ? desktop.MainWindow
-            : null;
-        var titleBar = window?.GetVisualDescendants().OfType<TitleBar>().FirstOrDefault();
-        if (titleBar is null) return;
-        titleBar.RefreshTitleAppearance();
-        if (Config.Preference.WindowTitleType == LauncherTitleType.Image
-            && titleBar.FindControl<MyImage>("ImageTitleLogo") is { } image)
-        {
-            image.Source = null;
-            image.Source = LogoPath;
-        }
+        ShellEvents.RequestRefresh();
     }
 
     #endregion
@@ -993,11 +980,7 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
         {
             if (_reloading || check.Tag is not string tag) return;
             ConfigService.TrySetValue(tag, check.Checked == true);
-            PageSetupLeft.NotifyHiddenSettingChanged();
-            if (tag == "UiHiddenFunctionHidden")
-                RefreshFeatureHideState();
-            else
-                HiddenFeatureState.Notify();
+            HiddenFeatureState.Notify();
         };
         _hideChecks.Add(check);
         return check;

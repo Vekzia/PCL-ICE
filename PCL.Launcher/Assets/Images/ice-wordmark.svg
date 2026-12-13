@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="320" viewBox="0 0 1160 320" role="img" aria-labelledby="ice-wordmark-title ice-wordmark-description">
+  <title id="ice-wordmark-title">PCL Ice Edition</title>
+  <desc id="ice-wordmark-description">Faceted iceberg play mark beside geometric PCL ICE EDITION lettering.</desc>
+  <defs>
+    <linearGradient id="snow" x1="480" y1="170" x2="750" y2="470" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F1FFFF" />
+      <stop offset=".5" stop-color="#C3F1FF" />
+      <stop offset="1" stop-color="#60BDEC" />
+    </linearGradient>
+    <linearGradient id="left-face" x1="235" y1="390" x2="525" y2="785" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5FD5FF" />
+      <stop offset="1" stop-color="#1C80DA" />
+    </linearGradient>
+    <linearGradient id="right-face" x1="590" y1="400" x2="850" y2="740" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#43A9F6" />
+      <stop offset="1" stop-color="#1252B8" />
+    </linearGradient>
+    <linearGradient id="center-face" x1="475" y1="455" x2="650" y2="874" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#278FE2" />
+      <stop offset="1" stop-color="#124190" />
+    </linearGradient>
+    <linearGradient id="play-face" x1="420" y1="450" x2="640" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" />
+      <stop offset="1" stop-color="#DAF9FF" />
+    </linearGradient>
+  </defs>
+  <g transform="scale(.305)">
+    <g stroke-linejoin="round">
+      <path d="M176 506 470 171 643 342 702 289 848 506 684 706 518 858 286 700Z" fill="#66CFF8" stroke="#0C3A6A" stroke-opacity=".18" stroke-width="10" />
+      <path d="M176 506 470 171 407 380Z" fill="#8CE4FF" />
+      <path d="M470 171 643 342 702 289 848 506 643 460 532 374 407 380Z" fill="url(#snow)" />
+      <path d="M176 506 407 380 518 466 286 700Z" fill="url(#left-face)" />
+      <path d="M407 380 532 374 643 460 518 466Z" fill="#B2EDFF" />
+      <path d="M176 506 286 700 518 858 338 591Z" fill="#2B9ADE" />
+      <path d="M286 700 518 466 518 858Z" fill="#389FE7" />
+      <path d="M518 466 643 460 684 706 518 858Z" fill="url(#center-face)" />
+      <path d="M643 460 848 506 684 706Z" fill="url(#right-face)" />
+      <path d="M684 706 848 506 709 735 518 858Z" fill="#1764BC" />
+      <path d="M470 171 407 380 532 374Z" fill="#FBFFFF" />
+      <path d="M702 289 643 342 738 376Z" fill="#F3FCFF" />
+    </g>
+    <path d="M188 506H836" fill="none" stroke="#CEF5FF" stroke-opacity=".22" stroke-width="5" stroke-linecap="round" />
+    <path d="M470 171 407 380 518 466 518 858" fill="none" stroke="#E6FBFF" stroke-opacity=".35" stroke-width="4" stroke-linejoin="round" />
+    <path d="M441 453Q441 435 458 444L650 553Q665 562 650 571L458 680Q441 689 441 671Z" fill="#062750" fill-opacity=".24" transform="translate(0 14)" />
+    <path d="M441 453Q441 435 458 444L650 553Q665 562 650 571L458 680Q441 689 441 671Z" fill="url(#play-face)" />
+    <path d="m437 242-32 37" fill="none" stroke="#ECFBFF" stroke-opacity=".8" stroke-width="8" stroke-linecap="round" />
+  </g>
+  <g transform="translate(330 54) scale(0.5)" fill="#4281AD" fill-rule="evenodd">
+    <path d="M0 0H48Q78 0 78 30Q78 60 48 60H22V100H0Z M22 19V41H46Q56 41 56 30Q56 19 46 19Z" transform="translate(0 0)" />
+    <path d="M83 13 69 29Q59 18 43 18Q22 18 22 50Q22 82 43 82Q59 82 69 71L83 87Q67 102 43 102Q0 102 0 50Q0-2 43-2Q67-2 83 13Z" transform="translate(96 0)" />
+    <path d="M0 0H22V80H73V100H0Z" transform="translate(198 0)" />
+  </g>
+  <g transform="translate(330 128) scale(1.35)" fill="#1376D2" fill-rule="evenodd">
+    <path d="M0 0H24V100H0Z" transform="translate(0 0)" />
+    <path d="M83 13 69 29Q59 18 43 18Q22 18 22 50Q22 82 43 82Q59 82 69 71L83 87Q67 102 43 102Q0 102 0 50Q0-2 43-2Q67-2 83 13Z" transform="translate(40 0)" />
+    <path d="M0 0H75V19H22V40H68V59H22V81H75V100H0Z" transform="translate(140 0)" />
+  </g>
+  <g transform="translate(661 191) scale(0.72)" fill="#39739D" fill-rule="evenodd">
+    <path d="M0 0H75V19H22V40H68V59H22V81H75V100H0Z" transform="translate(0 0)" />
+    <path d="M0 0H39Q87 0 87 50Q87 100 39 100H0Z M22 20V80H37Q64 80 64 50Q64 20 37 20Z" transform="translate(87 0)" />
+    <path d="M0 0H24V100H0Z" transform="translate(186 0)" />
+    <path d="M0 0H84V20H53V100H31V20H0Z" transform="translate(222 0)" />
+    <path d="M0 0H24V100H0Z" transform="translate(318 0)" />
+    <path d="M45-2Q90-2 90 50Q90 102 45 102Q0 102 0 50Q0-2 45-2Z M45 20Q22 20 22 50Q22 80 45 80Q68 80 68 50Q68 20 45 20Z" transform="translate(354 0)" />
+    <path d="M0 0H23L66 63V0H88V100H65L22 36V100H0Z" transform="translate(456 0)" />
+  </g>
+</svg>

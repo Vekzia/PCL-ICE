@@ -6,7 +6,7 @@ using PCL.Navigation;
 namespace PCL.Views.Pages.Instance;
 
 /// <summary>实例设置各子页共用的取值、布局与提示辅助。</summary>
-internal static class InstancePageHelper
+public static class InstancePageHelper
 {
     public static McInstance? ResolveInstance(PageParameter? parameter)
     {

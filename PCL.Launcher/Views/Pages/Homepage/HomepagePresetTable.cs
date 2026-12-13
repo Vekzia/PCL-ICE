@@ -1,3 +1,6 @@
+using PCL.Core.App.Branding;
+using PCL.Core.App.Localization;
+
 namespace PCL.Views.Pages.Homepage;
 
 /// <summary>主页内容的来源类别。</summary>
@@ -75,7 +78,7 @@ public static class HomepagePresetTable
             8,
             "Setup.Ui.Homepage.Preset.GitHub",
             HomepageSourceKind.CustomXaml,
-            "https://ddf.pcl-community.org/Custom.xaml"),
+            EndpointCatalog.Current.Homepage(LocalizationService.CurrentLanguage.Code).AbsoluteUri),
         new(
             9,
             "Setup.Ui.Homepage.Preset.McUpdateSummary",
@@ -105,7 +108,7 @@ public static class HomepagePresetTable
             14,
             "Setup.Ui.Homepage.Preset.PclAnnouncement",
             HomepageSourceKind.CustomXaml,
-            "https://s3.pysio.online/pcl2-ce/apiv2/pages/announce.xaml"),
+            EndpointCatalog.Current.Homepage(LocalizationService.CurrentLanguage.Code).AbsoluteUri),
         new(15, "Setup.Ui.Homepage.Preset.McOfficialFeed", HomepageSourceKind.NewsFeed, null)
     ];
 
@@ -113,6 +116,8 @@ public static class HomepagePresetTable
 
     public static HomepagePreset? Find(int index)
     {
-        return index >= 0 && index < Presets.Length ? Presets[index] : null;
+        if (index < 0 || index >= Presets.Length) return null;
+        var preset = Presets[index];
+        return index is 8 or 14 ? preset with { Url = EndpointCatalog.Current.Homepage(LocalizationService.CurrentLanguage.Code).AbsoluteUri } : preset;
     }
 }

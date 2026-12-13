@@ -66,6 +66,7 @@ internal static class LogEntryFormatter
     /// </summary>
     public static void Append(StringBuilder builder, in LogEntry entry)
     {
+        var start = builder.Length;
         // Fixed width format so the column stays aligned for every entry.
         Span<char> timeBuffer = stackalloc char[12];
         if (entry.Time.TryFormat(timeBuffer, out var written, TimeFormat, CultureInfo.InvariantCulture))
@@ -99,6 +100,9 @@ internal static class LogEntryFormatter
 
         if (entry.Exception is not null)
             builder.Append('\n').Append(entry.Exception);
+        var redacted = CredentialRedactor.Redact(builder.ToString(start, builder.Length - start));
+        builder.Length = start;
+        builder.Append(redacted);
     }
 
     /// <summary>

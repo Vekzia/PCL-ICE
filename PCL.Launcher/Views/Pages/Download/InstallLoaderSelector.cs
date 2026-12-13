@@ -26,7 +26,7 @@ internal enum InstallLoaderKind
 }
 
 /// <summary>安装页当前选择的加载器与附属组件。</summary>
-internal sealed class InstallLoaderSelection
+public sealed class InstallLoaderSelection
 {
     public GameDownload.DlCleanroomListEntry? Cleanroom;
     public Comp.CompFile? FabricApi;
@@ -170,7 +170,7 @@ internal sealed class InstallLoaderSelection
 /// 可复用的加载器选择器：为下载安装页与实例修改页生成 11 张加载器卡， 负责版本过滤、兼容性提示、错误、清空与 Fabric API / OptiFabric
 /// 的自动选择。
 /// </summary>
-internal sealed class InstallLoaderSelector : IDisposable
+public sealed class InstallLoaderSelector : IDisposable
 {
     private static readonly (InstallLoaderKind Kind, string TitleKey)[] Definitions =
     [
@@ -412,7 +412,7 @@ internal sealed class InstallLoaderSelector : IDisposable
         return warnings;
     }
 
-    internal InstallLoaderWarningState GetWarningFlags()
+    public InstallLoaderWarningState GetWarningFlags()
     {
         var flags = new InstallLoaderWarningState
         {
@@ -514,7 +514,7 @@ internal sealed class InstallLoaderSelector : IDisposable
                 $"{LauncherPaths.ImageRoot}Blocks/Fabric.png",
             InstallLoaderKind.LabyMod => $"{LauncherPaths.ImageRoot}Blocks/LabyMod.png",
             InstallLoaderKind.OptiFine => $"{LauncherPaths.ImageRoot}Blocks/GrassPath.png",
-            InstallLoaderKind.OptiFabric => $"{LauncherPaths.ImageRoot}Blocks/OptiFabric.png",
+            InstallLoaderKind.OptiFabric => "avares://PCL.Launcher.Features.InstallUiSupport/Assets/Images/Blocks/OptiFabric.png",
             InstallLoaderKind.LiteLoader => $"{LauncherPaths.ImageRoot}Blocks/Egg.png",
             _ => null
         };
@@ -1228,7 +1228,7 @@ internal sealed class InstallLoaderSelector : IDisposable
                         CreateItemButton(
                             "lucide/save",
                             "Download.Version.SaveAs",
-                            () => PageDownloadLoaderPage.SaveOptiFine(entry)),
+                            () => LoaderInstallerActions.SaveOptiFine(entry)),
                         CreateChangelogButton(() => OpenWebsite(
                             $"https://optifine.net/changelog?f={entry.NameFile}"))
                     ];
@@ -1254,7 +1254,7 @@ internal sealed class InstallLoaderSelector : IDisposable
                     var saveButton = CreateItemButton(
                         "lucide/save",
                         "Download.Version.SaveInstaller",
-                        () => PageDownloadLoaderPage.SaveLiteLoader(entry));
+                        () => LoaderInstallerActions.SaveLiteLoader(entry));
                     item.Buttons = entry.IsLegacy
                         ?
                         [
@@ -1334,7 +1334,7 @@ internal sealed class InstallLoaderSelector : IDisposable
                         CreateItemButton(
                             "lucide/save",
                             "Download.Version.SaveAs",
-                            () => PageDownloadLoaderPage.SaveLabyMod(isSnapshot)),
+                            () => LoaderInstallerActions.SaveLabyMod(isSnapshot)),
                         CreateChangelogButton(() => OpenWebsite(
                             "https://www.labymod.net/zh_Hans/download"))
                     ];
@@ -1352,7 +1352,7 @@ internal sealed class InstallLoaderSelector : IDisposable
     {
         return kind switch
         {
-            InstallLoaderKind.OptiFabric => "Blocks/OptiFabric.png",
+            InstallLoaderKind.OptiFabric => "avares://PCL.Launcher.Features.InstallUiSupport/Assets/Images/Blocks/OptiFabric.png",
             _ => "Blocks/Fabric.png"
         };
     }
@@ -1457,7 +1457,7 @@ internal sealed class InstallLoaderSelector : IDisposable
             CreateItemButton(
                 "lucide/save",
                 "Download.Version.SaveAs",
-                () => PageDownloadLoaderPage.SaveForgelike(entry)),
+                () => LoaderInstallerActions.SaveForgelike(entry)),
             CreateChangelogButton(() => OpenWebsite(
                 $"https://files.minecraftforge.net/maven/net/minecraftforge/forge/{entry.Inherit}-{entry.VersionName}/forge-{entry.Inherit}-{entry.VersionName}-changelog.txt"))
         ];
@@ -1480,10 +1480,10 @@ internal sealed class InstallLoaderSelector : IDisposable
             CreateItemButton(
                 "lucide/save",
                 "Download.Version.SaveAs",
-                () => PageDownloadLoaderPage.SaveForgelikeEntry(entry)),
+                () => LoaderInstallerActions.SaveForgelikeEntry(entry)),
             CreateChangelogButton(() =>
             {
-                var url = PageDownloadLoaderPage.GetForgelikeChangelogUrl(entry);
+                var url = LoaderInstallerActions.GetForgelikeChangelogUrl(entry);
                 if (!string.IsNullOrEmpty(url))
                     OpenWebsite(url);
             })
@@ -1558,7 +1558,7 @@ internal sealed class InstallLoaderSelector : IDisposable
         {
             Height = 42d,
             Type = MyListItem.CheckType.Clickable,
-            Logo = $"{LauncherPaths.ImageRoot}{logo}",
+            Logo = logo.StartsWith("avares://", StringComparison.Ordinal) ? logo : $"{LauncherPaths.ImageRoot}{logo}",
             Tag = entry
         };
         LocalizedText.Bind(item, MyListItem.TitleProperty, titleFactory);
@@ -1860,7 +1860,7 @@ internal sealed class InstallLoaderSelector : IDisposable
         public TextBlock Info => Host.Info;
     }
 
-    internal sealed class InstallLoaderWarningState
+    public sealed class InstallLoaderWarningState
     {
         public bool FabricApi;
         public bool LegacyFabricApi;

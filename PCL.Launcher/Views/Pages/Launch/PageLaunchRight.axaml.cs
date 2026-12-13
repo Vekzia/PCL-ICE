@@ -14,7 +14,7 @@ using PCL.Core.UI.Dialogs;
 using PCL.Core.UI.Hints;
 using PCL.Navigation;
 using PCL.UI.Controls;
-using PCL.UI.Xaml;
+using PCL.Launcher.Contracts;
 using PCL.Views.Pages.Homepage;
 using PCL.Views.Shell;
 using PCL.Xaml;
@@ -26,7 +26,7 @@ namespace PCL.Views.Pages.Launch;
 /// 主页来源分为空白、内置“你知道吗”、Minecraft 信息流与运行时 XAML 主页四类； 运行时内容支持旧 WPF XAML 与 AXAML
 /// 两种格式，统一走预设、本地文件、URL、 缓存与 CustomLive.json 实时补丁流程。
 /// </summary>
-public partial class PageLaunchRight : MyPageRight, IRefreshable
+public partial class PageLaunchRight : MyPageRight, IRefreshable, IHomepagePresenter
 {
     private const string HomepageLivePatchFileName = "CustomLive.json";
     private const string HomepageLiveSupportFileName = "CustomLive.supported.json";
@@ -64,7 +64,6 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
     public PageLaunchRight()
     {
         InitializeComponent();
-        Current = this;
 
         _panBack = this.FindControl<MyScrollViewer>("PanBack")!;
         _panCustom = this.FindControl<StackPanel>("PanCustom")!;
@@ -75,7 +74,6 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
         _labLog = this.FindControl<TextBlock>("LabLog")!;
         PanScroll = _panBack;
 
-        FileDragHandler.CustomHomepageDropped += _ => ForceRefresh();
 
         _panHint.IsVisible = States.Hint.CEMessage;
         _labHint1.SetLocalizedValue(TextBlock.TextProperty, "Launch.Right.CommunityHint.Message");
@@ -88,6 +86,8 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
 
         Loaded += (_, _) =>
         {
+            FileDragHandler.CustomHomepageDropped -= OnCustomHomepageDropped;
+            FileDragHandler.CustomHomepageDropped += OnCustomHomepageDropped;
             LauncherCommon.ModeDebugChanged -= OnModeDebugChanged;
             LauncherCommon.ModeDebugChanged += OnModeDebugChanged;
             OnModeDebugChanged(LauncherCommon.ModeDebug);
@@ -99,11 +99,14 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
         Unloaded += (_, _) =>
         {
             LauncherCommon.ModeDebugChanged -= OnModeDebugChanged;
+            FileDragHandler.CustomHomepageDropped -= OnCustomHomepageDropped;
             DisposeHomepageLiveWatcher();
         };
     }
 
-    public static PageLaunchRight? Current { get; private set; }
+    private void OnCustomHomepageDropped(string _) => ForceRefresh();
+
+    public Control View => this;
 
     /// <inheritdoc />
     public void Refresh()
@@ -174,7 +177,7 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
             }
             catch (Exception ex)
             {
-                LogWrapper.Error(ex, "Launch", "加载 PCL CE 主页自定义信息失败");
+                LogWrapper.Error(ex, "Launch", "Failed to load PCL Ice Edition custom homepage information");
                 content = new HomepageContent
                 {
                     Kind = HomepageSourceKind.Blank,
@@ -355,7 +358,7 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
             return;
         }
 
-        var xaml = PageHelpDetailViewModel.ReplaceArguments(content.Xaml);
+        var xaml = MarkupFeatures.Renderer.ReplaceArguments(content.Xaml);
         if (!HomepageXamlFormatDetector.IsXaml(xaml))
         {
             LogWrapper.Error(
@@ -370,9 +373,9 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
         if (format == HomepageXamlFormat.Avalonia)
         {
             _lastWpfToastSource = null;
-            var avaloniaResult = HomepageAvaloniaRenderer.Render(xaml);
+            var avaloniaResult = MarkupFeatures.Renderer.RenderAvalonia(xaml);
             if (avaloniaResult.Error is { Length: > 0 }
-                || avaloniaResult.Root is null)
+                || avaloniaResult.Controls.Count == 0)
             {
                 var avaloniaError = avaloniaResult.Error ?? "未知渲染错误";
                 LogWrapper.Error(
@@ -387,12 +390,13 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
             }
 
             _panCustom.Children.Clear();
-            _panCustom.Children.Add(avaloniaResult.Root);
+            foreach (var control in avaloniaResult.Controls)
+                _panCustom.Children.Add(control);
             ApplyHomepageLivePatchesFromFile();
             return;
         }
 
-        var rendered = RuntimeXamlRenderer.RenderFragment(xaml, FindResource);
+        var rendered = MarkupFeatures.Renderer.RenderFragment(xaml, FindResource);
         if (!rendered.Success)
         {
             LogWrapper.Error(
@@ -436,7 +440,7 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
             Hints.Warning(Lang.Text("Launch.Homepage.WpfMigrationToast")));
     }
 
-    private static void ApplySanitizeHints(RuntimeXamlRenderResult result)
+    private static void ApplySanitizeHints(MarkupRenderResult result)
     {
         foreach (var warning in result.Warnings.Distinct(StringComparer.Ordinal))
             LauncherCommon.Log(
@@ -890,8 +894,8 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
 
     private void ReplacePanelChildren(Panel panel, string childrenXaml)
     {
-        var rendered = RuntimeXamlRenderer.RenderFragment(
-            PageHelpDetailViewModel.ReplaceArguments(childrenXaml),
+        var rendered = MarkupFeatures.Renderer.RenderFragment(
+            MarkupFeatures.Renderer.ReplaceArguments(childrenXaml),
             FindResource);
         if (!rendered.Success)
         {

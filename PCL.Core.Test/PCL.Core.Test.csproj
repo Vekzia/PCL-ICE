@@ -49,6 +49,8 @@
         <ProjectReference Include="..\PCL.Platform\PCL.Platform.csproj" />
         <ProjectReference Include="..\PCL.Launcher.Core\PCL.Launcher.Core.csproj" />
         <ProjectReference Include="..\PCL.Launcher\PCL.Launcher.csproj" />
+        <ProjectReference Include="../PCL.Launcher.Authoring/PCL.Launcher.Authoring.csproj" />
+        <ProjectReference Include="../PCL.Launcher.Features/*/*.csproj" />
     </ItemGroup>
     <ItemGroup>
         <EmbeddedResource Include="..\PCL.Launcher\Resources\metadata.json" Link="metadata.json">

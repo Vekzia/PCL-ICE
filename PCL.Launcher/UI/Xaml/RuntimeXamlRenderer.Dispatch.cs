@@ -1,3 +1,4 @@
+using PCL.Core.App.Localization;
 using System.Xml.Linq;
 using Avalonia.Controls;
 
@@ -93,7 +94,7 @@ public static partial class RuntimeXamlRenderer
             if (control is null
                 && !elementName.Contains('.')
                 && !IgnoredElementNames.Contains(elementName))
-                result.Warnings.Add($"不支持的元素：{elementName}");
+                result.Warnings.Add(Lang.Text("Homepage.Render.UnsupportedElement", elementName));
 
             return control is not null && _rejectedControls.Remove(control)
                 ? null

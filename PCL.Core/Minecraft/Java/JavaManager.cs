@@ -7,6 +7,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using PCL.Core.App;
+using PCL.Core.App.Storage;
 using PCL.Core.Logging;
 using PCL.Core.Minecraft.Java.Parser;
 using PCL.Core.Minecraft.Java.Scanner;
@@ -34,7 +35,7 @@ public class JavaManager(
             var items = _javaEntries
                 .Select(x => new JavaStorageItem
                 {
-                    Path = x.Value.Installation.JavaExePath,
+                    Path = PortablePathReference.Encode(x.Value.Installation.JavaExePath),
                     IsEnable = x.Value.IsEnabled,
                     Source = x.Value.Source
                 })
@@ -60,7 +61,7 @@ public class JavaManager(
 
             foreach (var item in items)
             {
-                var parserResult = _ParseInstallation(item.Path);
+                var parserResult = _ParseInstallation(PortablePathReference.Resolve(item.Path));
                 parserResult.IfSuccess(installation => itemsAdded.Add(
                     new JavaEntry
                     {

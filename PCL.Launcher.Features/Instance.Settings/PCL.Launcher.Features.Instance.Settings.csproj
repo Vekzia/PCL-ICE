@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IceFeatureId>instance.settings</IceFeatureId>
+    <IceFeatureEntryType>PCL.Launcher.Features.Instance.Settings.InstanceSettingsModule</IceFeatureEntryType>
+    <IceFeatureVersion>1.0.0</IceFeatureVersion>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PCL</RootNamespace>
+    <AssemblyName>PCL.Launcher.Features.Instance.Settings</AssemblyName>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Markup.Xaml.Loader" Version="12.2.1" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+    <ProjectReference Include="../../PCL.Launcher.Contracts/PCL.Launcher.Contracts.csproj" />
+    <ProjectReference Include="../../PCL.Launcher.UI.Common/PCL.Launcher.UI.Common.csproj" />
+    <ProjectReference Include="../../PCL.Launcher.Core/PCL.Launcher.Core.csproj" />
+    <ProjectReference Include="../../PCL.Core.SourceGenerators/PCL.Core.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../ResourceUiSupport/PCL.Launcher.Features.ResourceUiSupport.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../PCL.Launcher/GlobalUsings.cs" Link="GlobalUsings.cs" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Instance/PageInstanceOverall.cs" Link="Views/Pages/Instance/PageInstanceOverall.cs" />
+    <AvaloniaXaml Include="../../PCL.Launcher/Views/Pages/Instance/PageInstanceOverall.axaml" Link="Views/Pages/Instance/PageInstanceOverall.axaml" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Instance/PageInstanceSetup.cs" Link="Views/Pages/Instance/PageInstanceSetup.cs" />
+    <AvaloniaXaml Include="../../PCL.Launcher/Views/Pages/Instance/PageInstanceSetup.axaml" Link="Views/Pages/Instance/PageInstanceSetup.axaml" />
+    <Compile Include="../../PCL.Launcher/ViewModels/Instance/PageInstanceOverallViewModel.cs" Link="ViewModels/Instance/PageInstanceOverallViewModel.cs" />
+    <Compile Include="../../PCL.Launcher/ViewModels/Instance/PageInstanceSetupViewModel.cs" Link="ViewModels/Instance/PageInstanceSetupViewModel.cs" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Instance/InstanceVersionItem.cs" Link="Views/Pages/Instance/InstanceVersionItem.cs" />
+  </ItemGroup>
+</Project>

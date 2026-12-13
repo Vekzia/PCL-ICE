@@ -13,11 +13,11 @@ namespace PCL;
 internal sealed class CrashReportExporter
 {
     private const string ReportFolderName = "Report";
-    private static string LaunchScriptFileName => $"启动脚本{GameLaunch.LaunchScriptExtension}";
-    private const string RawOutputFileName = "游戏崩溃前的输出.log";
-    private const string LauncherLogFileName = "PCL CE 启动器日志.log";
-    private const string EnvironmentFileName = "环境与启动信息.txt";
-    private const string ModInfoFileName = "模组列表.txt";
+    private static string LaunchScriptFileName => Lang.Text("Crash.Report.File.LaunchScript", GameLaunch.LaunchScriptExtension);
+    private static string RawOutputFileName => Lang.Text("Crash.Report.File.RawOutput");
+    private static string LauncherLogFileName => Lang.Text("Crash.Report.File.LauncherLog");
+    private static string EnvironmentFileName => Lang.Text("Crash.Report.File.Environment");
+    private static string ModInfoFileName => Lang.Text("Crash.Report.File.ModList");
 
     public static void Export(
         CrashAnalysisContext context,

@@ -111,6 +111,8 @@ public static partial class GameLaunch
         if (SystemInfo.IsGBKEncoding || result.IsAscii())
             return result;
 
+        if (Paths.Layout.IsPortable) return Path.Combine(Paths.Temp, "natives", instance.Name);
+
         result = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             ".minecraft",

@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IceFeatureId>download.resources</IceFeatureId>
+    <IceFeatureEntryType>PCL.Launcher.Features.Download.Resources.DownloadResourcesModule</IceFeatureEntryType>
+    <IceFeatureVersion>1.0.0</IceFeatureVersion>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PCL</RootNamespace>
+    <AssemblyName>PCL.Launcher.Features.Download.Resources</AssemblyName>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Markup.Xaml.Loader" Version="12.2.1" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+    <ProjectReference Include="../../PCL.Launcher.Contracts/PCL.Launcher.Contracts.csproj" />
+    <ProjectReference Include="../../PCL.Launcher.UI.Common/PCL.Launcher.UI.Common.csproj" />
+    <ProjectReference Include="../../PCL.Launcher.Core/PCL.Launcher.Core.csproj" />
+    <ProjectReference Include="../../PCL.Core.SourceGenerators/PCL.Core.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../ResourceUiSupport/PCL.Launcher.Features.ResourceUiSupport.csproj" />
+    <ProjectReference Include="../InstallUiSupport/PCL.Launcher.Features.InstallUiSupport.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="../../PCL.Launcher/Assets/Images/Icons/A.png" Link="Assets/Images/Icons/A.png" IceFeatureExclusive="true" />
+    <AvaloniaResource Include="../../PCL.Launcher/Assets/Images/Icons/B.png" Link="Assets/Images/Icons/B.png" IceFeatureExclusive="true" />
+    <AvaloniaResource Include="../../PCL.Launcher/Assets/Images/Icons/R.png" Link="Assets/Images/Icons/R.png" IceFeatureExclusive="true" />
+    <Compile Include="../../PCL.Launcher/GlobalUsings.cs" Link="GlobalUsings.cs" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Download/Comp/PageComp.axaml.cs" Link="Views/Pages/Download/Comp/PageComp.axaml.cs" />
+    <AvaloniaXaml Include="../../PCL.Launcher/Views/Pages/Download/Comp/PageComp.axaml" Link="Views/Pages/Download/Comp/PageComp.axaml" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Download/Comp/PageDownloadCompDetail.axaml.cs" Link="Views/Pages/Download/Comp/PageDownloadCompDetail.axaml.cs" />
+    <AvaloniaXaml Include="../../PCL.Launcher/Views/Pages/Download/Comp/PageDownloadCompDetail.axaml" Link="Views/Pages/Download/Comp/PageDownloadCompDetail.axaml" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Download/CompDetailHost.cs" Link="Views/Pages/Download/CompDetailHost.cs" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Download/PageDownloadCompPage.cs" Link="Views/Pages/Download/PageDownloadCompPage.cs" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Download/PageDownloadCompFavorites.cs" Link="Views/Pages/Download/PageDownloadCompFavorites.cs" />
+    <AvaloniaXaml Include="../../PCL.Launcher/Views/Pages/Download/PageDownloadCompFavorites.axaml" Link="Views/Pages/Download/PageDownloadCompFavorites.axaml" />
+    <Compile Include="../../PCL.Launcher/ViewModels/Download/PageCompViewModel.cs" Link="ViewModels/Download/PageCompViewModel.cs" />
+    <Compile Include="../../PCL.Launcher/ViewModels/Download/PageDownloadCompDetailViewModel.cs" Link="ViewModels/Download/PageDownloadCompDetailViewModel.cs" />
+    <Compile Include="../../PCL.Launcher/ViewModels/Download/PageDownloadCompFavoritesViewModel.cs" Link="ViewModels/Download/PageDownloadCompFavoritesViewModel.cs" />
+  </ItemGroup>
+</Project>

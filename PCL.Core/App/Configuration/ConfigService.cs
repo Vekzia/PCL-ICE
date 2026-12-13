@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
@@ -10,6 +10,7 @@ using PCL.Core.App.IoC;
 using PCL.Core.App.Localization;
 using PCL.Core.Logging;
 using PCL.Core.Utils.Exts;
+using PCL.Core.Utils.Secret;
 
 namespace PCL.Core.App.Configuration;
 
@@ -24,6 +25,25 @@ public sealed partial class ConfigService
 
     /// <summary>配置键的集合。</summary>
     public static IReadOnlySet<string> KeySet => _KeySet;
+
+    private static readonly Lock _catalogLock = new();
+
+    /// <summary>Configuration metadata can be validated before any writable provider is opened.</summary>
+    public static IReadOnlyList<ConfigItem> GetDeclaredItems()
+    {
+        EnsureDeclaredItems();
+        return _Items.Values.ToArray();
+    }
+
+    private static void EnsureDeclaredItems()
+    {
+        lock (_catalogLock)
+        {
+            if (_isConfigItemsInitialized) return;
+            _InitializeConfigItems();
+            _isConfigItemsInitialized = true;
+        }
+    }
 
     /// <summary>全局配置文件的版本号。</summary>
     [ConfigItem<int>("FileVersion", 1)]
@@ -146,7 +166,7 @@ public sealed partial class ConfigService
         var shared = _CreateProvider(
             () =>
             {
-                if (!File.Exists(SharedConfigPath))
+                if (!Paths.Layout.IsPortable && !File.Exists(SharedConfigPath))
                 {
                     string[] oldPaths =
                     [
@@ -164,11 +184,11 @@ public sealed partial class ConfigService
                             }));
                 }
 
-                return new FileConfigStorage(new JsonFileProvider(SharedConfigPath));
+                return new FileConfigStorage(new JsonFileProvider(SharedConfigPath)) { PolicySource = ConfigSource.Shared };
             },
             SharedConfigPath);
         _sharedConfigProvider = shared;
-        _sharedEncryptedConfigProvider = new EncryptedFileConfigStorage(shared);
+        _sharedEncryptedConfigProvider = new EncryptedFileConfigStorage(shared) { PolicySource = ConfigSource.SharedEncrypt };
         _localConfigProvider = _CreateProvider(
             () =>
             {
@@ -183,9 +203,9 @@ public sealed partial class ConfigService
                                 OnMigration = CatIniMigration
                             }
                         ]);
-                return new FileConfigStorage(new YamlFileProvider(LocalConfigPath));
+                return new FileConfigStorage(new YamlFileProvider(LocalConfigPath)) { PolicySource = ConfigSource.Local };
             },
-            LocalConfigPath);
+            LocalConfigPath, ConfigSource.Local);
         _instanceConfigProvider = new DynamicCacheConfigStorage
         {
             StorageFactory = argument =>
@@ -207,9 +227,9 @@ public sealed partial class ConfigService
                                         OnMigration = CatIniMigration
                                     }
                                 ]);
-                        return new FileConfigStorage(new YamlFileProvider(configPath));
+                        return new FileConfigStorage(new YamlFileProvider(configPath)) { PolicySource = ConfigSource.GameInstance };
                     },
-                    configPath);
+                    configPath, ConfigSource.GameInstance);
             }
         };
 
@@ -236,7 +256,7 @@ public sealed partial class ConfigService
         }
     }
 
-    private static ConfigStorage _CreateProvider(Func<ConfigStorage> factory, string path)
+    private static ConfigStorage _CreateProvider(Func<ConfigStorage> factory, string path, ConfigSource source = ConfigSource.Shared)
     {
         Exception? lastError = null;
         for (var attempt = 0; attempt < 3; attempt++)
@@ -251,7 +271,7 @@ public sealed partial class ConfigService
                     _ProviderInitFailures.Add((path, ex));
                 }
 
-                return new FileConfigStorage(new MemoryFileProvider(path));
+                return new FileConfigStorage(new MemoryFileProvider(path)) { PolicySource = source };
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException
                                        && attempt < 2)
@@ -270,7 +290,7 @@ public sealed partial class ConfigService
             lastError,
             "Config",
             Lang.Text("Config.Error.StorageFallback", path, lastError.Message));
-        return new FileConfigStorage(new MemoryFileProvider(path));
+        return new FileConfigStorage(new MemoryFileProvider(path)) { PolicySource = source };
     }
 
     private static void _ReportProviderFailures()
@@ -342,12 +362,15 @@ public sealed partial class ConfigService
         try
         {
             Context.Trace("Initializing config items...");
-            _InitializeConfigItems();
+            EnsureDeclaredItems();
             Context.Debug($"Finished initialize {_Items.Count} item(s)");
-            _isConfigItemsInitialized = true;
             Context.Trace("Initializing providers...");
             _InitializeProviders();
             _isProvidersInitialized = true;
+            CredentialVaultService.StateChanged += (_, _) =>
+            {
+                foreach (var item in _Items.Values.Where(item => item.Source == ConfigSource.SharedEncrypt)) item.InvalidateCache();
+            };
             _ReportProviderFailures();
             Context.Trace("Initializing observers...");
             _InitializeObservers();

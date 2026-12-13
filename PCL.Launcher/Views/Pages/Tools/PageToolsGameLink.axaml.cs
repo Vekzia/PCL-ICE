@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -18,9 +19,9 @@ namespace PCL.Views.Pages.Tools;
 /// </summary>
 public partial class PageToolsGameLink : MyPageRight
 {
-    private const string PrivacyUrl = "https://www.pclc.cc/privacy/personal-info-brief.html";
+    private static string PrivacyUrl => EndpointCatalog.Current.Privacy.AbsoluteUri;
     private const string TermsUrl = "https://account.naids.com/policy";
-    private const string ReportUrl = "https://qm.qq.com/q/zfml1KaPWS";
+    private static string ReportUrl => EndpointCatalog.Current.Issues.AbsoluteUri;
     private const string EasyTierUrl = "https://easytier.cn/";
     private const string PysioUrl = "https://pysio.online/";
 

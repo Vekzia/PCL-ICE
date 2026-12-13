@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using System;
 using System.Net;
 using System.Net.Http;
@@ -33,6 +34,8 @@ public class NaidUser
 public static class NatayarkProfileManager
 {
     private const string LogModule = "Link";
+    public static bool IsConfigured => !string.IsNullOrWhiteSpace(Secrets.NatayarkClientId)
+        && !string.IsNullOrWhiteSpace(Secrets.NatayarkClientSecret);
 
     private static Task? _getNaidData;
 
@@ -50,6 +53,7 @@ public static class NatayarkProfileManager
         bool isRetry = false,
         ushort port = 0)
     {
+        if (!IsConfigured) throw new InvalidOperationException(Lang.Text("Tools.GameLink.Natayark.NotConfigured"));
         if (_getNaidData is not null && !_getNaidData.IsCompleted)
         {
             await _getNaidData;
@@ -63,8 +67,8 @@ public static class NatayarkProfileManager
                 // 获取 AccessToken 和 RefreshToken
                 var requestData =
                     $"grant_type={(isRefresh ? "refresh_token" : "authorization_code")}"
-                    + $"&client_id={EnvironmentInterop.GetSecret("NAID_CLIENT_ID")}"
-                    + $"&client_secret={EnvironmentInterop.GetSecret("NAID_CLIENT_SECRET")}"
+                    + $"&client_id={Secrets.NatayarkClientId}"
+                    + $"&client_secret={Secrets.NatayarkClientSecret}"
                     + $"&{(isRefresh ? "refresh_token" : "code")}={token}"
                     + (isRefresh ? "" : $"&redirect_uri=http://localhost:{port}/callback");
 

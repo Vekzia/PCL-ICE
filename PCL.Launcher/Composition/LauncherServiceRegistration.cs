@@ -12,7 +12,6 @@ using PCL.Views.Pages.Instance;
 using PCL.Views.Pages.Launch;
 using PCL.Views.Pages.Log;
 using PCL.Views.Pages.Select;
-using PCL.Views.Pages.Setup;
 using PCL.Views.Pages.Speed;
 using PCL.Views.Pages.Tools;
 
@@ -64,24 +63,20 @@ public static class LauncherServiceRegistration
 
         // Host 的构造依赖。页面本身由 PageViewFactory 创建，不需要逐个注册。
         services.AddTransient<PageLaunchLeft>();
-        services.AddTransient<PageLaunchRight>();
+
         services.AddTransient<PageDownloadLeft>();
-        services.AddTransient<PageSetupLeft>();
         services.AddTransient<PageToolsLeft>();
         services.AddTransient<PageInstanceLeft>();
-        services.AddTransient<PageInstanceSavesLeft>();
         services.AddTransient<PageSelectLeft>();
         services.AddTransient<PageSelectRight>();
         services.AddTransient<PageSpeedLeft>();
         services.AddTransient<PageSpeedRight>();
         services.AddTransient<PageLogLeft>();
         services.AddTransient<PageLogRight>();
-        services.AddTransient<PageHelpDetail>();
-        services.AddTransient<PageDownloadCompDetail>();
-        services.AddTransient<PageSetupLeftViewModel>();
-        services.AddTransient<PageSetupJavaViewModel>();
+
         services.AddTransient<PageSelectRightViewModel>();
-        services.AddTransient<PageInstanceOverallViewModel>();
+
+        FeatureRuntime.Register(services);
 
         var provider = services.BuildServiceProvider(
             new ServiceProviderOptions

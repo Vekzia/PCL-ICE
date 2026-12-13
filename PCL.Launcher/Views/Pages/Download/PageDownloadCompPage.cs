@@ -3,7 +3,7 @@ using PCL.UI.Controls;
 
 namespace PCL.Views.Pages.Download;
 
-internal sealed class PageDownloadCompPage : MyPageRight, IPageView, IRefreshable
+internal sealed class PageDownloadCompPage : MyPageRight, IPageView, IRefreshable, PCL.Launcher.Contracts.IPreparePageNavigation
 {
     private readonly PageComp _comp;
     private CompSearchContext? _appliedContext;
@@ -84,10 +84,3 @@ internal sealed class PageDownloadCompPage : MyPageRight, IPageView, IRefreshabl
         }
     }
 }
-
-/// <summary>从实例页等处进入资源搜索页时携带的筛选上下文。</summary>
-/// <param name="TargetGameVersion">目标 Minecraft 版本；为空表示不限制。</param>
-/// <param name="TargetModLoader">目标模组加载器。</param>
-public sealed record CompSearchContext(
-    string? TargetGameVersion,
-    Comp.CompLoaderType TargetModLoader);

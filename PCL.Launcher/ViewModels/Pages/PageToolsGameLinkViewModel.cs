@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Globalization;
@@ -89,6 +90,7 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
 
     public async Task<bool> PrecheckAsync()
     {
+        if (!EndpointCatalog.Current.IsLinkConfigured) return false;
         if (!LobbyInfoProvider.IsLobbyAvailable)
         {
             HintService.Show(
@@ -397,6 +399,7 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
     }
 
     public string LoadTitle =>
+        !EndpointCatalog.Current.IsLinkConfigured ? Lang.Text("Tools.GameLink.Error.NotConfigured") :
         _initFailed
             ? Lang.Text("Tools.GameLink.Error.ConnectFailed")
             : LobbyService.CurrentState == LobbyState.Creating
@@ -445,6 +448,7 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
 
     private (string Text, double Opacity) GetAccountPresentation()
     {
+        if (!NatayarkProfileManager.IsConfigured) return (Lang.Text("Tools.GameLink.Natayark.NotConfigured"), 0.6d);
         if (_accountLoginPending)
             return (Lang.Text("Tools.GameLink.Natayark.BrowserContinue"), 0.6d);
 
@@ -526,6 +530,7 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
     /// <summary>页面重新进入或左栏刷新时调用。</summary>
     public void Reload()
     {
+        if (!EndpointCatalog.Current.IsLinkConfigured) { RefreshLayout(); return; }
         if (!Dispatcher.UIThread.CheckAccess())
         {
             Dispatcher.UIThread.Post(Reload);
@@ -568,6 +573,7 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
     /// <summary>初始化失败后点击加载卡片重试。</summary>
     public async Task RetryInitializeAsync()
     {
+        if (!EndpointCatalog.Current.IsLinkConfigured) { RefreshLayout(); return; }
         if (_initializing)
             return;
 
@@ -754,6 +760,19 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
             return;
         }
 
+        if (!EndpointCatalog.Current.IsLinkConfigured)
+        {
+            _initFailed = true;
+            _initErrorKey = "Tools.GameLink.Error.NotConfigured";
+            ShowLoader = true; ShowContent = false; IsLoadError = true;
+            ShowEula = false; ShowSelect = false; ShowFinish = false;
+            WorldListEnabled = false; CreateEnabled = false; JoinEnabled = false; InputPortEnabled = false;
+            AccountEnabled = false; NatTestEnabled = false;
+            LobbyInfoProvider.IsLobbyAvailable = false;
+            ETRelay.RelayList = [];
+            NotifyLayoutText(); NotifyAnnouncement(); NotifyAccountDisplay();
+            return;
+        }
         var state = LobbyService.CurrentState;
         var busy = state is LobbyState.Initializing
             or LobbyState.Creating
@@ -781,7 +800,7 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
             NotifyFinishInfo();
             EulaStopEnabled = Volatile.Read(ref _eulaBusy) == 0
                 && Volatile.Read(ref _operationBusy) == 0;
-            AccountEnabled = !_accountBusy && Volatile.Read(ref _accountActionBusy) == 0;
+            AccountEnabled = NatayarkProfileManager.IsConfigured && !_accountBusy && Volatile.Read(ref _accountActionBusy) == 0;
             NatTestEnabled = Volatile.Read(ref _natTestBusy) == 0;
             UpdateAccountDisplay();
             return;
@@ -823,7 +842,7 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
 
         EulaStopEnabled =
             Volatile.Read(ref _eulaBusy) == 0 && Volatile.Read(ref _operationBusy) == 0;
-        AccountEnabled = !_accountBusy && Volatile.Read(ref _accountActionBusy) == 0;
+        AccountEnabled = NatayarkProfileManager.IsConfigured && !_accountBusy && Volatile.Read(ref _accountActionBusy) == 0;
         NatTestEnabled = Volatile.Read(ref _natTestBusy) == 0;
         NotifyLayoutText();
         UpdateAccountDisplay();
@@ -934,6 +953,7 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
 
     private void BeginAnnouncementReload()
     {
+        if (!EndpointCatalog.Current.IsLinkConfigured) { RefreshLayout(); return; }
         var requestId = BeginAnnouncementRequest();
         Suspend();
 
@@ -1130,71 +1150,19 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
 
     private async Task<JsonObject> RequestAnnouncementAsync(int requestId)
     {
-        JsonObject? result = null;
         Exception? lastError = null;
-
-        foreach (var rawServer in Secrets.LinkServers)
+        foreach (var server in EndpointCatalog.Current.LinkServers)
         {
-            var server = rawServer.Trim().TrimEnd('/');
-            if (string.IsNullOrWhiteSpace(server))
-                continue;
-
+            if (!IsCurrentAnnouncementRequest(requestId)) throw new OperationCanceledException();
             try
             {
-                var cacheVersionText = await FetchStringAsync($"{server}/api/link/v2/cache.ini")
-                    .ConfigureAwait(false);
-                if (!int.TryParse(
-                        cacheVersionText.Trim(),
-                        NumberStyles.Integer,
-                        CultureInfo.InvariantCulture,
-                        out var cacheVersion))
-                    throw new InvalidDataException("联机大厅缓存版本号无效");
-
-                if (cacheVersion == States.Link.AnnounceCacheVer
-                    && !string.IsNullOrWhiteSpace(States.Link.AnnounceCache))
-                {
-                    result = ParseAnnouncementRoot(States.Link.AnnounceCache);
-                }
-                else
-                {
-                    var received = await FetchStringAsync($"{server}/api/link/v2/announce.json")
-                        .ConfigureAwait(false);
-                    var parsed = ParseAnnouncementRoot(received);
-                    if (!TryApplyCurrentAnnouncementRequest(
-                            requestId,
-                            () =>
-                            {
-                                States.Link.AnnounceCache = received;
-                                States.Link.AnnounceCacheVer = cacheVersion;
-                            }))
-                        throw new OperationCanceledException();
-
-                    result = parsed;
-                }
-
-                break;
+                var root = ParseAnnouncementRoot(await FetchStringAsync(server.AbsoluteUri.TrimEnd('/') + "/api/link/v2/announce.json").ConfigureAwait(false));
+                if (root["brandId"]?.ToString() != IceBrandProfile.Id) throw new InvalidDataException("Multiplayer announcement is not an Ice document.");
+                return root;
             }
-            catch (Exception ex)
-            {
-                lastError = ex;
-                LogWrapper.Warn(ex, "Link", $"从服务器 {server} 获取联机大厅公告失败");
-                if (!TryApplyCurrentAnnouncementRequest(
-                        requestId,
-                        () =>
-                        {
-                            States.Link.AnnounceCache = string.Empty;
-                            States.Link.AnnounceCacheVer = 0;
-                        }))
-                    throw new OperationCanceledException();
-            }
+            catch (Exception ex) when (ex is not OperationCanceledException) { lastError = ex; }
         }
-
-        if (result is not null)
-            return result;
-
-        throw new InvalidOperationException(
-            "无法从任何联机大厅服务器获取公告",
-            lastError);
+        throw new InvalidOperationException(Lang.Text("Tools.GameLink.Error.NotConfigured"), lastError);
     }
 
     private static async Task<string> FetchStringAsync(string url)
@@ -1225,7 +1193,9 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
             if (noticeNode is not JsonObject notice)
                 continue;
 
-            var content = notice["content"]?.ToString();
+            var localized = notice["content"] as JsonObject;
+        var language = LocalizationService.CurrentLanguage.Code.StartsWith("zh", StringComparison.OrdinalIgnoreCase) ? "zh-CN" : "en-US";
+        var content = localized?[language]?.ToString() ?? localized?["en-US"]?.ToString();
             if (string.IsNullOrWhiteSpace(content))
                 continue;
 
@@ -1322,6 +1292,7 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
 
     private async Task EnsureInitializedAsync()
     {
+        if (!EndpointCatalog.Current.IsLinkConfigured) { RefreshLayout(); return; }
         if (_initializing)
             return;
 
@@ -1364,6 +1335,7 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
 
     public async Task RefreshWorldsAsync()
     {
+        if (!EndpointCatalog.Current.IsLinkConfigured) { RefreshLayout(); return; }
         if (_refreshingWorlds)
             return;
 
@@ -1699,6 +1671,7 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
 
     private void EnsureAccountState()
     {
+        if (!EndpointCatalog.Current.IsLinkConfigured) { RefreshLayout(); return; }
         if (!Dispatcher.UIThread.CheckAccess())
         {
             Dispatcher.UIThread.Post(EnsureAccountState);
@@ -1748,6 +1721,7 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
 
     private async Task RefreshNaidProfileAsync()
     {
+        if (!EndpointCatalog.Current.IsLinkConfigured || !NatayarkProfileManager.IsConfigured) return;
         if (_accountBusy)
             return;
 
@@ -1811,6 +1785,7 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
 
     public async Task ToggleNatayarkAccountAsync()
     {
+        if (!EndpointCatalog.Current.IsLinkConfigured || !NatayarkProfileManager.IsConfigured) return;
         if (Interlocked.CompareExchange(ref _accountActionBusy, 1, 0) != 0)
             return;
 
@@ -1975,6 +1950,7 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
 
     public async Task RunNatTestAsync()
     {
+        if (!EndpointCatalog.Current.IsLinkConfigured) { RefreshLayout(); return; }
         if (Interlocked.CompareExchange(ref _natTestBusy, 1, 0) != 0)
             return;
 
@@ -2028,6 +2004,7 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
 
     private async Task DownloadEasyTierAsync()
     {
+        if (!EndpointCatalog.Current.IsLinkConfigured) { RefreshLayout(); return; }
         if (!await _easyTierDownloadLock.WaitAsync(0).ConfigureAwait(false))
         {
             HintService.Show(Hints.Info(Lang.Text("Link.Mod.EasyTierNotReady")));

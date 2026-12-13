@@ -219,7 +219,7 @@ public partial class MyLocalModItemViewModel : ViewModelBase
         Logo = entry.GetLogo();
         StateImage = entry.State == LocalComp.LocalCompFile.LocalFileStatus.Fine
             ? null
-            : $"{LauncherPaths.ImageRoot}Icons/{entry.State}.png";
+            : $"avares://PCL.Launcher.Features.ResourceUiSupport/Assets/Images/Icons/{entry.State}.png";
         IsStateImageVisible = entry.State != LocalComp.LocalCompFile.LocalFileStatus.Fine;
 
         IsEnabledButtonVisible = Host is not null

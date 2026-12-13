@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using System;
 using System.IO;
 using System.Net;
@@ -26,7 +27,7 @@ public sealed partial class TelemetryService
     private static void _InitSentry()
     {
         Context.Info("开始初始化 Sentry SDK");
-        var dsn = EnvironmentInterop.GetSecret("SENTRY_DSN");
+        var dsn = EndpointCatalog.Current.TelemetryDsn;
         if (dsn is null)
         {
             Context.Warn("未找到 Sentry DSN");
@@ -88,7 +89,7 @@ public sealed partial class TelemetryService
         // off.
         if (!SentrySdk.IsEnabled) return;
 
-        var sentryEvent = new SentryEvent(ex)
+        var sentryEvent = new SentryEvent(new Exception(ExceptionDetails.GetDebugDetails(ex)))
         {
             Level = level.RealLevel() switch
             {
@@ -104,7 +105,7 @@ public sealed partial class TelemetryService
         if (!string.IsNullOrWhiteSpace(plain))
             sentryEvent.Message = new SentryMessage
             {
-                Formatted = plain
+                Formatted = CredentialRedactor.Redact(plain)
             };
 
         SentrySdk.CaptureEvent(sentryEvent);
@@ -137,6 +138,11 @@ public sealed partial class TelemetryService
     private static async Task _StartAsync()
     {
         if (!Config.System.Telemetry) return;
+        if (!EndpointCatalog.Current.IsTelemetryConfigured)
+        {
+            Context.Info("PCL Ice Edition telemetry is not configured; no telemetry connection will be made.");
+            return;
+        }
         if (!await BuildProvenance.IsTrustedAsync().ConfigureAwait(false))
         {
             IsBuildUntrusted = true;

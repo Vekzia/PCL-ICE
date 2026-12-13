@@ -118,7 +118,7 @@ public class MyImage : Image
     ///     正在下载网络图片时显示的本地占位图，默认使用内置的 <c>NoIcon.png</c>。
     /// </summary>
     public string LoadingSource { get; set; } =
-        "avares://PCL.Launcher/Assets/Images/Icons/NoIcon.png";
+        "avares://PCL.Launcher.UI.Common/Assets/Images/Icons/NoIcon.png";
 
     public CornerRadius CornerRadius
     {

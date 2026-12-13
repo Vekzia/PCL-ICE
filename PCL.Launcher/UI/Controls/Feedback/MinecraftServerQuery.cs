@@ -16,7 +16,7 @@ namespace PCL.UI.Controls;
 public class MinecraftServerQuery : Grid
 {
     private const string BackgroundUri =
-        "avares://PCL.Launcher/Assets/Images/Backgrounds/server_bg.png";
+        "avares://PCL.Launcher.UI.Common/Assets/Images/Backgrounds/server_bg.png";
 
     private static readonly Bitmap? ServerBackground = LoadServerBackground();
     private readonly MyButton _btnServerQuery;

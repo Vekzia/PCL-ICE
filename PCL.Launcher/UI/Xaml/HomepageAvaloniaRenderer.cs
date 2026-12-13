@@ -1,3 +1,4 @@
+using PCL.Core.App.Localization;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Avalonia.Controls;
@@ -34,7 +35,7 @@ public static class HomepageAvaloniaRenderer
         if (string.IsNullOrWhiteSpace(xaml))
             return new HomepageAvaloniaRenderResult
             {
-                Error = "AXAML 内容为空"
+                Error = Lang.Text("Homepage.Render.EmptyContent")
             };
 
         var validation = AvaloniaXamlValidator.Validate(EnsurePclControlsNamespace(xaml));
@@ -53,7 +54,7 @@ public static class HomepageAvaloniaRenderer
             if (loaded is not Control root)
                 return new HomepageAvaloniaRenderResult
                 {
-                    Error = "AXAML 根节点不是可显示的控件"
+                    Error = Lang.Text("Homepage.Render.RootNotControl")
                 };
 
             return new HomepageAvaloniaRenderResult
@@ -76,7 +77,7 @@ public static class HomepageAvaloniaRenderer
             StripXmlDeclaration(xaml),
             LoadOptions.PreserveWhitespace);
         var root = document.Root
-            ?? throw new InvalidDataException("AXAML 根节点为空");
+            ?? throw new InvalidDataException(Lang.Text("Homepage.Render.EmptyRoot"));
 
         root.SetAttributeValue(XNamespace.Xmlns + PclNamespacePrefix, PclNamespace);
         root.SetAttributeValue(

@@ -1,22 +1,19 @@
-using PCL.Navigation.Catalog;
-
 namespace PCL.Navigation;
 
 /// <summary>页面目录：聚合功能模块的页面描述，不包含具体页面列表或页面创建 switch。</summary>
 public static class PageCatalog
 {
-    private static readonly Lazy<PageCatalogSnapshot> _snapshot = new(() =>
-        PageCatalogBuilder.Build(
-        [
-            new LaunchPageModule(),
-            new DownloadPageModule(),
-            new SetupPageModule(),
-            new ToolsPageModule(),
-            new InstancePageModule(),
-            new ShellPageModule()
-        ]));
+    private static PageCatalogSnapshot? _snapshot;
 
-    public static PageCatalogSnapshot Snapshot => _snapshot.Value;
+    public static void Initialize(PageCatalogSnapshot snapshot)
+    {
+        ArgumentNullException.ThrowIfNull(snapshot);
+        if (Interlocked.CompareExchange(ref _snapshot, snapshot, null) is not null)
+            throw new InvalidOperationException("Page catalog has already been initialized.");
+    }
+
+    public static PageCatalogSnapshot Snapshot => _snapshot
+        ?? throw new InvalidOperationException("Feature contributions must be registered before using navigation.");
 
     public static IReadOnlyList<PageDescriptor> Pages => Snapshot.Pages;
 

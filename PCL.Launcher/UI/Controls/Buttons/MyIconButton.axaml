@@ -3,7 +3,7 @@
         xmlns:svg="using:PCL.UI.Controls.SvgIcon"
         x:Class="PCL.UI.Controls.MyIconButton">
     <Border.Styles>
-        <StyleInclude Source="avares://PCL.Launcher/UI/Styles/Controls/MyIconButton.axaml" />
+        <StyleInclude Source="avares://PCL.Launcher.UI.Common/UI/Styles/Controls/MyIconButton.axaml" />
     </Border.Styles>
     <Grid>
         <Border x:Name="PanBack"

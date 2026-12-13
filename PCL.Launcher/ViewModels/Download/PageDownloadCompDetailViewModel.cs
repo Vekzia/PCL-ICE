@@ -797,7 +797,7 @@ public sealed class CompFileItemViewModel(
             Comp.CompFileStatus.Beta => "B.png",
             _ => "A.png"
         };
-        return $"{LauncherPaths.ImageRoot}Icons/{icon}";
+        return $"avares://PCL.Launcher.Features.Download.Resources/Assets/Images/Icons/{icon}";
     }
 
     private static string BuildInfo(Comp.CompFile file)

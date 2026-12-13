@@ -1,3 +1,4 @@
+using PCL.Core.Utils.Secret;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media.Imaging;
@@ -25,14 +26,30 @@ public partial class PageLoginProfile : LoginPageBase
         ViewModel.ProfilesUpdated += RebuildList;
         ViewModel.RefreshRequested += RequestRefresh;
         ViewModel.LoginTypeRequested += RequestLoginType;
+        AttachedToVisualTree += (_, _) =>
+        {
+            CredentialVaultService.StateChanged += OnVaultStateChanged;
+            _ = ViewModel.RefreshVaultStateAsync();
+        };
+        DetachedFromVisualTree += (_, _) =>
+        {
+            CredentialVaultService.StateChanged -= OnVaultStateChanged;
+            ViewModel.CancelReload();
+        };
     }
 
     public PageLoginProfileViewModel ViewModel { get; } = new();
 
     public override void Reload()
     {
-        _ = ViewModel.ReloadAsync();
+        _ = ViewModel.RefreshVaultStateAsync();
     }
+
+    private void OnVaultStateChanged(object? sender, EventArgs e) => Dispatcher.UIThread.Post(() =>
+    {
+        if (VisualRoot is null || ViewModel.IsReloading && CredentialVaultService.IsUnlocked) return;
+        _ = ViewModel.RefreshVaultStateAsync();
+    });
 
     private void RebuildList()
     {
@@ -86,7 +103,7 @@ public partial class PageLoginProfile : LoginPageBase
                     {
                         using var stream = isAsset ? AssetLoader.Open(new Uri(address)) : File.OpenRead(address);
                         using var skin = new Bitmap(stream);
-                        using var head = PageToolsTestViewModel.CreateHeadBitmap(skin, 64);
+                        using var head = PCL.UI.SkinHeadRenderer.CreateHeadBitmap(skin, 64);
                         head.Save(temp, PngBitmapEncoderOptions.Default);
                     });
             }

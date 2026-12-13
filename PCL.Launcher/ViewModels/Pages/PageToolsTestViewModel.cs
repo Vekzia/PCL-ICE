@@ -8,6 +8,7 @@ using Avalonia.Platform;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App;
+using PCL.Core.App.Branding;
 using PCL.Core.App.Localization;
 using PCL.Core.IO;
 using PCL.Core.Logging;
@@ -242,7 +243,7 @@ public partial class PageToolsTestViewModel : ViewModelBase
                 shortcutPath,
                 target,
                 workingDirectory: AppContext.BaseDirectory,
-                description: "PCL CE",
+                description: IceBrandProfile.Current.Name,
                 icon: ApplicationRuntime.Current.Platform.Capabilities.SupportsShortcutIcon
                     ? EnsureShortcutIcon()
                     : null);

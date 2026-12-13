@@ -374,7 +374,7 @@ internal sealed class PageDownloadLoaderPage : MyPageRight, IPageView, IRefresha
                     isStable
                         ? "Download.Version.Type.Stable"
                         : "Download.Version.Type.Preview"));
-            item.Click += (_, _) => _ = SaveInstallerAsync(
+            item.Click += (_, _) => _ = LoaderInstallerActions.SaveInstallerAsync(
                 [entry["url"]?.ToString() ?? ""],
                 Files.GetFileNameFromPath(entry["url"]?.ToString() ?? title),
                 isLegacy
@@ -402,69 +402,6 @@ internal sealed class PageDownloadLoaderPage : MyPageRight, IPageView, IRefresha
 
     #endregion
 
-    private static async Task SaveInstallerAsync(
-        IEnumerable<string> urls,
-        string fileName,
-        string? filterKey)
-    {
-        try
-        {
-            var urlList = urls.Where(url => !string.IsNullOrWhiteSpace(url)).Distinct().ToList();
-            if (urlList.Count == 0)
-            {
-                HintService.Show(Hints.Error(Lang.Text("Download.Error.OperationFailed")));
-                return;
-            }
-
-            var target = await SystemDialogs.SelectSaveFileAsync(
-                Lang.Text("Download.Version.SelectSaveLocation"),
-                fileName,
-                filterKey is null ? "*.jar|*.jar" : Lang.Text(filterKey));
-            if (string.IsNullOrEmpty(target))
-                return;
-
-            var loader = new Loading.LoaderCombo<string>(
-                Lang.Text("Minecraft.Download.Stage.DownloadMainFile"),
-                [
-                    new LoaderDownload(
-                        Lang.Text("Minecraft.Download.Stage.DownloadMainFile"),
-                        [new DownloadFile(urlList, target, new FileChecker(1024 * 64))])
-                    {
-                        ProgressWeight = 1d
-                    }
-                ])
-            {
-                OnStateChanged = instance => OnSaveStateChanged(instance)
-            };
-            loader.Start();
-            Loading.LoaderTaskbarAdd(loader);
-        }
-        catch (Exception ex)
-        {
-            LauncherCommon.Log(ex, "开始加载器安装器下载失败");
-            HintService.Show(Hints.Error(Lang.Text("Download.Error.OperationFailed")));
-        }
-    }
-
-    private static void OnSaveStateChanged(Loading.LoaderBase loader)
-    {
-        switch (loader.State)
-        {
-            case LoadState.Finished:
-                HintService.Show(
-                    Hints.Success($"{loader.name}{Lang.Text("Common.Status.Success")}"));
-                break;
-            case LoadState.Failed:
-                HintService.Show(
-                    Hints.Error(
-                        $"{loader.name}{Lang.Text("Common.Status.Failure")}{loader.Error?.Message}"));
-                break;
-            case LoadState.Aborted:
-                HintService.Show(
-                    Hints.Info($"{loader.name}{Lang.Text("Common.Status.Cancelled")}"));
-                break;
-        }
-    }
 
     #region LabyMod
 
@@ -515,7 +452,7 @@ internal sealed class PageDownloadLoaderPage : MyPageRight, IPageView, IRefresha
                 Theme = MyIconButton.Themes.Color
             };
             saveButton.SetLocalizedValue(ToolTip.TipProperty, "Download.Version.SaveAs");
-            saveButton.Click += (_, _) => SaveLabyMod(isSnapshot);
+            saveButton.Click += (_, _) => LoaderInstallerActions.SaveLabyMod(isSnapshot);
 
             var changelogButton = new MyIconButton
             {
@@ -529,22 +466,11 @@ internal sealed class PageDownloadLoaderPage : MyPageRight, IPageView, IRefresha
             changelogButton.Click += (_, _) =>
                 LauncherUi.Interaction?.OpenWebsite("https://www.labymod.net/zh_Hans/download");
             item.Buttons = [saveButton, changelogButton];
-            item.Click += (_, _) => SaveLabyMod(isSnapshot);
+            item.Click += (_, _) => LoaderInstallerActions.SaveLabyMod(isSnapshot);
             _panVersions.Children.Add(item);
         }
     }
 
-    internal static void SaveLabyMod(bool isSnapshot)
-    {
-        _ = SaveInstallerAsync(
-            [
-                isSnapshot
-                    ? "https://releases.labymod.net/api/v1/installer/snapshot/java"
-                    : "https://releases.labymod.net/api/v1/installer/production/java"
-            ],
-            isSnapshot ? "LabyMod4SnapshotInstaller.jar" : "LabyMod4ProductionInstaller.jar",
-            "Download.Version.Installer.LabyMod.Filter");
-    }
 
     #endregion
 
@@ -740,23 +666,10 @@ internal sealed class PageDownloadLoaderPage : MyPageRight, IPageView, IRefresha
         changelogButton.Click += (_, _) => LauncherUi.Interaction?.OpenWebsite(
             $"https://files.minecraftforge.net/maven/net/minecraftforge/forge/{entry.Inherit}-{entry.VersionName}/forge-{entry.Inherit}-{entry.VersionName}-changelog.txt");
         item.Buttons = [changelogButton];
-        item.Click += (_, _) => SaveForgelike(entry);
+        item.Click += (_, _) => LoaderInstallerActions.SaveForgelike(entry);
         target.Children.Add(item);
     }
 
-    internal static void SaveForgelike(GameDownload.DlForgeVersionEntry entry)
-    {
-        var inherit = entry.Inherit.Replace("-", "_");
-        var fileName =
-            $"{inherit}-{entry.FileVersion}/forge-{inherit}-{entry.FileVersion}-{entry.Category}.{entry.FileExtension}";
-        _ = SaveInstallerAsync(
-            [
-                $"https://bmclapi2.bangbang93.com/maven/net/minecraftforge/forge/{fileName}",
-                $"https://files.minecraftforge.net/maven/net/minecraftforge/forge/{fileName}"
-            ],
-            $"forge-{entry.Inherit}-{entry.FileVersion}-{entry.Category}.{entry.FileExtension}",
-            null);
-    }
 
     #endregion
 
@@ -929,48 +842,15 @@ internal sealed class PageDownloadLoaderPage : MyPageRight, IPageView, IRefresha
             "Download.Version.Changelog");
         changelogButton.Click += (_, _) =>
         {
-            var url = GetForgelikeChangelogUrl(entry);
+            var url = LoaderInstallerActions.GetForgelikeChangelogUrl(entry);
             if (!string.IsNullOrEmpty(url))
                 LauncherUi.Interaction?.OpenWebsite(url);
         };
         item.Buttons = [changelogButton];
-        item.Click += (_, _) => SaveForgelikeEntry(entry);
+        item.Click += (_, _) => LoaderInstallerActions.SaveForgelikeEntry(entry);
         target.Children.Add(item);
     }
 
-    internal static string GetForgelikeChangelogUrl(GameDownload.DlForgelikeEntry entry)
-    {
-        return entry switch
-        {
-            GameDownload.DlNeoForgeListEntry neo => $"{neo.UrlBase}-changelog.txt",
-            GameDownload.DlCleanroomListEntry cleanroom => $"{cleanroom.UrlBase}-changelog.txt",
-            _ => string.Empty
-        };
-    }
-
-    internal static void SaveForgelikeEntry(GameDownload.DlForgelikeEntry entry)
-    {
-        switch (entry)
-        {
-            case GameDownload.DlNeoForgeListEntry neo:
-                _ = SaveInstallerAsync(
-                    [
-                        $"{neo.UrlBase.Replace(
-                            "maven.neoforged.net/releases",
-                            "bmclapi2.bangbang93.com/maven")}-installer.jar",
-                        $"{neo.UrlBase}-installer.jar"
-                    ],
-                    $"neoforge-{neo.ApiName}-installer.jar",
-                    null);
-                break;
-            case GameDownload.DlCleanroomListEntry cleanroom:
-                _ = SaveInstallerAsync(
-                    [$"{cleanroom.UrlBase}-installer.jar"],
-                    $"cleanroom-{cleanroom.ApiName}-installer.jar",
-                    null);
-                break;
-        }
-    }
 
     #endregion
 
@@ -1105,23 +985,10 @@ internal sealed class PageDownloadLoaderPage : MyPageRight, IPageView, IRefresha
         changelogButton.Click += (_, _) => LauncherUi.Interaction?.OpenWebsite(
             $"https://optifine.net/changelog?f={entry.NameFile}");
         item.Buttons = [changelogButton];
-        item.Click += (_, _) => SaveOptiFine(entry);
+        item.Click += (_, _) => LoaderInstallerActions.SaveOptiFine(entry);
         target.Children.Add(item);
     }
 
-    internal static void SaveOptiFine(GameDownload.DlOptiFineListEntry entry)
-    {
-        var inherit = entry.Inherit ?? string.Empty;
-        var displayName = entry.DisplayName ?? string.Empty;
-        var bmclapiInherit = inherit is "1.8" or "1.9" ? $"{inherit}.0" : inherit;
-        var url = entry.IsPreview
-            ? $"https://bmclapi2.bangbang93.com/optifine/{bmclapiInherit}/HD_U_{displayName.Replace($"{inherit} ", "").Replace(" ", "/")}"
-            : $"https://bmclapi2.bangbang93.com/optifine/{bmclapiInherit}/HD_U/{displayName.Replace($"{inherit} ", "")}";
-        _ = SaveInstallerAsync(
-            [url, $"https://optifine.net/adloadx?f={entry.NameFile}"],
-            entry.NameFile ?? $"OptiFine-{displayName}.jar",
-            null);
-    }
 
     #endregion
 
@@ -1240,37 +1107,10 @@ internal sealed class PageDownloadLoaderPage : MyPageRight, IPageView, IRefresha
             item.Buttons = [listButton];
         }
 
-        item.Click += (_, _) => SaveLiteLoader(entry);
+        item.Click += (_, _) => LoaderInstallerActions.SaveLiteLoader(entry);
         target.Children.Add(item);
     }
 
-    internal static void SaveLiteLoader(GameDownload.DlLiteLoaderListEntry entry)
-    {
-        _ = SaveInstallerAsync(
-            GetLiteLoaderUrls(entry),
-            entry.FileName ?? "liteloader-installer.jar",
-            null);
-    }
-
-    private static string[] GetLiteLoaderUrls(GameDownload.DlLiteLoaderListEntry entry)
-    {
-        var inherit = entry.Inherit ?? "";
-        if (!entry.IsLegacy)
-            return
-            [
-                $"http://jenkins.liteloader.com/job/LiteLoaderInstaller%20{inherit}/lastSuccessfulBuild/artifact/{(inherit == "1.8" ? "ant/dist/" : "build/libs/")}{entry.FileName}"
-            ];
-        return inherit switch
-        {
-            "1.7.10" =>
-                ["https://dl.liteloader.com/redist/1.7.10/liteloader-installer-1.7.10-04.jar"],
-            "1.7.2" => ["https://dl.liteloader.com/redist/1.7.2/liteloader-installer-1.7.2-04.jar"],
-            "1.6.4" => ["https://dl.liteloader.com/redist/1.6.4/liteloader-installer-1.6.4-01.jar"],
-            "1.6.2" => ["https://dl.liteloader.com/redist/1.6.2/liteloader-installer-1.6.2-04.jar"],
-            "1.5.2" => ["https://dl.liteloader.com/redist/1.5.2/liteloader-installer-1.5.2-01.jar"],
-            _ => []
-        };
-    }
 
     #endregion
 }

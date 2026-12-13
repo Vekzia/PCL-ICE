@@ -98,7 +98,7 @@ public partial class PageSetupLauncherMisc : MyPageRight, ISetupResetPage
         RadioHttpProxyType1.Check += (_, _) => WriteProxyType(1);
         RadioHttpProxyType2.Check += (_, _) => WriteProxyType(2);
 
-        BtnApplyHttpProxy.Click += (_, _) => ViewModel.ApplyHttpProxy();
+        BtnApplyHttpProxy.Click += async (_, _) => await ViewModel.ApplyHttpProxyAsync();
         BtnSystemSettingExp.Click += (_, _) => ExportSettings();
         BtnSystemSettingImp.Click += async (_, _) => await ImportSettingsAsync();
         BtnSystemStopUsingPclCe.Click += async (_, _) => await StopUsingPclCeAsync();
@@ -290,7 +290,7 @@ public partial class PageSetupLauncherMisc : MyPageRight, ISetupResetPage
         {
             var savePath = await SystemDialogs.SelectSaveFileAsync(
                 Lang.Text("Setup.Misc.System.ExportSettings.SaveTitle"),
-                "PCL CE 全局配置.json",
+                Lang.Text("Setup.Misc.System.ExportSettings.FileName"),
                 Lang.Text("Setup.Misc.System.ExportSettings.Filter"),
                 Basics.ExecutableDirectory);
             if (string.IsNullOrWhiteSpace(savePath)) return;
@@ -385,7 +385,7 @@ public partial class PageSetupLauncherMisc : MyPageRight, ISetupResetPage
         {
             LauncherCommon.Log(
                 ex,
-                "停止使用 PCL CE 失败",
+                "Failed to remove PCL Ice Edition data",
                 LauncherLogLevel.Msgbox,
                 userSummary: Lang.Text("Setup.Error.OperationFailed"));
         }

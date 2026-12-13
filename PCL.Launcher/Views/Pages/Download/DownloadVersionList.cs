@@ -10,13 +10,13 @@ using PCL.UI.Controls;
 namespace PCL.Views.Pages.Download;
 
 /// <summary>版本条目的动作模式。</summary>
-internal enum DownloadVersionListMode
+public enum DownloadVersionListMode
 {
     Install,
     SaveOnly
 }
 
-internal static class DownloadVersionList
+public static class DownloadVersionList
 {
     private static readonly McVersionCategory[] CategoryOrder =
     [

@@ -158,7 +158,8 @@ public static class FeedbackUiService
                 Basics.OpenPath(logFolder);
             }
 
-            PageRouter.Navigate(PageIds.Setup, SubPageIds.SetupFeedback);
+            if (PageCatalog.FindSubPage(PageIds.Setup, SubPageIds.SetupFeedback) is not null)
+                PageRouter.Navigate(PageIds.Setup, SubPageIds.SetupFeedback);
         }
         catch (Exception ex)
         {

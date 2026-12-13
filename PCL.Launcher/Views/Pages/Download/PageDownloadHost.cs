@@ -32,8 +32,8 @@ public sealed class PageDownloadHost : IPageHost
         _left.InstallItemReselected += () =>
         {
             if (_rightPages.TryGetValue(SubPageIds.DownloadInstall, out var page)
-                && page is PageDownloadInstall install)
-                install.ExitSelectPage();
+                && page is PCL.Launcher.Contracts.IReselectablePage install)
+                install.OnReselected();
         };
     }
 
@@ -75,7 +75,7 @@ public sealed class PageDownloadHost : IPageHost
 
     private static void PrepareNavigation(Control page, PageParameter? parameter)
     {
-        if (page is PageDownloadCompPage compPage)
+        if (page is PCL.Launcher.Contracts.IPreparePageNavigation compPage)
             compPage.PrepareNavigation(parameter);
     }
 

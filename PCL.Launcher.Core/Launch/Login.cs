@@ -140,6 +140,11 @@ public static partial class GameLaunch
                 .GetAwaiter()
                 .GetResult();
         }
+        catch (IdentityModelAuthenticationException ex) when (ex.Error == "reimport_required")
+        {
+            LaunchUi.ShowMessageBox(Lang.Text("Launch.Account.Token.ReimportRequired"), Lang.Text("Launch.Account.Microsoft.LoginFailed.Title"));
+            throw new UserAlreadyNotifiedException(ex);
+        }
         catch (IdentityModelAuthenticationException ex)
             when (LoginProfile.HandleMicrosoftXstsError(ex)
                   || LoginProfile.HandleMicrosoftNotOwnedError(ex)

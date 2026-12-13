@@ -19,7 +19,7 @@ namespace PCL.UI.Controls;
 internal static class FeedbackTheme
 {
     private static readonly Uri StyleUri =
-        new("avares://PCL.Launcher/UI/Styles/Controls/Feedback.axaml", UriKind.Absolute);
+        new("avares://PCL.Launcher.UI.Common/UI/Styles/Controls/Feedback.axaml", UriKind.Absolute);
 
     private static bool _styleAttachFailed;
 

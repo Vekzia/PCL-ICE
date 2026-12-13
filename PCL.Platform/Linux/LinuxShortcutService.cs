@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using System.Diagnostics;
 using System.Runtime.Versioning;
 using System.Text;
@@ -49,7 +50,7 @@ public sealed class LinuxShortcutService : IShortcutService
             ?? Path.GetPathRoot(target) ?? Environment.CurrentDirectory
             : workingDirectory;
         var name = Path.GetFileNameWithoutExtension(shortcutPath);
-        if (string.IsNullOrWhiteSpace(name)) name = "PCL CE";
+        if (string.IsNullOrWhiteSpace(name)) name = IceBrandProfile.Current.Name;
 
         var content = LinuxDesktopEntryFile.Build(
             name,

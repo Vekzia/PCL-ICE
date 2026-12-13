@@ -1109,34 +1109,7 @@ public partial class PageInstanceCompResourceViewModel : ViewModelBase
         }
     }
 
-    public static void ShowUpdateLog(LocalComp.LocalCompFile entry)
-    {
-        try
-        {
-            if (entry.Comp is not null)
-            {
-                var isNumeric = long.TryParse(entry.Comp.Id, out _);
-                var url = isNumeric
-                    ? entry.ChangelogUrls.FirstOrDefault(item => item.Contains(
-                        "curseforge.com",
-                        StringComparison.OrdinalIgnoreCase))
-                    : entry.ChangelogUrls.FirstOrDefault(item => item.Contains(
-                        "modrinth.com",
-                        StringComparison.OrdinalIgnoreCase));
-                if (!string.IsNullOrEmpty(url))
-                {
-                    Basics.OpenPath(url);
-                    return;
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            LauncherCommon.Log(ex, "打开更新日志失败", LauncherLogLevel.Developer);
-        }
-
-        HintService.Show(Hints.Info(Lang.Text("Instance.Resource.Item.OpenChangelogFailed")));
-    }
+    public static void ShowUpdateLog(LocalComp.LocalCompFile entry) => PCL.Views.Pages.Instance.LocalCompPageSupport.ShowUpdateLog(entry);
 
     public Comp.CompProject? GetFavoriteProject()
     {
@@ -1385,7 +1358,7 @@ public partial class PageInstanceCompResourceViewModel : ViewModelBase
             var builder = new StringBuilder();
             if (isCsv)
                 builder.AppendLine(
-                    "文件名,资源名称,资源版本,此版本更新时间,Mod ID,对应平台工程 ID,文件大小（字节）,文件路径");
+                    Lang.Text("Instance.Resource.Export.CsvHeader"));
             foreach (var entry in Entries)
                 if (isCsv)
                 {

@@ -17,8 +17,8 @@ public static class UpdatePolicies
 
 public sealed class WindowsUpdatePolicy : IUpdatePolicy
 {
-    public bool SupportsInAppUpdate => true;
-    public string InstallButtonKey => "Setup.Update.Install";
+    public bool SupportsInAppUpdate => false;
+    public string InstallButtonKey => "Setup.Update.OpenDownload";
 }
 
 public sealed class ManualUpdatePolicy : IUpdatePolicy

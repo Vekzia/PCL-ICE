@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "brandId": "pcl-ice",
+  "repository": "Vekzia/PCL-ICE",
+  "releases": [
+    {
+      "channel": "beta",
+      "version": "0.1.0-beta.1",
+      "versionCode": 1,
+      "publishedAt": "2026-12-12T00:00:00Z",
+      "changelog": {
+        "en-US": "Illustrative catalog only. Replace every hash and size with generated release values.",
+        "zh-CN": "仅演示目录格式，请以实际发行包计算的哈希与大小替换。"
+      },
+      "assets": [
+        {
+          "flavor": "full",
+          "rid": "win-x64",
+          "runtime": "self-contained",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "url": "https://github.com/Vekzia/PCL-ICE/releases/download/v0.1.0/PCL-Ice-Edition-0.1.0-win-x64-full.zip",
+          "size": 1
+        },
+        {
+          "flavor": "full",
+          "rid": "win-arm64",
+          "runtime": "self-contained",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "url": "https://github.com/Vekzia/PCL-ICE/releases/download/v0.1.0/PCL-Ice-Edition-0.1.0-win-arm64-full.zip",
+          "size": 1
+        },
+        {
+          "flavor": "lite",
+          "rid": "win-x64",
+          "runtime": "framework-dependent",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "url": "https://github.com/Vekzia/PCL-ICE/releases/download/v0.1.0/PCL-Ice-Edition-0.1.0-win-x64-lite.zip",
+          "size": 1
+        },
+        {
+          "flavor": "lite",
+          "rid": "win-arm64",
+          "runtime": "framework-dependent",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "url": "https://github.com/Vekzia/PCL-ICE/releases/download/v0.1.0/PCL-Ice-Edition-0.1.0-win-arm64-lite.zip",
+          "size": 1
+        }
+      ]
+    }
+  ]
+}

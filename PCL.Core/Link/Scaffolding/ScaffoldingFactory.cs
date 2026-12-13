@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using PCL.Core.Link.Scaffolding.Client;
 using PCL.Core.Link.Scaffolding.Client.Models;
 using PCL.Core.Link.Scaffolding.EasyTier;
@@ -14,7 +15,7 @@ namespace PCL.Core.Link.Scaffolding;
 public static class ScaffoldingFactory
 {
     // Please update ScaffoldingServerContext.cs at the same time.
-    private static readonly string _LobbyVendor = $"PCL CE {Basics.VersionName}, EasyTier {EasyTierMetadata.CurrentEasyTierVer}";
+    private static readonly string _LobbyVendor = $"{IceBrandProfile.Current.Name} {Basics.VersionName}, EasyTier {EasyTierMetadata.CurrentEasyTierVer}";
     private const string HostIp = "10.114.51.41";
 
     /// <exception cref="ArgumentException">Invalid lobby code.</exception>

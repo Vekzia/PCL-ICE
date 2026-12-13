@@ -3,7 +3,7 @@
        x:Class="PCL.UI.Controls.MyTextButton"
        Focusable="False">
     <Label.Styles>
-        <StyleInclude Source="avares://PCL.Launcher/UI/Styles/Controls/MyTextButton.axaml" />
+        <StyleInclude Source="avares://PCL.Launcher.UI.Common/UI/Styles/Controls/MyTextButton.axaml" />
     </Label.Styles>
     <Grid>
         <TextBlock x:Name="LabText"

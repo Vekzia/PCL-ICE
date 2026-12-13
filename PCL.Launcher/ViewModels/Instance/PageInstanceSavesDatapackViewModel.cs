@@ -532,7 +532,7 @@ public partial class PageInstanceSavesDatapackViewModel : ViewModelBase
         {
             var datapacks = Path.Combine(SaveFolder, "datapacks");
             Directory.CreateDirectory(datapacks);
-            PageDownloadCompDetail.SetCachedFolder(Comp.CompType.DataPack, datapacks);
+            PCL.Navigation.ResourceSaveFolders.SetCachedFolder(Comp.CompType.DataPack, datapacks);
         }
 
         var instance = PageInstanceLeft.ResolveInstance();

@@ -161,9 +161,4 @@ public partial class PageHelpDetail : MyPageRight, IRefreshable
         }
     }
 
-    /// <summary>帮助内容：来源 JSON 路径、标题与正文 XAML 片段。</summary>
-    public sealed record HelpContent(
-        string SourcePath,
-        string Title,
-        string Xaml);
 }

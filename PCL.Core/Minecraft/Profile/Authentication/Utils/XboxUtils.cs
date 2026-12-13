@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Threading;
@@ -28,7 +28,7 @@ public static class XboxUtils
                 var error = JsonNode.Parse(content);
                 if (long.TryParse(error?["XErr"]?.ToString(), out var xErr))
                     throw new IdentityModelAuthenticationException($"xsts_{xErr}",
-                        error?["Message"]?.ToString() ?? $"XSTS authorization failed with XErr {xErr}.");
+                        $"XSTS authorization failed with XErr {xErr}.");
             }
             catch (JsonException)
             {

@@ -11,7 +11,7 @@ namespace PCL.UI.Controls.SvgIcon;
 /// <summary>
 /// 按名称渲染 SVG 图标：先按 <see cref="Icon" /> 与 <see cref="DefaultPack" /> 加载模型，再按
 /// <see cref="Stretch" /> 缩放绘制。 图标资源位于
-/// <c>avares://PCL.Launcher/Assets/IconPacks/{pack}/{name}.svg</c>。
+/// <c>avares://PCL.Launcher.UI.Common/Assets/IconPacks/{pack}/{name}.svg</c>。
 /// </summary>
 public class SvgIcon : Control
 {

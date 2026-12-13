@@ -16,7 +16,7 @@ namespace PCL.UI.Controls;
 internal static class ContainerTheme
 {
     private static readonly Uri StyleUri =
-        new("avares://PCL.Launcher/UI/Styles/Controls/Containers.axaml", UriKind.Absolute);
+        new("avares://PCL.Launcher.UI.Common/UI/Styles/Controls/Containers.axaml", UriKind.Absolute);
 
     private static bool _styleAttachFailed;
 

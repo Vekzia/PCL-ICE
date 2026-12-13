@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IceFeatureId>settings.about</IceFeatureId>
+    <IceFeatureEntryType>PCL.Launcher.Features.Settings.About.SettingsAboutModule</IceFeatureEntryType>
+    <IceFeatureVersion>1.0.0</IceFeatureVersion>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PCL</RootNamespace>
+    <AssemblyName>PCL.Launcher.Features.Settings.About</AssemblyName>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SettingsUiSupport/PCL.Launcher.Features.SettingsUiSupport.csproj" />
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Markup.Xaml.Loader" Version="12.2.1" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+    <ProjectReference Include="../../PCL.Launcher.Contracts/PCL.Launcher.Contracts.csproj" />
+    <ProjectReference Include="../../PCL.Launcher.UI.Common/PCL.Launcher.UI.Common.csproj" />
+    <ProjectReference Include="../../PCL.Launcher.Core/PCL.Launcher.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../PCL.Launcher/GlobalUsings.cs" Link="GlobalUsings.cs" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Setup/PageSetupAbout.axaml.cs" Link="Views/Pages/Setup/PageSetupAbout.axaml.cs" />
+    <Compile Include="../../PCL.Launcher/ViewModels/Setup/PageSetupAboutViewModel.cs" Link="ViewModels/Setup/PageSetupAboutViewModel.cs" />
+    <AvaloniaXaml Include="../../PCL.Launcher/Views/Pages/Setup/PageSetupAbout.axaml" Link="Views/Pages/Setup/PageSetupAbout.axaml" />
+  </ItemGroup>
+</Project>

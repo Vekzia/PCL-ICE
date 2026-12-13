@@ -19,16 +19,16 @@
     <sys:String x:Key="Application.Control.Loading.UnknownError">Unknown error</sys:String>
     <sys:String x:Key="Application.Control.MessageBox.Error.OperationFailed">A message dialogue operation failed. See the details below.</sys:String>
     <sys:String x:Key="Application.EnvironmentWarning.IKnow">I see</sys:String>
-    <sys:String x:Key="Application.EnvironmentWarning.Message">PCL CE detected environment issues on startup:&#xA;&#xA;{0}&#xA;&#xA;Some features may not work properly if these issues are not resolved...</sys:String>
-    <sys:String x:Key="Application.EnvironmentWarning.SocialSoftwareFolder">- PCL CE is running from a download folder of social apps such as QQ, WeChat, or TIM. Consider moving it elsewhere, otherwise game saves or settings may be lost.</sys:String>
-    <sys:String x:Key="Application.EnvironmentWarning.System32Bit">- The current system is 32-bit. PCL CE and newer versions of Minecraft no longer support it. It is strongly recommended to reinstall a 64-bit system before playing.</sys:String>
-    <sys:String x:Key="Application.EnvironmentWarning.TempFolder">- PCL CE is running from a temporary folder. Please extract PCL CE from the compressed file before using it, otherwise game saves or settings may be lost.</sys:String>
+    <sys:String x:Key="Application.EnvironmentWarning.Message">PCL Ice Edition detected environment issues on startup:&#xA;&#xA;{0}&#xA;&#xA;Some features may not work properly if these issues are not resolved...</sys:String>
+    <sys:String x:Key="Application.EnvironmentWarning.SocialSoftwareFolder">- PCL Ice Edition is running from a download folder of social apps such as QQ, WeChat, or TIM. Consider moving it elsewhere, otherwise game saves or settings may be lost.</sys:String>
+    <sys:String x:Key="Application.EnvironmentWarning.System32Bit">- The current system is 32-bit. PCL Ice Edition and newer versions of Minecraft no longer support it. It is strongly recommended to reinstall a 64-bit system before playing.</sys:String>
+    <sys:String x:Key="Application.EnvironmentWarning.TempFolder">- PCL Ice Edition is running from a temporary folder. Please extract PCL Ice Edition from the compressed file before using it, otherwise game saves or settings may be lost.</sys:String>
     <sys:String x:Key="Application.EnvironmentWarning.Title">Environment warning</sys:String>
     <sys:String x:Key="Application.EnvironmentWarning.WindowsVersion">- The Windows version does not meet the recommended requirement. Windows 10 21H2 or later is recommended. Consider upgrading Windows.</sys:String>
     <sys:String x:Key="Application.EnvironmentWarning.MacOsVersion">- The macOS version does not meet the recommended requirement. macOS 15 Sequoia or later is recommended. Consider upgrading macOS.</sys:String>
-    <sys:String x:Key="Application.InitializationError.Path">PCL CE path: {0}</sys:String>
+    <sys:String x:Key="Application.InitializationError.Path">PCL Ice Edition path: {0}</sys:String>
     <sys:String x:Key="Application.InitializationError.PathUnavailable">Unable to obtain</sys:String>
-    <sys:String x:Key="Application.InitializationError.Title">PCL CE initialisation error</sys:String>
+    <sys:String x:Key="Application.InitializationError.Title">PCL Ice Edition initialisation error</sys:String>
     <sys:String x:Key="Application.Loader.Error.OperationFailed">A task loading operation failed. See the details below.</sys:String>
 
     <!-- Common -->
@@ -62,13 +62,13 @@
 
     <!-- Main.Menu -->
 
-    <sys:String x:Key="Main.Menu.About">About PCL CE</sys:String>
+    <sys:String x:Key="Main.Menu.About">About PCL Ice Edition</sys:String>
     <sys:String x:Key="Main.Menu.CloseWindow">Close Window</sys:String>
     <sys:String x:Key="Main.Menu.Help">Help</sys:String>
-    <sys:String x:Key="Main.Menu.Hide">Hide PCL CE</sys:String>
+    <sys:String x:Key="Main.Menu.Hide">Hide PCL Ice Edition</sys:String>
     <sys:String x:Key="Main.Menu.HideOthers">Hide Others</sys:String>
     <sys:String x:Key="Main.Menu.Minimize">Minimise</sys:String>
-    <sys:String x:Key="Main.Menu.Quit">Quit PCL CE</sys:String>
+    <sys:String x:Key="Main.Menu.Quit">Quit PCL Ice Edition</sys:String>
     <sys:String x:Key="Main.Menu.Settings">Settings…</sys:String>
     <sys:String x:Key="Main.Menu.ShowAll">Show All</sys:String>
     <sys:String x:Key="Main.Menu.Window">Window</sys:String>
@@ -116,8 +116,8 @@
 
     <!-- Config -->
 
-    <sys:String x:Key="Config.Error.InvalidFormat.RecoveryMessage">Configuration initialisation failed during the {0} stage.&#xA;&#xA;The configuration file at {1} contains invalid data and was backed up to {2}.&#xA;To help prevent the problem from happening again, PCL CE tried to restore a previous version when one was available. If you changed the configuration file manually, fix the problem and replace the current file.&#xA;&#xA;If you are not sure what happened, you can ignore this message for now. After restarting PCL CE, the affected settings may return to their defaults, but normal use should not be affected.</sys:String>
-    <sys:String x:Key="Config.Error.LoadFailed.DebugMessage">Configuration initialisation failed during the {0} stage.&#xA;&#xA;The configuration system could not be initialised. Fix the problem and restart PCL CE.</sys:String>
+    <sys:String x:Key="Config.Error.InvalidFormat.RecoveryMessage">Configuration initialisation failed during the {0} stage.&#xA;&#xA;The configuration file at {1} contains invalid data and was backed up to {2}.&#xA;To help prevent the problem from happening again, PCL Ice Edition tried to restore a previous version when one was available. If you changed the configuration file manually, fix the problem and replace the current file.&#xA;&#xA;If you are not sure what happened, you can ignore this message for now. After restarting PCL Ice Edition, the affected settings may return to their defaults, but normal use should not be affected.</sys:String>
+    <sys:String x:Key="Config.Error.LoadFailed.DebugMessage">Configuration initialisation failed during the {0} stage.&#xA;&#xA;The configuration system could not be initialised. Fix the problem and restart PCL Ice Edition.</sys:String>
     <sys:String x:Key="Config.Error.LoadFailed.Message">The configuration system failed during the {0} stage.</sys:String>
     <sys:String x:Key="Config.Error.LoadFailed.Title">Configuration initialisation failed</sys:String>
     <sys:String x:Key="Config.Error.SaveFailed.Message">Could not save the configuration file.&#xA;&#xA;Path: {0}</sys:String>
@@ -181,7 +181,7 @@
     <sys:String x:Key="Crash.Reason.ModRequiresJava11">Some installed mods require Java 11 or later.</sys:String>
     <sys:String x:Key="Crash.Reason.MultipleForgeInInstanceJson">The instance JSON contains multiple Forge version arguments.</sys:String>
     <sys:String x:Key="Crash.Reason.NightConfigBug">Night Config encountered an error whilst reading configuration files.</sys:String>
-    <sys:String x:Key="Crash.Reason.NoAnalyzableFile">The game ran into a problem, but PCL CE could not find related log files to analyse.</sys:String>
+    <sys:String x:Key="Crash.Reason.NoAnalyzableFile">The game ran into a problem, but PCL Ice Edition could not find related log files to analyse.</sys:String>
     <sys:String x:Key="Crash.Reason.OldForgeNewJavaIncompatible">An old Forge version is incompatible with the selected Java version.</sys:String>
     <sys:String x:Key="Crash.Reason.OpenGl1282">A shader pack or resource pack may have triggered OpenGL error 1282.</sys:String>
     <sys:String x:Key="Crash.Reason.OptiFineForgeIncompatible">OptiFine may be incompatible with the current Forge or Minecraft version.</sys:String>
@@ -193,17 +193,17 @@
     <sys:String x:Key="Crash.Reason.SpecificBlock.Single">The block {0} may have caused the error.</sys:String>
     <sys:String x:Key="Crash.Reason.SpecificEntity.Multiple">Some entities in the world may have caused the error.</sys:String>
     <sys:String x:Key="Crash.Reason.SpecificEntity.Single">The entity {0} may have caused the error.</sys:String>
-    <sys:String x:Key="Crash.Reason.StackKeyword.Multiple">PCL CE found possibly related keywords in the error stack trace:&#xA;{0}</sys:String>
-    <sys:String x:Key="Crash.Reason.StackKeyword.Single">PCL CE found a possibly related keyword in the error stack trace: {0}</sys:String>
+    <sys:String x:Key="Crash.Reason.StackKeyword.Multiple">PCL Ice Edition found possibly related keywords in the error stack trace:&#xA;{0}</sys:String>
+    <sys:String x:Key="Crash.Reason.StackKeyword.Single">PCL Ice Edition found a possibly related keyword in the error stack trace: {0}</sys:String>
     <sys:String x:Key="Crash.Reason.SuspectedMod.Multiple">The crash report suspects that the following mods caused the error:&#xA;{0}</sys:String>
     <sys:String x:Key="Crash.Reason.SuspectedMod.Single">The crash report suspects that the mod {0} caused the error.</sys:String>
     <sys:String x:Key="Crash.Reason.TooManyModsIdLimit">Too many mods are installed, exceeding the ID limit of an older Minecraft version.</sys:String>
-    <sys:String x:Key="Crash.Reason.Unknown.Auto">PCL CE could not determine the exact cause of the crash.</sys:String>
-    <sys:String x:Key="Crash.Reason.Unknown.Manual">PCL CE could not determine the cause of this error.</sys:String>
-    <sys:String x:Key="Crash.Reason.UnknownFinding">PCL CE detected an error cause without details: {0}</sys:String>
+    <sys:String x:Key="Crash.Reason.Unknown.Auto">PCL Ice Edition could not determine the exact cause of the crash.</sys:String>
+    <sys:String x:Key="Crash.Reason.Unknown.Manual">PCL Ice Edition could not determine the cause of this error.</sys:String>
+    <sys:String x:Key="Crash.Reason.UnknownFinding">PCL Ice Edition detected an error cause without details: {0}</sys:String>
     <sys:String x:Key="Crash.Reason.UsingJdk">The game may be using a JDK, or the selected Java version may be too new.</sys:String>
     <sys:String x:Key="Crash.Reason.UsingOpenJ9">The OpenJ9 Java runtime may be incompatible with the game, mods, or loader.</sys:String>
-    <sys:String x:Key="Crash.Reason.VeryShortOutput">The game output is too short for PCL CE to analyse. Raw output:&#xA;{0}</sys:String>
+    <sys:String x:Key="Crash.Reason.VeryShortOutput">The game output is too short for PCL Ice Edition to analyse. Raw output:&#xA;{0}</sys:String>
     <sys:String x:Key="Crash.Reason.X86JavaMemoryLimit.OnX64Os">The selected 32-bit Java runtime cannot allocate enough memory for the game.</sys:String>
     <sys:String x:Key="Crash.Reason.X86JavaMemoryLimit.OnX86Os">The 32-bit operating system cannot provide enough memory for the game.</sys:String>
 
@@ -221,7 +221,7 @@
     <sys:String x:Key="Crash.Report.Environment.Gpu">GPU {0}: {1} ({2} MiB, {3})</sys:String>
     <sys:String x:Key="Crash.Report.Environment.InstanceSection">- Instance information -</sys:String>
     <sys:String x:Key="Crash.Report.Environment.LauncherId">Identification code: {0}</sys:String>
-    <sys:String x:Key="Crash.Report.Environment.LauncherVersion">PCL CE version: {0}</sys:String>
+    <sys:String x:Key="Crash.Report.Environment.LauncherVersion">PCL Ice Edition version: {0}</sys:String>
     <sys:String x:Key="Crash.Report.Environment.Log4j2NoLookups">Log4j2 NoLookups：{0}</sys:String>
     <sys:String x:Key="Crash.Report.Environment.MemoryAllocation">Memory allocation (allocated memory / installed physical memory): {0} / {1} GiB ({2} MiB)</sys:String>
     <sys:String x:Key="Crash.Report.Environment.MinecraftFolder">Minecraft folder: {0}</sys:String>
@@ -245,12 +245,12 @@
     <sys:String x:Key="Crash.Suggestion.FileOrContentValidationFailed">Delete the game and related mods, then download them again.</sys:String>
     <sys:String x:Key="Crash.Suggestion.FollowLoaderInstructions">Follow the loader messages above or in the crash report to resolve the problem.</sys:String>
     <sys:String x:Key="Crash.Suggestion.GraphicsDriver.Generic">Try updating or rolling back the graphics driver. If needed, switch to an older Java version.</sys:String>
-    <sys:String x:Key="Crash.Suggestion.GraphicsDriver.IntelOrIntegrated">If the device has a dedicated GPU, use it to launch PCL CE and Minecraft. You can also update or roll back the graphics driver.</sys:String>
+    <sys:String x:Key="Crash.Suggestion.GraphicsDriver.IntelOrIntegrated">If the device has a dedicated GPU, use it to launch PCL Ice Edition and Minecraft. You can also update or roll back the graphics driver.</sys:String>
     <sys:String x:Key="Crash.Suggestion.IncompleteForgeInstallation">Reset or reinstall Forge in instance settings. Do not delete the libraries folder when packaging an instance.</sys:String>
     <sys:String x:Key="Crash.Suggestion.InvalidModFileName">Remove or rename the affected mod file so that its name contains only English letters, numbers, hyphens, underscores, and periods.</sys:String>
     <sys:String x:Key="Crash.Suggestion.JavaIncompatible">Choose a suitable Java version in launch settings based on the Minecraft version and mod requirements.</sys:String>
     <sys:String x:Key="Crash.Suggestion.JavaTooNew">Switch to an older Java version in launch settings and try again.</sys:String>
-    <sys:String x:Key="Crash.Suggestion.LauncherOutdated">You are using an outdated version of PCL CE. Updating PCL CE may resolve this problem: Settings → Launcher → Check updates.</sys:String>
+    <sys:String x:Key="Crash.Suggestion.LauncherOutdated">You are using an outdated version of PCL Ice Edition. Updating PCL Ice Edition may resolve this problem: Settings → Launcher → Check updates.</sys:String>
     <sys:String x:Key="Crash.Suggestion.MissingMixinBootstrap">Check that MixinBootstrap, the mod loader, and related dependencies are installed correctly.</sys:String>
     <sys:String x:Key="Crash.Suggestion.ModConfigCrash">Try deleting this mod's configuration file and launch again. If needed, update or disable the mod.</sys:String>
     <sys:String x:Key="Crash.Suggestion.ModLoaderIncompatible">Open instance settings and adjust or reinstall the mod loader version.</sys:String>
@@ -781,12 +781,12 @@
     <!-- Event -->
 
     <sys:String x:Key="Event.Download.Confirm">About to download from this URL:&#xA;{0}</sys:String>
-    <sys:String x:Key="Event.Error.DownloadUrlRequired">EventData must be a URL starting with http:// or https://.&#xA;PCL CE does not support other download protocols.</sys:String>
+    <sys:String x:Key="Event.Error.DownloadUrlRequired">EventData must be a URL starting with http:// or https://.&#xA;PCL Ice Edition does not support other download protocols.</sys:String>
     <sys:String x:Key="Event.Error.ExecutionFailed">Event execution failed ({0}, {1})</sys:String>
     <sys:String x:Key="Event.Error.FileNotFound">Local file not found for EventData: {0}</sys:String>
     <sys:String x:Key="Event.Error.MissingArgs">EventType {0} requires at least 2 parametres separated by |, e.g. {1}</sys:String>
     <sys:String x:Key="Event.Error.Title">Event execution failed</sys:String>
-    <sys:String x:Key="Event.Error.UnknownType">Unknown event type: {0}&#xA;Please check if the EventType is correct, or if PCL CE is up to date.</sys:String>
+    <sys:String x:Key="Event.Error.UnknownType">Unknown event type: {0}&#xA;Please check if the EventType is correct, or if PCL Ice Edition is up to date.</sys:String>
     <sys:String x:Key="Event.Error.UrlRequired">EventData must be a URL.&#xA;If you want to launch a programme, change EventType to OpenFile.</sys:String>
     <sys:String x:Key="Event.LaunchGame.SelectVersion">Please select a Minecraft instance first!</sys:String>
     <sys:String x:Key="Event.LaunchGame.Starting">Starting {0}...</sys:String>
@@ -810,7 +810,7 @@
     <sys:String x:Key="Instance.Install.Action.StartReset">Reset</sys:String>
     <sys:String x:Key="Instance.Install.Error.OperationFailed">An instance installation operation failed. See the details below.</sys:String>
     <sys:String x:Key="Instance.Install.NoExtraInstall">No extra installation</sys:String>
-    <sys:String x:Key="Instance.Install.Reset.Message">You are resetting the current instance.&#xA;PCL CE will re-download the files required for this instance from the internet and reinstall mod loaders (if any).&#xA;This operation will not lose your saves, mods, resource packs, etc.</sys:String>
+    <sys:String x:Key="Instance.Install.Reset.Message">You are resetting the current instance.&#xA;PCL Ice Edition will re-download the files required for this instance from the internet and reinstall mod loaders (if any).&#xA;This operation will not lose your saves, mods, resource packs, etc.</sys:String>
     <sys:String x:Key="Instance.Install.Reset.Title">Reset this instance</sys:String>
 
     <!-- Instance.Export -->
@@ -951,7 +951,7 @@
     <sys:String x:Key="Instance.Overall.Delete.PermanentSuccess">Instance {0} has been permanently deleted!</sys:String>
     <sys:String x:Key="Instance.Overall.Delete.RecycleBinSuccess">Instance {0} has been moved to the recycle bin!</sys:String>
     <sys:String x:Key="Instance.Overall.Description.Default">Default description</sys:String>
-    <sys:String x:Key="Instance.Overall.Description.EditMessage">Edit the description text for this instance. Leave empty to use PCL CE's default description.</sys:String>
+    <sys:String x:Key="Instance.Overall.Description.EditMessage">Edit the description text for this instance. Leave empty to use PCL Ice Edition's default description.</sys:String>
     <sys:String x:Key="Instance.Overall.Description.EditTitle">Edit description</sys:String>
     <sys:String x:Key="Instance.Overall.EditDescription">Edit description</sys:String>
     <sys:String x:Key="Instance.Overall.Error.OperationFailed">An instance overview operation failed. See the details below.</sys:String>
@@ -968,7 +968,7 @@
     <sys:String x:Key="Instance.Overall.Patch.Success">Game core patched successfully</sys:String>
     <sys:String x:Key="Instance.Overall.Personalization.Title">Personalisation</sys:String>
     <sys:String x:Key="Instance.Overall.Rename">Rename instance</sys:String>
-    <sys:String x:Key="Instance.Overall.Reset.ConfirmMessage">Are you sure you want to reset instance {0}?&#xA;PCL CE will try to re-download this instance's resource file information from the internet and perform automatic installation.</sys:String>
+    <sys:String x:Key="Instance.Overall.Reset.ConfirmMessage">Are you sure you want to reset instance {0}?&#xA;PCL Ice Edition will try to re-download this instance's resource file information from the internet and perform automatic installation.</sys:String>
     <sys:String x:Key="Instance.Overall.Reset.ConfirmTitle">Reset instance confirmation</sys:String>
     <sys:String x:Key="Instance.Overall.Reset.NotSupported">This instance does not support reset yet!</sys:String>
     <sys:String x:Key="Instance.Overall.Reset.QuiltUnsupported">Cannot reset: Quilt is no longer supported by this launcher.</sys:String>
@@ -1407,8 +1407,8 @@
     <sys:String x:Key="Instance.Setup.Advanced.IgnoreJavaCompatibility">Ignore Java compatibility warning</sys:String>
     <sys:String x:Key="Instance.Setup.Advanced.IgnoreJavaCompatibility.ToolTip">If a manually selected Java is incompatible with this instance, automatically skip the compatibility warning popup and force the use of the manually selected Java.</sys:String>
     <sys:String x:Key="Instance.Setup.Advanced.JvmArgs.ToolTip">Additional JVM arguments used when launching Minecraft. Do not modify unless you are certain what you are doing.&#xA;Supports substitution tokens from the Minecraft instance JSON, e.g. ${library_directory}.&#xA;&#xA;Leave empty to follow the global setting.</sys:String>
-    <sys:String x:Key="Instance.Setup.Advanced.PreLaunchCommand.ToolTip">This does not override the global setting: the global command runs first, then the instance command.&#xA;&#xA;Executes a command or program before launching Minecraft, using Windows command prompt syntax.&#xA;&#xA;The following replacement tokens can be used for relative paths ({verpath}, {verindie} and {minecraft} end with \; {path} and {java} do not, so add the separator yourself):&#xA; · {path}: PCL CE's working directory&#xA; · {minecraft}: The .minecraft folder&#xA; · {verpath}: The instance folder (.minecraft\versions\instance-name\)&#xA; · {verindie}: The instance folder when instance isolation is enabled, otherwise the .minecraft folder&#xA; · {java}: The Java folder used by the game&#xA;&#xA;The following replacement tokens are also supported:&#xA; · {user}: Username&#xA; · {login}: Login method&#xA; · {uuid}: Player UUID&#xA; · {name}: Instance name&#xA; · {date}, {time}: System date and time&#xA; · {version}: Vanilla game version&#xA;&#xA;Examples:&#xA; · "{verpath}test.exe": Run test.exe in the instance folder&#xA; · "{java}\java.exe" -jar "{verpath}test.jar": Use the game's Java to run test.jar in the instance folder&#xA; · notepad "{verindie}options.txt": Open the instance settings file with Notepad&#xA;&#xA;It is recommended to wrap paths in double quotes to avoid launch failures caused by spaces in them.&#xA;When the command is executed, the working directory is the current .minecraft folder.</sys:String>
-    <sys:String x:Key="Instance.Setup.Advanced.PreLaunchCommand.ToolTip.Posix">This does not override the global setting: the global command runs first, then the instance command.&#xA;&#xA;Executes a command or program before launching Minecraft, using POSIX shell syntax. Paths use / as the separator, and Java can be referenced as "{java}/java".&#xA;&#xA;The following replacement tokens can be used to build paths ({verpath}, {verindie} and {minecraft} end with /; {path} and {java} do not, so add the separator yourself):&#xA; · {path}: PCL CE's working directory&#xA; · {minecraft}: The .minecraft folder&#xA; · {verpath}: The instance folder&#xA; · {verindie}: The instance folder when instance isolation is enabled, otherwise the .minecraft folder&#xA; · {java}: The Java folder used by the game&#xA;&#xA;The following replacement tokens are also supported:&#xA; · {user}: Username&#xA; · {login}: Login method&#xA; · {uuid}: Player UUID&#xA; · {name}: Instance name&#xA; · {date}, {time}: System date and time&#xA; · {version}: Vanilla game version&#xA;&#xA;Examples:&#xA; · sh "{verpath}test.sh": Run test.sh in the instance folder (or chmod +x it and run "{verpath}test.sh" directly)&#xA; · "{java}/java" -jar "{verpath}test.jar": Use the game's Java to run test.jar in the instance folder&#xA; · xdg-open "{verindie}options.txt": Open the instance settings file with the default application (use open instead on macOS)&#xA;&#xA;It is recommended to wrap paths in double quotes to avoid launch failures caused by spaces in them.&#xA;When the command is executed, the working directory is the current .minecraft folder.</sys:String>
+    <sys:String x:Key="Instance.Setup.Advanced.PreLaunchCommand.ToolTip">This does not override the global setting: the global command runs first, then the instance command.&#xA;&#xA;Executes a command or program before launching Minecraft, using Windows command prompt syntax.&#xA;&#xA;The following replacement tokens can be used for relative paths ({verpath}, {verindie} and {minecraft} end with \; {path} and {java} do not, so add the separator yourself):&#xA; · {path}: PCL Ice Edition's working directory&#xA; · {minecraft}: The .minecraft folder&#xA; · {verpath}: The instance folder (.minecraft\versions\instance-name\)&#xA; · {verindie}: The instance folder when instance isolation is enabled, otherwise the .minecraft folder&#xA; · {java}: The Java folder used by the game&#xA;&#xA;The following replacement tokens are also supported:&#xA; · {user}: Username&#xA; · {login}: Login method&#xA; · {uuid}: Player UUID&#xA; · {name}: Instance name&#xA; · {date}, {time}: System date and time&#xA; · {version}: Vanilla game version&#xA;&#xA;Examples:&#xA; · "{verpath}test.exe": Run test.exe in the instance folder&#xA; · "{java}\java.exe" -jar "{verpath}test.jar": Use the game's Java to run test.jar in the instance folder&#xA; · notepad "{verindie}options.txt": Open the instance settings file with Notepad&#xA;&#xA;It is recommended to wrap paths in double quotes to avoid launch failures caused by spaces in them.&#xA;When the command is executed, the working directory is the current .minecraft folder.</sys:String>
+    <sys:String x:Key="Instance.Setup.Advanced.PreLaunchCommand.ToolTip.Posix">This does not override the global setting: the global command runs first, then the instance command.&#xA;&#xA;Executes a command or program before launching Minecraft, using POSIX shell syntax. Paths use / as the separator, and Java can be referenced as "{java}/java".&#xA;&#xA;The following replacement tokens can be used to build paths ({verpath}, {verindie} and {minecraft} end with /; {path} and {java} do not, so add the separator yourself):&#xA; · {path}: PCL Ice Edition's working directory&#xA; · {minecraft}: The .minecraft folder&#xA; · {verpath}: The instance folder&#xA; · {verindie}: The instance folder when instance isolation is enabled, otherwise the .minecraft folder&#xA; · {java}: The Java folder used by the game&#xA;&#xA;The following replacement tokens are also supported:&#xA; · {user}: Username&#xA; · {login}: Login method&#xA; · {uuid}: Player UUID&#xA; · {name}: Instance name&#xA; · {date}, {time}: System date and time&#xA; · {version}: Vanilla game version&#xA;&#xA;Examples:&#xA; · sh "{verpath}test.sh": Run test.sh in the instance folder (or chmod +x it and run "{verpath}test.sh" directly)&#xA; · "{java}/java" -jar "{verpath}test.jar": Use the game's Java to run test.jar in the instance folder&#xA; · xdg-open "{verindie}options.txt": Open the instance settings file with the default application (use open instead on macOS)&#xA;&#xA;It is recommended to wrap paths in double quotes to avoid launch failures caused by spaces in them.&#xA;When the command is executed, the working directory is the current .minecraft folder.</sys:String>
     <sys:String x:Key="Instance.Setup.Advanced.UseDebugLog4j">Use debug-level log4j configuration</sys:String>
     <sys:String x:Key="Instance.Setup.Advanced.UseDebugLog4j.Message">This option changes the game log level to the minimum, which may consume substantial disk space and potentially affect game performance. It may also pose some security risks. Do not change this option if you don't know what you're doing!&#xA;Are you sure you want to continue?</sys:String>
     <sys:String x:Key="Instance.Setup.Advanced.UseGlobalProxy">Follow launcher network proxy settings</sys:String>
@@ -1442,7 +1442,7 @@
     <sys:String x:Key="Instance.Setup.Options.Java.SelectRelative.Invalid">Select Java in launcher directory (current path is invalid)</sys:String>
     <sys:String x:Key="Instance.Setup.Options.Java.SelectRelative.WithJava">Java in launcher directory | {0}</sys:String>
     <sys:String x:Key="Instance.Setup.Options.Java.SelectRelativeToolTip">Select a Java path relative to the instance directory</sys:String>
-    <sys:String x:Key="Instance.Setup.Options.Java.ToolTip">If Java is placed in the game or PCL CE folder, PCL CE will prefer selecting it during auto-detection.</sys:String>
+    <sys:String x:Key="Instance.Setup.Options.Java.ToolTip">If Java is placed in the game or PCL Ice Edition folder, PCL Ice Edition will prefer selecting it during auto-detection.</sys:String>
 
     <!-- Instance.Setup.Server -->
 
@@ -1479,10 +1479,10 @@
     <sys:String x:Key="Launch.Error.ExportScriptTitle">Failed to export launch script</sys:String>
     <sys:String x:Key="Launch.Error.OperationFailed">A launch page operation failed. See the details below.</sys:String>
     <sys:String x:Key="Launch.Error.Title">Launch failed</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.HidePrompt">To permanently hide this notice, enter the correct PCL CE development organisation name.</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.InputTitle">Enter the PCL CE development organisation name</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.Message">You are using PCL CE (Plain Craft Launcher Community Edition)! This version is independently developed and maintained, and differs from the original version in its development path and user experience.&#xA;&#xA;If you downloaded the PCL CE by accident, we strongly recommend downloading the original PCL version for long-term use, as this distribution may not be user-friendly for newcomers.&#xA;Additionally, please submit PCL CE issues to the PCL CE repository, and do not report PCL CE issues to the original repository!</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.Title">PCL CE notice</sys:String>
+    <sys:String x:Key="Launch.Right.CommunityHint.HidePrompt">To permanently hide this notice, enter the correct PCL Ice Edition development organisation name.</sys:String>
+    <sys:String x:Key="Launch.Right.CommunityHint.InputTitle">Enter the PCL Ice Edition development organisation name</sys:String>
+    <sys:String x:Key="Launch.Right.CommunityHint.Message">You are using PCL Ice Edition (Plain Craft Launcher Ice Edition), an independently maintained third-party modification of PCL and PCL Community Edition. Please report issues to the PCL Ice Edition repository rather than the upstream repositories.</sys:String>
+    <sys:String x:Key="Launch.Right.CommunityHint.Title">PCL Ice Edition notice</sys:String>
     <sys:String x:Key="Launch.Right.CommunityHint.WrongInput">Not quite right...</sys:String>
     <sys:String x:Key="Launch.Right.Log.Title">Launch log</sys:String>
 
@@ -1787,7 +1787,7 @@
     <sys:String x:Key="Link.Lobby.JoinFailed">Failed to join lobby. It may not exist or may have been disbanded.</sys:String>
     <sys:String x:Key="Link.Lobby.LoginRequired">Please log in to Natayark ID first!</sys:String>
     <sys:String x:Key="Link.Lobby.MotdDesc"> - {0}</sys:String>
-    <sys:String x:Key="Link.Lobby.MotdFormat">PCL CE Lobby{0}</sys:String>
+    <sys:String x:Key="Link.Lobby.MotdFormat">PCL Ice Edition Lobby{0}</sys:String>
     <sys:String x:Key="Link.Lobby.UnsupportedType">Unsupported lobby type: {0}</sys:String>
     <sys:String x:Key="Link.Lobby.WorldNameFormat">{0} / {1} ({2})</sys:String>
 
@@ -1862,10 +1862,10 @@
     <!-- Main -->
 
     <sys:String x:Key="Main.April.Nope">Muda!</sys:String>
-    <sys:String x:Key="Main.DebugMode.Hint">[Debug mode] PCL CE is running in debug mode, which may cause performance degradation. Please do NOT enable it unless necessary!</sys:String>
+    <sys:String x:Key="Main.DebugMode.Hint">[Debug mode] PCL Ice Edition is running in debug mode, which may cause performance degradation. Please do NOT enable it unless necessary!</sys:String>
     <sys:String x:Key="Main.Error.OperationFailed">A launcher interface operation failed. See the details below.</sys:String>
     <sys:String x:Key="Main.Error.ScrollToTopFailed">Could not return to the top of the page.</sys:String>
-    <sys:String x:Key="Main.Eula.Message">Before using PCL CE, please review and agree to the Terms of Service and Disclaimer.</sys:String>
+    <sys:String x:Key="Main.Eula.Message">Before using PCL Ice Edition, please review and agree to the Terms of Service and Disclaimer.</sys:String>
     <sys:String x:Key="Main.Eula.Title">ToS &amp; Disclaimer authorisation</sys:String>
     <sys:String x:Key="Main.Eula.View">ToS &amp; Disclaimer</sys:String>
     <sys:String x:Key="Main.Exit.HasDownloadingTask">There is a download task in progress. Are you sure you want to quit?</sys:String>
@@ -1874,13 +1874,13 @@
     <sys:String x:Key="Main.Extra.GiveUp.ToolTip">Surrender</sys:String>
     <sys:String x:Key="Main.Extra.ShutdownMinecraft.ToolTip">Close Minecraft</sys:String>
     <sys:String x:Key="Main.Extra.TaskManager.ToolTip">Task manager</sys:String>
-    <sys:String x:Key="Main.Extra.UpdateRestart.ToolTip">Restart PCL CE to apply software updates</sys:String>
-    <sys:String x:Key="Main.Extra.UpdateRestart.ToolTipWithVersion">Restart PCL CE to apply software updates ({0} → {1})</sys:String>
+    <sys:String x:Key="Main.Extra.UpdateRestart.ToolTip">Restart PCL Ice Edition to apply software updates</sys:String>
+    <sys:String x:Key="Main.Extra.UpdateRestart.ToolTipWithVersion">Restart PCL Ice Edition to apply software updates ({0} → {1})</sys:String>
     <sys:String x:Key="Main.HiddenFeature.Disabled">The feature hiding setting has been temporarily disabled!</sys:String>
     <sys:String x:Key="Main.HiddenFeature.Enabled">The feature hiding setting has been re-enabled!</sys:String>
     <sys:String x:Key="Main.ShutdownMinecraft.Success">Minecraft instance closed!</sys:String>
-    <sys:String x:Key="Main.SpecialVersion.CiHint">The current PCL CE build is an automated CI build.&#xA;This build includes the latest bug fixes, optimisations, and new features, but its performance and stability are lower. It is not suitable for daily use or creating modpacks.&#xA;&#xA;Unless a community developer asks you to use it, or you specifically want to do so, please use the latest stable version instead.</sys:String>
-    <sys:String x:Key="Main.SpecialVersion.DebugHint">The current PCL CE build is a Debug build.&#xA;This build is only intended for developer debugging and may have serious performance issues or various unexpected network problems.&#xA;&#xA;Problems caused by non-developer users running this build are not supported by the community, and related issues may be closed directly.&#xA;Unless you are a developer, please delete this build immediately and use the latest stable version instead.</sys:String>
+    <sys:String x:Key="Main.SpecialVersion.CiHint">The current PCL Ice Edition build is an automated CI build.&#xA;This build includes the latest bug fixes, optimisations, and new features, but its performance and stability are lower. It is not suitable for daily use or creating modpacks.&#xA;&#xA;Unless a community developer asks you to use it, or you specifically want to do so, please use the latest stable version instead.</sys:String>
+    <sys:String x:Key="Main.SpecialVersion.DebugHint">The current PCL Ice Edition build is a Debug build.&#xA;This build is only intended for developer debugging and may have serious performance issues or various unexpected network problems.&#xA;&#xA;Problems caused by non-developer users running this build are not supported by the community, and related issues may be closed directly.&#xA;Unless you are a developer, please delete this build immediately and use the latest stable version instead.</sys:String>
     <sys:String x:Key="Main.SpecialVersion.HideHintNotice">You can add the PCL_DISABLE_DEBUG_HINT environment variable with any value to hide this prompt.</sys:String>
     <sys:String x:Key="Main.SpecialVersion.IUnderstand">I know what I am doing</sys:String>
     <sys:String x:Key="Main.SpecialVersion.OpenDownloadPageAndExit">Open latest download page and exit</sys:String>
@@ -1899,7 +1899,7 @@
     <sys:String x:Key="Main.Title.TaskManager">Task manager</sys:String>
     <sys:String x:Key="Main.UpdateLog.Empty">Welcome!</sys:String>
     <sys:String x:Key="Main.UpdateLog.FullChangelog">Full changelog</sys:String>
-    <sys:String x:Key="Main.UpdateLog.Title">PCL CE has been updated to {0} {1}</sys:String>
+    <sys:String x:Key="Main.UpdateLog.Title">PCL Ice Edition has been updated to {0} {1}</sys:String>
     <sys:String x:Key="Main.HomepageReset.Title">Homepage preset setting has been reset</sys:String>
     <sys:String x:Key="Main.HomepageReset.Content">The homepage preset setting has been reset due to the launcher update.&#xA;Please go to Settings - Personalisation and select the preset again.</sys:String>
 
@@ -1922,7 +1922,7 @@
     <sys:String x:Key="Main.FileDrag.SaveImportFailed">Failed to import save</sys:String>
     <sys:String x:Key="Main.FileDrag.SaveInvalid">The imported save is missing level.dat!</sys:String>
     <sys:String x:Key="Main.FileDrag.SaveNotFound">The archive does not contain an importable Minecraft save!</sys:String>
-    <sys:String x:Key="Main.FileDrag.UnknownOperation">PCL CE cannot determine which file drag operation to perform...</sys:String>
+    <sys:String x:Key="Main.FileDrag.UnknownOperation">PCL Ice Edition cannot determine which file drag operation to perform...</sys:String>
 
     <!-- Minecraft -->
 
@@ -1947,7 +1947,7 @@
     <sys:String x:Key="Minecraft.Download.Loader.NewForge">New Forge</sys:String>
     <sys:String x:Key="Minecraft.Download.ServerBatch.InstructionEula">If prompted 'You need to agree to the EULA', edit eula.txt to agree!</sys:String>
     <sys:String x:Key="Minecraft.Download.ServerBatch.InstructionJavaPath">If the server stops immediately, edit the script and verify the Java path (you can use JAVA_HOME).</sys:String>
-    <sys:String x:Key="Minecraft.Download.ServerBatch.InstructionPclSettings">You can select this version as a suitable Java and enable it in PCL CE under [Settings → Launch options → Java path inside launcher]!</sys:String>
+    <sys:String x:Key="Minecraft.Download.ServerBatch.InstructionPclSettings">You can select this version as a suitable Java and enable it in PCL Ice Edition under [Settings → Launch options → Java path inside launcher]!</sys:String>
     <sys:String x:Key="Minecraft.Download.ServerBatch.ServerStopped">Server stopped.</sys:String>
     <sys:String x:Key="Minecraft.Download.ServerBatch.Title">{0} vanilla server</sys:String>
 
@@ -1993,7 +1993,7 @@
 
     <!-- Minecraft.Download.Modpack -->
 
-    <sys:String x:Key="Minecraft.Download.Modpack.EncryptedArchiveUnsupported">PCL CE cannot handle encrypted archives. Please extract and re-archive them in an unencrypted .zip format and try again.</sys:String>
+    <sys:String x:Key="Minecraft.Download.Modpack.EncryptedArchiveUnsupported">PCL Ice Edition cannot handle encrypted archives. Please extract and re-archive them in an unencrypted .zip format and try again.</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.Error.OperationFailed">A modpack operation failed. See the details below.</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.FileDialog.Filter">Modpack files(*.rar;*.zip;*.mrpack)|*.rar;*.zip;*.mrpack</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.FileDialog.Title">Select modpack archive</sys:String>
@@ -2012,7 +2012,7 @@
     <sys:String x:Key="Minecraft.Download.Modpack.PathOutsideInstance.Message">A file path in the modpack exceeds the instance folder. Please report this issue to the modpack author!&#xA;Incorrect file: {0}</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.PathOutsideInstance.Title">File path validation failed</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.QuiltUnsupported">Cannot install this modpack: Quilt is no longer supported by this launcher.</sys:String>
-    <sys:String x:Key="Minecraft.Download.Modpack.RarUnsupported">PCL CE cannot handle .rar archive files. Please extract and re-archive them in .zip format and try again!</sys:String>
+    <sys:String x:Key="Minecraft.Download.Modpack.RarUnsupported">PCL Ice Edition cannot handle .rar archive files. Please extract and re-archive them in .zip format and try again!</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.SelectEmptyFolder.Message">Next, select an empty folder. The modpack will be installed there.</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.SelectTargetFolder.Title">Select installation target (must be an empty folder)</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.SomeModsDeleted">Some mod versions in the modpack have been deleted by the mod authors, so installation cannot continue. Please report this issue to the modpack author.</sys:String>
@@ -2166,7 +2166,7 @@
     <sys:String x:Key="Minecraft.Launch.Cancelled">Launch cancelled!</sys:String>
     <sys:String x:Key="Minecraft.Launch.DemoMode">The game will launch in demo mode!</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Decline">Pardon my rejection</sys:String>
-    <sys:String x:Key="Minecraft.Launch.Donate.Message">PCL CE has launched the game {0} times for you!&#xA;If PCL CE has been useful, maybe consider supporting the original PCL author...&#xA;Without everyone's support, it's hard for PCL to maintain updates for years whilst staying free and ad-free!</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Donate.Message">PCL Ice Edition has launched the game {0} times for you!&#xA;If PCL Ice Edition has been useful, maybe consider supporting the original PCL author...&#xA;Without everyone's support, it's hard for PCL to maintain updates for years whilst staying free and ad-free!</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Support">Support!</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Title">{0} launches!</sys:String>
     <sys:String x:Key="Minecraft.Launch.ExportScript.Cancelled">Exporting launch script cancelled!</sys:String>
@@ -2208,7 +2208,7 @@
     <!-- Minecraft.Launch.Java -->
 
     <sys:String x:Key="Minecraft.Launch.Java.AutoDownload.Action">Download automatically</sys:String>
-    <sys:String x:Key="Minecraft.Launch.Java.AutoDownload.Message">PCL CE could not find {0}. Would you like PCL CE to download it automatically?&#xA;If you have already installed {0}, you can import it manually under Settings → Launch options → Game Java.</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Java.AutoDownload.Message">PCL Ice Edition could not find {0}. Would you like PCL Ice Edition to download it automatically?&#xA;If you have already installed {0}, you can import it manually under Settings → Launch options → Game Java.</sys:String>
     <sys:String x:Key="Minecraft.Launch.Java.AutoDownload.Title">Download Java automatically?</sys:String>
     <sys:String x:Key="Minecraft.Launch.Java.Compatibility.CheckFailed">Failed to check Java compatibility. See the details below.</sys:String>
     <sys:String x:Key="Minecraft.Launch.Java.Compatibility.GlobalSelectedOutOfRange">The globally selected Java ({0}) is outside the required range [{1}, {2}] and may cause the game to crash.</sys:String>
@@ -2221,7 +2221,7 @@
     <sys:String x:Key="Minecraft.Launch.Java.NeedJava8U141OrLater">You need to install Java 8u141 or later to launch this version.&#xA;Please search and install it manually, then re-search or import it under 'Settings → Launch options → Game Java'.</sys:String>
     <sys:String x:Key="Minecraft.Launch.Java.NeedJava8U141ToU320">You need to install Java 8u141 ~ 8u320 to launch this version.&#xA;Please search and install it manually, then re-search or import it under 'Settings → Launch options → Game Java'.</sys:String>
     <sys:String x:Key="Minecraft.Launch.Java.NeedLegacyJavaFixerOrJava7">You need to install the LegacyJavaFixer mod, or install Java 7 to launch this version.&#xA;Please search and install Java 7 manually, then re-search or import it under 'Settings → Launch options → Game Java'.</sys:String>
-    <sys:String x:Key="Minecraft.Launch.Java.NotFound.Manual.Message">PCL CE could not find {0}.&#xA;Please install {0} manually, then re-search or import it under Settings → Launch options → Game Java.</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Java.NotFound.Manual.Message">PCL Ice Edition could not find {0}.&#xA;Please install {0} manually, then re-search or import it under Settings → Launch options → Game Java.</sys:String>
     <sys:String x:Key="Minecraft.Launch.Java.NotFound.Title">Java not found</sys:String>
     <sys:String x:Key="Minecraft.Launch.Java.Task.Download">Download Java</sys:String>
     <sys:String x:Key="Minecraft.Launch.Java.Task.DownloadFiles">Download Java files</sys:String>
@@ -2267,8 +2267,8 @@
 
     <sys:String x:Key="Minecraft.Launch.Login.Microsoft.AbnormalIp">Abnormal login attempts from this IP.&#xA;Please check your network settings or try again later.</sys:String>
     <sys:String x:Key="Minecraft.Launch.Login.Microsoft.Banned">This account appears to have been banned by Microsoft and cannot log in.</sys:String>
-    <sys:String x:Key="Minecraft.Launch.Login.Microsoft.ChangeBirthDate.Message">Please modify the account's date of birth on the opened webpage (change to at least 18 years old).&#xA;Wait one minute after the modification is successful, then return to PCL CE and you can log in normally!</sys:String>
-    <sys:String x:Key="Minecraft.Launch.Login.Microsoft.ChangeBirthDate.SupportMessage">Please modify the account's date of birth on the opened webpage (change to at least 18 years old).&#xA;Wait one minute after the modification is successful, then return to PCL CE and you can log in normally!</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Login.Microsoft.ChangeBirthDate.Message">Please modify the account's date of birth on the opened webpage (change to at least 18 years old).&#xA;Wait one minute after the modification is successful, then return to PCL Ice Edition and you can log in normally!</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Login.Microsoft.ChangeBirthDate.SupportMessage">Please modify the account's date of birth on the opened webpage (change to at least 18 years old).&#xA;Wait one minute after the modification is successful, then return to PCL Ice Edition and you can log in normally!</sys:String>
     <sys:String x:Key="Minecraft.Launch.Login.Microsoft.CreateProfile.Button">Create profile</sys:String>
     <sys:String x:Key="Minecraft.Launch.Login.Microsoft.CreateProfile.Message">Please create a Minecraft player profile first, then log in again.</sys:String>
     <sys:String x:Key="Minecraft.Launch.Login.Microsoft.NotPurchased">Unable to get account information. This account may not have purchased Minecraft: Java Edition, or its Xbox Game Pass may have expired.</sys:String>
@@ -2324,15 +2324,15 @@
 
     <!-- Music.Error -->
 
-    <sys:String x:Key="Music.Error.DeviceBusy">The audio device is being used by another programme. Close the programme using it, then restart PCL CE to restore music playback.</sys:String>
-    <sys:String x:Key="Music.Error.DeviceChanged">The audio device has changed. Restart PCL CE to restore music playback.</sys:String>
+    <sys:String x:Key="Music.Error.DeviceBusy">The audio device is being used by another programme. Close the programme using it, then restart PCL Ice Edition to restore music playback.</sys:String>
+    <sys:String x:Key="Music.Error.DeviceChanged">The audio device has changed. Restart PCL Ice Edition to restore music playback.</sys:String>
     <sys:String x:Key="Music.Error.NoAvailable">No music is available to play.</sys:String>
     <sys:String x:Key="Music.Error.NotDetected">No usable background music was found.</sys:String>
     <sys:String x:Key="Music.Error.NotStarted">Music playback has not started.</sys:String>
     <sys:String x:Key="Music.Error.OperationFailed">Failed to initialise or refresh background music. See the details below.</sys:String>
     <sys:String x:Key="Music.Error.PlaybackFailed">Failed to play {0}.</sys:String>
-    <sys:String x:Key="Music.Error.PropertyChangeUnsupported">Failed to play {0}: PCL CE does not support files that change audio properties during playback.</sys:String>
-    <sys:String x:Key="Music.Error.UnsupportedFormat">Failed to play {0}: PCL CE may not support this format. Convert it to .wav, .mp3, or .flac.</sys:String>
+    <sys:String x:Key="Music.Error.PropertyChangeUnsupported">Failed to play {0}: PCL Ice Edition does not support files that change audio properties during playback.</sys:String>
+    <sys:String x:Key="Music.Error.UnsupportedFormat">Failed to play {0}: PCL Ice Edition may not support this format. Convert it to .wav, .mp3, or .flac.</sys:String>
 
     <!-- Select -->
 
@@ -2340,7 +2340,7 @@
 
     <!-- Select.Folder -->
 
-    <sys:String x:Key="Select.Folder.AccessDenied">Failed to add folder: PCL CE does not have permission to access this folder!</sys:String>
+    <sys:String x:Key="Select.Folder.AccessDenied">Failed to add folder: PCL Ice Edition does not have permission to access this folder!</sys:String>
     <sys:String x:Key="Select.Folder.AddExisting.Title">Add an existing folder</sys:String>
     <sys:String x:Key="Select.Folder.AddExisting.ToolTip">Add an existing Minecraft folder to the list.</sys:String>
     <sys:String x:Key="Select.Folder.AddOrImport">Add or import</sys:String>
@@ -2349,7 +2349,7 @@
     <sys:String x:Key="Select.Folder.CannotAddWhileDownloading">The game folder cannot be added whilst the download task is in progress!</sys:String>
     <sys:String x:Key="Select.Folder.CannotCreateWhileDownloading">The game folder cannot be created whilst the download task is in progress!</sys:String>
     <sys:String x:Key="Select.Folder.Cleanup.Keep">Keep</sys:String>
-    <sys:String x:Key="Select.Folder.Cleanup.Message">Do you want to clean up the PCL CE config files in this folder?&#xA;This includes settings for each instance (such as custom icons, third-party login options, etc.). It has no effect on the instance itself.</sys:String>
+    <sys:String x:Key="Select.Folder.Cleanup.Message">Do you want to clean up the PCL Ice Edition config files in this folder?&#xA;This includes settings for each instance (such as custom icons, third-party login options, etc.). It has no effect on the instance itself.</sys:String>
     <sys:String x:Key="Select.Folder.Cleanup.Title">Profile clean-up</sys:String>
     <sys:String x:Key="Select.Folder.Clear">Clear</sys:String>
     <sys:String x:Key="Select.Folder.Clear.Confirm">Clear</sys:String>
@@ -2358,7 +2358,7 @@
     <sys:String x:Key="Select.Folder.Clear.InProgress">Clearing folder {0}...</sys:String>
     <sys:String x:Key="Select.Folder.Clear.Success">The folder {0} has been cleared!</sys:String>
     <sys:String x:Key="Select.Folder.CreateNew.Title">Create a new folder</sys:String>
-    <sys:String x:Key="Select.Folder.CreateNew.ToolTip">Create a new '.minecraft' folder at the location of PCL CE.</sys:String>
+    <sys:String x:Key="Select.Folder.CreateNew.ToolTip">Create a new '.minecraft' folder at the location of PCL Ice Edition.</sys:String>
     <sys:String x:Key="Select.Folder.CreateSuccess">Create a new '.minecraft' folder successfully!</sys:String>
     <sys:String x:Key="Select.Folder.CurrentFolder">Current folder</sys:String>
     <sys:String x:Key="Select.Folder.Delete.Confirm">Delete</sys:String>
@@ -2479,7 +2479,7 @@
     <sys:String x:Key="Select.Instance.Description.ExperimentalSnapshot">Experimental snapshot {0}</sys:String>
     <sys:String x:Key="Select.Instance.Description.ExperimentalSnapshot.Pending">Experimental snapshot</sys:String>
     <sys:String x:Key="Select.Instance.Description.NeedInherit">{0} needs to be installed as a parent instance.</sys:String>
-    <sys:String x:Key="Select.Instance.Description.NoPermission">PCL CE does not have permission to access this folder. Please run PCL CE as administrator.</sys:String>
+    <sys:String x:Key="Select.Instance.Description.NoPermission">PCL Ice Edition does not have permission to access this folder. Please run PCL Ice Edition as administrator.</sys:String>
     <sys:String x:Key="Select.Instance.Description.NotFound">Instance {0} not found.</sys:String>
     <sys:String x:Key="Select.Instance.Description.NotLoaded">This instance has not been loaded. Please report this issue to the developers.</sys:String>
     <sys:String x:Key="Select.Instance.Description.Old">Before release</sys:String>
@@ -2491,7 +2491,7 @@
     <sys:String x:Key="Select.Instance.Description.Snapshot">Snapshot {0}</sys:String>
     <sys:String x:Key="Select.Instance.Description.Snapshot.Unknown">Snapshot</sys:String>
     <sys:String x:Key="Select.Instance.Description.UnknownError">Unknown error</sys:String>
-    <sys:String x:Key="Select.Instance.Description.UnknownMcVersion">PCL CE cannot recognise the Minecraft version number of this version.</sys:String>
+    <sys:String x:Key="Select.Instance.Description.UnknownMcVersion">PCL Ice Edition cannot recognise the Minecraft version number of this version.</sys:String>
 
     <!-- Setup -->
 
@@ -2529,7 +2529,7 @@
     <sys:String x:Key="Setup.About.EasterEgg.Bored.Yes">Yes</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.ClickDisabled">Still clicking? Click again and I'll disable clicking...</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.Encouragement">Uh, keep going, uh...</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.HiddenTheme">The hidden theme 'Chaos Yellow' has been unlocked... wait, this is PCL CE, probably not...</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.HiddenTheme">The hidden theme 'Chaos Yellow' has been unlocked... wait, this is PCL Ice Edition, probably not...</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.NiceClick">Is this fun to click...</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.NothingBehind">There's nothing behind this!</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.StillClicking">Still clicking?</sys:String>
@@ -2585,7 +2585,7 @@
 
     <sys:String x:Key="Setup.Feedback.ErrorPrompt.Submit.Action">Send feedback</sys:String>
     <sys:String x:Key="Setup.Feedback.ErrorPrompt.Submit.Message">{0}&#xA;&#xA;Would you like to send feedback? Without a report, this problem may not be resolved.</sys:String>
-    <sys:String x:Key="Setup.Feedback.ErrorPrompt.Update.Message">{0}&#xA;&#xA;Updating PCL CE to the latest version may resolve this problem.</sys:String>
+    <sys:String x:Key="Setup.Feedback.ErrorPrompt.Update.Message">{0}&#xA;&#xA;Updating PCL Ice Edition to the latest version may resolve this problem.</sys:String>
     <sys:String x:Key="Setup.Feedback.Item.Submitter">Submitter: {0} ({1})</sys:String>
     <sys:String x:Key="Setup.Feedback.Item.Type">Type: {0}</sys:String>
     <sys:String x:Key="Setup.Feedback.Item.ViewDetail">Details</sys:String>
@@ -2600,7 +2600,7 @@
     <sys:String x:Key="Setup.Feedback.Unavailable.CheckFailed.Action">Check again</sys:String>
     <sys:String x:Key="Setup.Feedback.Unavailable.CheckFailed.Message">Update checking failed, so feedback cannot be sent.&#xA;Connect to the internet, check for updates, confirm that the problem still occurs on the latest version, then send feedback.</sys:String>
     <sys:String x:Key="Setup.Feedback.Unavailable.NotLatest.Action">Update</sys:String>
-    <sys:String x:Key="Setup.Feedback.Unavailable.NotLatest.Message">You are not using the latest version of PCL CE, so feedback cannot be sent.&#xA;Update PCL CE, confirm that the problem still occurs on the latest version, then send feedback.</sys:String>
+    <sys:String x:Key="Setup.Feedback.Unavailable.NotLatest.Message">You are not using the latest version of PCL Ice Edition, so feedback cannot be sent.&#xA;Update PCL Ice Edition, confirm that the problem still occurs on the latest version, then send feedback.</sys:String>
     <sys:String x:Key="Setup.Feedback.Unavailable.Title">Cannot send feedback</sys:String>
     <sys:String x:Key="Setup.Feedback.Uncategorized">Uncategorised</sys:String>
 
@@ -2637,7 +2637,7 @@
     <sys:String x:Key="Setup.GameLink.Protocol.Udp.ToolTip">Let EasyTier prefer UDP communication, which usually provides lower latency.</sys:String>
     <sys:String x:Key="Setup.GameLink.RestartRequired">A lobby restart is required for changes on this page to take effect.</sys:String>
     <sys:String x:Key="Setup.GameLink.Username">Username</sys:String>
-    <sys:String x:Key="Setup.GameLink.Username.ToolTip">PCL CE will try to use this username for lobby display.&#xA;If left blank, the Natayark ID username will be used.&#xA;&#xA;In some cases, the Natayark ID username may still be displayed instead of the name set here.</sys:String>
+    <sys:String x:Key="Setup.GameLink.Username.ToolTip">PCL Ice Edition will try to use this username for lobby display.&#xA;If left blank, the Natayark ID username will be used.&#xA;&#xA;In some cases, the Natayark ID username may still be displayed instead of the name set here.</sys:String>
 
     <!-- Setup.GameLink.NetworkTest -->
 
@@ -2672,7 +2672,7 @@
     <sys:String x:Key="Setup.GameManage.Accessibility.GameLanguage">Game language</sys:String>
     <sys:String x:Key="Setup.GameManage.Accessibility.GameUpdateNotice">Game update notification</sys:String>
     <sys:String x:Key="Setup.GameManage.Accessibility.ReadClipboard">Recognise community resource links in clipboard</sys:String>
-    <sys:String x:Key="Setup.GameManage.Accessibility.ReadClipboard.ToolTip">When enabled, PCL CE will read your clipboard and recognise resource links, then ask whether to navigate to the detail page.</sys:String>
+    <sys:String x:Key="Setup.GameManage.Accessibility.ReadClipboard.ToolTip">When enabled, PCL Ice Edition will read your clipboard and recognise resource links, then ask whether to navigate to the detail page.</sys:String>
     <sys:String x:Key="Setup.GameManage.Accessibility.ReleaseNotice">Release notification</sys:String>
     <sys:String x:Key="Setup.GameManage.Accessibility.ReleaseNotice.ToolTip">Show a notification when a Minecraft release is available</sys:String>
     <sys:String x:Key="Setup.GameManage.Accessibility.SnapshotNotice">Snapshot notification</sys:String>
@@ -2710,7 +2710,7 @@
 
     <sys:String x:Key="Setup.GameManage.Download.AutoSelectInstance">Auto-select the instance after installation</sys:String>
     <sys:String x:Key="Setup.GameManage.Download.FixAuthlib">Upgrade Authlib for some versions</sys:String>
-    <sys:String x:Key="Setup.GameManage.Download.FixAuthlib.ToolTip">Some Minecraft versions, such as 1.16.5, have a bug that may cause multiplayer to be disabled when using offline login.&#xA;PCL CE can try to upgrade the Authlib support library for these versions to fix the issue.&#xA;This setting only applies to newly installed instances.</sys:String>
+    <sys:String x:Key="Setup.GameManage.Download.FixAuthlib.ToolTip">Some Minecraft versions, such as 1.16.5, have a bug that may cause multiplayer to be disabled when using offline login.&#xA;PCL Ice Edition can try to upgrade the Authlib support library for these versions to fix the issue.&#xA;This setting only applies to newly installed instances.</sys:String>
     <sys:String x:Key="Setup.GameManage.Download.InstallBehavior">Install behaviour</sys:String>
     <sys:String x:Key="Setup.GameManage.Download.SpeedLimit">Speed limit</sys:String>
     <sys:String x:Key="Setup.GameManage.Download.SpeedLimit.ToolTip">Set a download speed cap to prevent other programmes that depend on the internet from freezing during downloads.</sys:String>
@@ -2752,9 +2752,9 @@
     <sys:String x:Key="Setup.Language.FormatCulture.FollowLanguage">Follow UI language</sys:String>
     <sys:String x:Key="Setup.Language.Banner.TitlePrefix">Let</sys:String>
     <sys:String x:Key="Setup.Language.Banner.TitleSuffix">Go Internationalised.</sys:String>
-    <sys:String x:Key="Setup.Language.Banner.DescriptionLine1">With the support of the community, PCL CE is entering a new chapter in its journey towards internationalisation.</sys:String>
-    <sys:String x:Key="Setup.Language.Banner.DescriptionLine2">You can help shape that journey by contributing on our translation platform or submitting pull requests to our GitHub repository, making PCL CE more accessible to users around the world.</sys:String>
-    <sys:String x:Key="Setup.Language.Banner.DescriptionLine3">Thank you to everyone who contributes translations, reviews, and improvements—your support makes PCL CE better for everyone.</sys:String>
+    <sys:String x:Key="Setup.Language.Banner.DescriptionLine1">With the support of the community, PCL Ice Edition is entering a new chapter in its journey towards internationalisation.</sys:String>
+    <sys:String x:Key="Setup.Language.Banner.DescriptionLine2">You can help shape that journey by contributing on our translation platform or submitting pull requests to our GitHub repository, making PCL Ice Edition more accessible to users around the world.</sys:String>
+    <sys:String x:Key="Setup.Language.Banner.DescriptionLine3">Thank you to everyone who contributes translations, reviews, and improvements—your support makes PCL Ice Edition better for everyone.</sys:String>
     <sys:String x:Key="Setup.Language.Banner.TranslateWebsite">Visit translation platform</sys:String>
     <sys:String x:Key="Setup.Language.Banner.SubmitPullRequest">Submit pull request</sys:String>
     <sys:String x:Key="Setup.Language.Reset.Success">Language page settings initialised!</sys:String>
@@ -2776,13 +2776,13 @@
     <sys:String x:Key="Setup.Launch.Advanced.DisableCrashAnalysis.ToolTip">When enabled, the crash analysis page will no longer automatically appear when the game crashes.</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.DisableJlw">Disable Java Launch Wrapper</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.DisableJlw.UnsupportedNoticeToolTip">Do not wrap with Java Launch Wrapper when launching the game.&#xA;Java Launch Wrapper is only available on Windows x86/x64, so it has been forcibly disabled.</sys:String>
-    <sys:String x:Key="Setup.Launch.Advanced.DisableJlw.ToolTip">PCL CE uses Java Launch Wrapper to fix issues where older Java versions cannot launch from paths containing Chinese characters.&#xA;If it is blocked by anti-cheat or causes other issues, you can disable it.</sys:String>
+    <sys:String x:Key="Setup.Launch.Advanced.DisableJlw.ToolTip">PCL Ice Edition uses Java Launch Wrapper to fix issues where older Java versions cannot launch from paths containing Chinese characters.&#xA;If it is blocked by anti-cheat or causes other issues, you can disable it.</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.DisableLF">Disable LegacyFix</sys:String>
-    <sys:String x:Key="Setup.Launch.Advanced.DisableLF.ToolTip">PCL CE uses LegacyFix when launching version 1.5.x and below to improve legacy version gameplay experience and fix compatibility issues.</sys:String>
+    <sys:String x:Key="Setup.Launch.Advanced.DisableLF.ToolTip">PCL Ice Edition uses LegacyFix when launching version 1.5.x and below to improve legacy version gameplay experience and fix compatibility issues.</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.LockMemory">Lock memory allocation (-Xms = -Xmx)</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.LockMemory.ToolTip">When enabled, the launcher additionally appends -Xms equal to the maximum heap (-Xmx), fixing the heap size. This implicitly disables heap memory uncommit, reducing latency jitter caused by the OS unmapping and remapping memory pages, and helps ZGC's collection prediction. The trade-off is that the game holds close to the maximum allocated memory for its entire runtime.</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.DisableLwjglUnsafeAgent">Disable LWJGL Unsafe Agent</sys:String>
-    <sys:String x:Key="Setup.Launch.Advanced.DisableLwjglUnsafeAgent.ToolTip">Minecraft 26.1 uses LWJGL 3.4.1, which uses the FFM API to access native memory on JDK 25+. Due to JDK optimisation limitations, this may cause severe performance issues in some cases.&#xA;PCL CE uses LWJGL Unsafe Agent to fix this issue and avoid possible performance problems.&#xA;There is generally no need to disable this option, but if you encounter additional issues, you can try temporarily disabling it for troubleshooting.&#xA;&#xA;This feature only takes effect when the LWJGL version is 3.4.1.</sys:String>
+    <sys:String x:Key="Setup.Launch.Advanced.DisableLwjglUnsafeAgent.ToolTip">Minecraft 26.1 uses LWJGL 3.4.1, which uses the FFM API to access native memory on JDK 25+. Due to JDK optimisation limitations, this may cause severe performance issues in some cases.&#xA;PCL Ice Edition uses LWJGL Unsafe Agent to fix this issue and avoid possible performance problems.&#xA;There is generally no need to disable this option, but if you encounter additional issues, you can try temporarily disabling it for troubleshooting.&#xA;&#xA;This feature only takes effect when the LWJGL version is 3.4.1.</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.GameTail">Game arguments tail</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.GameTail.ToolTip">The content in this text box will be directly appended to the end of the launch arguments.&#xA;For example, entering --demo will start the game in demo mode.&#xA;String replacement tokens from the Minecraft instance JSON, such as ${library_directory}, are supported.</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.GpuPreference">Require Java to use the high-performance GPU</sys:String>
@@ -2792,8 +2792,8 @@
     <sys:String x:Key="Setup.Launch.Advanced.JvmHead.ToolTip">Extra JVM arguments used when launching Minecraft. Do not change unless you are absolutely sure.&#xA;Supports string replacement tokens from Minecraft instance JSON, e.g. ${library_directory}.</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.MoreInInstanceSetup">You can find more advanced launch options in instance settings.</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.PreLaunchCommand">Pre-launch command</sys:String>
-    <sys:String x:Key="Setup.Launch.Advanced.PreLaunchCommand.ToolTip">Executes a command or program before Minecraft launches, using Windows command prompt syntax.&#xA;&#xA;The following replacement tokens can be used for relative paths ({verpath}, {verindie} and {minecraft} end with \; {path} and {java} do not, so add the separator yourself):&#xA; · {path}: PCL CE's working directory&#xA; · {minecraft}: The .minecraft folder&#xA; · {verpath}: The instance folder (.minecraft\versions\instance-name\)&#xA; · {verindie}: The instance folder when instance isolation is enabled, otherwise the .minecraft folder&#xA; · {java}: The Java folder used by the game&#xA;&#xA;The following replacement tokens are also supported:&#xA; · {user}: Username&#xA; · {login}: Login method&#xA; · {uuid}: Player UUID&#xA; · {name}: Instance name&#xA; · {date}, {time}: System date and time&#xA; · {version}: Vanilla game version&#xA;&#xA;Examples:&#xA; · "{verpath}test.exe": Run test.exe in the instance folder&#xA; · "{java}\java.exe" -jar "{verpath}test.jar": Use the game's Java to run test.jar in the instance folder&#xA; · notepad "{verindie}options.txt": Open the instance settings file with Notepad&#xA;&#xA;It is recommended to wrap paths in double quotes to avoid launch failures caused by spaces in them.&#xA;When the command is executed, the working directory is the current .minecraft folder.</sys:String>
-    <sys:String x:Key="Setup.Launch.Advanced.PreLaunchCommand.ToolTip.Posix">Executes a command or program before Minecraft launches, using POSIX shell syntax. Paths use / as the separator, and Java can be referenced as "{java}/java".&#xA;&#xA;The following replacement tokens can be used to build paths ({verpath}, {verindie} and {minecraft} end with /; {path} and {java} do not, so add the separator yourself):&#xA; · {path}: PCL CE's working directory&#xA; · {minecraft}: The .minecraft folder&#xA; · {verpath}: The instance folder&#xA; · {verindie}: The instance folder when instance isolation is enabled, otherwise the .minecraft folder&#xA; · {java}: The Java folder used by the game&#xA;&#xA;The following replacement tokens are also supported:&#xA; · {user}: Username&#xA; · {login}: Login method&#xA; · {uuid}: Player UUID&#xA; · {name}: Instance name&#xA; · {date}, {time}: System date and time&#xA; · {version}: Vanilla game version&#xA;&#xA;Examples:&#xA; · sh "{verpath}test.sh": Run test.sh in the instance folder (or chmod +x it and run "{verpath}test.sh" directly)&#xA; · "{java}/java" -jar "{verpath}test.jar": Use the game's Java to run test.jar in the instance folder&#xA; · xdg-open "{verindie}options.txt": Open the instance settings file with the default application (use open instead on macOS)&#xA;&#xA;It is recommended to wrap paths in double quotes to avoid launch failures caused by spaces in them.&#xA;When the command is executed, the working directory is the current .minecraft folder.</sys:String>
+    <sys:String x:Key="Setup.Launch.Advanced.PreLaunchCommand.ToolTip">Executes a command or program before Minecraft launches, using Windows command prompt syntax.&#xA;&#xA;The following replacement tokens can be used for relative paths ({verpath}, {verindie} and {minecraft} end with \; {path} and {java} do not, so add the separator yourself):&#xA; · {path}: PCL Ice Edition's working directory&#xA; · {minecraft}: The .minecraft folder&#xA; · {verpath}: The instance folder (.minecraft\versions\instance-name\)&#xA; · {verindie}: The instance folder when instance isolation is enabled, otherwise the .minecraft folder&#xA; · {java}: The Java folder used by the game&#xA;&#xA;The following replacement tokens are also supported:&#xA; · {user}: Username&#xA; · {login}: Login method&#xA; · {uuid}: Player UUID&#xA; · {name}: Instance name&#xA; · {date}, {time}: System date and time&#xA; · {version}: Vanilla game version&#xA;&#xA;Examples:&#xA; · "{verpath}test.exe": Run test.exe in the instance folder&#xA; · "{java}\java.exe" -jar "{verpath}test.jar": Use the game's Java to run test.jar in the instance folder&#xA; · notepad "{verindie}options.txt": Open the instance settings file with Notepad&#xA;&#xA;It is recommended to wrap paths in double quotes to avoid launch failures caused by spaces in them.&#xA;When the command is executed, the working directory is the current .minecraft folder.</sys:String>
+    <sys:String x:Key="Setup.Launch.Advanced.PreLaunchCommand.ToolTip.Posix">Executes a command or program before Minecraft launches, using POSIX shell syntax. Paths use / as the separator, and Java can be referenced as "{java}/java".&#xA;&#xA;The following replacement tokens can be used to build paths ({verpath}, {verindie} and {minecraft} end with /; {path} and {java} do not, so add the separator yourself):&#xA; · {path}: PCL Ice Edition's working directory&#xA; · {minecraft}: The .minecraft folder&#xA; · {verpath}: The instance folder&#xA; · {verindie}: The instance folder when instance isolation is enabled, otherwise the .minecraft folder&#xA; · {java}: The Java folder used by the game&#xA;&#xA;The following replacement tokens are also supported:&#xA; · {user}: Username&#xA; · {login}: Login method&#xA; · {uuid}: Player UUID&#xA; · {name}: Instance name&#xA; · {date}, {time}: System date and time&#xA; · {version}: Vanilla game version&#xA;&#xA;Examples:&#xA; · sh "{verpath}test.sh": Run test.sh in the instance folder (or chmod +x it and run "{verpath}test.sh" directly)&#xA; · "{java}/java" -jar "{verpath}test.jar": Use the game's Java to run test.jar in the instance folder&#xA; · xdg-open "{verindie}options.txt": Open the instance settings file with the default application (use open instead on macOS)&#xA;&#xA;It is recommended to wrap paths in double quotes to avoid launch failures caused by spaces in them.&#xA;When the command is executed, the working directory is the current .minecraft folder.</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.PreLaunchCommand.Wait">Wait for command completion before continuing launch</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.Renderer.DirectX12">DirectX 12 (d3d12)</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.Renderer.GameDefault">Game default</sys:String>
@@ -2804,7 +2804,7 @@
     <sys:String x:Key="Setup.Launch.Advanced.Renderer.Warning.Message">Changing this setting will seriously affect game stability and performance. If you do not know what you are doing, do not change this option!&#xA;Are you sure you want to continue?</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.Title">Advanced launch options</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.UseJavaExe">Use java.exe instead of javaw.exe</sys:String>
-    <sys:String x:Key="Setup.Launch.Advanced.UseJavaExe.ToolTip">If the game window does not appear for a long time, try enabling this option. PCL CE will use java.exe to run the game, giving the game process standard input/output streams to avoid possible issues when logs are printed.&#xA;&#xA;Depending on the behaviour of different Java distributions, java.exe may not support features that depend on operating system support, such as HDR colours. Therefore, do not enable this option if everything works normally.</sys:String>
+    <sys:String x:Key="Setup.Launch.Advanced.UseJavaExe.ToolTip">If the game window does not appear for a long time, try enabling this option. PCL Ice Edition will use java.exe to run the game, giving the game process standard input/output streams to avoid possible issues when logs are printed.&#xA;&#xA;Depending on the behaviour of different Java distributions, java.exe may not support features that depend on operating system support, such as HDR colours. Therefore, do not enable this option if everything works normally.</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.UseJavaExe.Unsupported">This option is only available on Windows because other platforms do not distinguish java.exe from javaw.exe.</sys:String>
 
     <!-- Setup.Launch.Memory -->
@@ -2833,11 +2833,11 @@
     <sys:String x:Key="Setup.Launch.Options.IpStack.Ipv6">IPv6 preferred</sys:String>
     <sys:String x:Key="Setup.Launch.Options.IpStack.JavaDefault">Java default</sys:String>
     <sys:String x:Key="Setup.Launch.Options.IpStack.Label">IP protocol preference</sys:String>
-    <sys:String x:Key="Setup.Launch.Options.IpStack.ToolTip">Set the Minecraft IP protocol preference through JVM arguments.&#xA;In general, IPv4 preferred is recommended to ensure that the PCL CE lobby works properly.&#xA;If you need manual IPv6 networking, you can choose another option.&#xA;&#xA;IPv4 preferred: -Djava.net.preferIPv4Stack=true&#xA;Default: no extra arguments&#xA;IPv6 preferred: -Djava.net.preferIPv6Stack=true</sys:String>
-    <sys:String x:Key="Setup.Launch.Options.MsAuth.AuthorizationCode">Authorization Code Flow</sys:String>
+    <sys:String x:Key="Setup.Launch.Options.IpStack.ToolTip">Set the Minecraft IP protocol preference through JVM arguments.&#xA;In general, IPv4 preferred is recommended to ensure that the PCL Ice Edition lobby works properly.&#xA;If you need manual IPv6 networking, you can choose another option.&#xA;&#xA;IPv4 preferred: -Djava.net.preferIPv4Stack=true&#xA;Default: no extra arguments&#xA;IPv6 preferred: -Djava.net.preferIPv6Stack=true</sys:String>
+    <sys:String x:Key="Setup.Launch.Options.MsAuth.AuthorizationCode">Authorisation Code Flow</sys:String>
     <sys:String x:Key="Setup.Launch.Options.MsAuth.DeviceCode">Device Code Flow</sys:String>
     <sys:String x:Key="Setup.Launch.Options.MsAuth.Label">Microsoft login method</sys:String>
-    <sys:String x:Key="Setup.Launch.Options.MsAuth.ToolTip">The Authorization Code Flow opens the Microsoft sign-in page in your browser and returns to the launcher automatically after you sign in, which is simpler.&#xA;The Device Code Flow asks you to enter a code on a web page, but lets you authenticate on any device with a web browser.&#xA;If you encounter issues with the Authorization Code Flow, try using the Device Code Flow.&#xA;If you are temporarily logging in on a public computer, Device Code Flow is recommended.</sys:String>
+    <sys:String x:Key="Setup.Launch.Options.MsAuth.ToolTip">The Authorisation Code Flow opens the Microsoft sign-in page in your browser and returns to the launcher automatically after you sign in, which is simpler.&#xA;The Device Code Flow asks you to enter a code on a web page, but lets you authenticate on any device with a web browser.&#xA;If you encounter issues with the Authorisation Code Flow, try using the Device Code Flow.&#xA;If you are temporarily logging in on a public computer, Device Code Flow is recommended.</sys:String>
     <sys:String x:Key="Setup.Launch.Options.Priority.AboveNormal">High (prioritises game performance, but may cause other programmes to lag)</sys:String>
     <sys:String x:Key="Setup.Launch.Options.Priority.BelowNormal">Low (prioritises other programmes, but may cause the game to lag; suitable for running in the background)</sys:String>
     <sys:String x:Key="Setup.Launch.Options.Priority.High">Very high (use with caution, may severely impact other programmes)</sys:String>
@@ -2926,7 +2926,7 @@
     <sys:String x:Key="Setup.Log.Device.Copy">Copy to clipboard</sys:String>
     <sys:String x:Key="Setup.Log.Device.Export">Export as TXT</sys:String>
     <sys:String x:Key="Setup.Log.Device.Export.Failed">Failed to save device information</sys:String>
-    <sys:String x:Key="Setup.Log.Device.Export.Filter">PCL CE device information|*.txt</sys:String>
+    <sys:String x:Key="Setup.Log.Device.Export.Filter">PCL Ice Edition device information|*.txt</sys:String>
     <sys:String x:Key="Setup.Log.Device.Export.SaveTitle">Export device information</sys:String>
     <sys:String x:Key="Setup.Log.Device.Export.Success">Device information saved!</sys:String>
     <sys:String x:Key="Setup.Log.Device.Field.Administrator">Administrator</sys:String>
@@ -2997,10 +2997,10 @@
     <sys:String x:Key="Setup.Log.Device.Section.Processor">Processor</sys:String>
     <sys:String x:Key="Setup.Log.Device.Section.Runtime">Runtime</sys:String>
     <sys:String x:Key="Setup.Log.Device.Summary.Caption">Current device</sys:String>
-    <sys:String x:Key="Setup.Log.Device.Summary.DeviceLine">PCL CE {0} · {1}</sys:String>
+    <sys:String x:Key="Setup.Log.Device.Summary.DeviceLine">PCL Ice Edition {0} · {1}</sys:String>
     <sys:String x:Key="Setup.Log.Device.Summary.HardwareLine">{0} · {1}</sys:String>
     <sys:String x:Key="Setup.Log.Device.Text.CapturedAt">Generated at: {0}</sys:String>
-    <sys:String x:Key="Setup.Log.Device.Text.Header">PCL CE device information</sys:String>
+    <sys:String x:Key="Setup.Log.Device.Text.Header">PCL Ice Edition device information</sys:String>
     <sys:String x:Key="Setup.Log.Device.Text.LauncherVersion">Launcher version: {0}</sys:String>
     <sys:String x:Key="Setup.Log.Device.Title">Device information</sys:String>
     <sys:String x:Key="Setup.Log.Device.Value.None">None</sys:String>
@@ -3008,7 +3008,7 @@
     <sys:String x:Key="Setup.Log.Export">Export log</sys:String>
     <sys:String x:Key="Setup.Log.ExportAll">Export all logs</sys:String>
     <sys:String x:Key="Setup.Log.ExportFailed">Failed to save log</sys:String>
-    <sys:String x:Key="Setup.Log.ExportFilter">PCL CE log archive|*.zip</sys:String>
+    <sys:String x:Key="Setup.Log.ExportFilter">PCL Ice Edition log archive|*.zip</sys:String>
     <sys:String x:Key="Setup.Log.ExportSaveTitle">Export log file</sys:String>
     <sys:String x:Key="Setup.Log.ExportSuccess">Log saved successfully!</sys:String>
     <sys:String x:Key="Setup.Log.OpenDirectory">Open log folder</sys:String>
@@ -3019,7 +3019,7 @@
     <!-- Setup.Misc -->
 
     <sys:String x:Key="Setup.Misc.Error.InitFailed">Failed to initialise miscellaneous settings</sys:String>
-    <sys:String x:Key="Setup.Misc.HardwareAcceleration.RestartNotice">This change will take effect after restarting PCL CE.</sys:String>
+    <sys:String x:Key="Setup.Misc.HardwareAcceleration.RestartNotice">This change will take effect after restarting PCL Ice Edition.</sys:String>
     <sys:String x:Key="Setup.Misc.Initialized">Miscellaneous settings have been initialised!</sys:String>
 
     <!-- Setup.Misc.Debug -->
@@ -3073,12 +3073,12 @@
     <sys:String x:Key="Setup.Misc.System.Announcement.ImportantOnly">Show announcements only when important</sys:String>
     <sys:String x:Key="Setup.Misc.System.DisableHardwareAcceleration">Disable hardware acceleration</sys:String>
     <sys:String x:Key="Setup.Misc.System.ExportSettings">Export settings</sys:String>
-    <sys:String x:Key="Setup.Misc.System.ExportSettings.Filter">PCL CE config file (*.json)|*.json</sys:String>
+    <sys:String x:Key="Setup.Misc.System.ExportSettings.Filter">PCL Ice Edition config file (*.json)|*.json</sys:String>
     <sys:String x:Key="Setup.Misc.System.ExportSettings.SaveTitle">Select save location</sys:String>
     <sys:String x:Key="Setup.Misc.System.ExportSettings.Success">Settings exported successfully!</sys:String>
     <sys:String x:Key="Setup.Misc.System.ImportSettings">Import settings</sys:String>
     <sys:String x:Key="Setup.Misc.System.ImportSettings.SelectTitle">Select config file</sys:String>
-    <sys:String x:Key="Setup.Misc.System.ImportSettings.Success.Message">Settings imported successfully! Please restart PCL CE to apply them...</sys:String>
+    <sys:String x:Key="Setup.Misc.System.ImportSettings.Success.Message">Settings imported successfully! Please restart PCL Ice Edition to apply them...</sys:String>
     <sys:String x:Key="Setup.Misc.System.ImportSettings.Success.Restart">Restart</sys:String>
     <sys:String x:Key="Setup.Misc.System.ResetHints">Reset hint states</sys:String>
     <sys:String x:Key="Setup.Misc.System.ResetHints.Title">Confirm reset</sys:String>
@@ -3087,11 +3087,11 @@
     <sys:String x:Key="Setup.Misc.System.MaxLogLines">Real-time log lines</sys:String>
     <sys:String x:Key="Setup.Misc.System.MaxLogLines.ToolTip">Maximum number of lines displayed in the real-time log feature. Old logs are automatically deleted when exceeded.</sys:String>
     <sys:String x:Key="Setup.Misc.System.MaxLogLines.Unlimited">Unlimited</sys:String>
-    <sys:String x:Key="Setup.Misc.System.StopUsingPclCe">Stop using PCL CE</sys:String>
+    <sys:String x:Key="Setup.Misc.System.StopUsingPclCe">Stop using PCL Ice Edition</sys:String>
     <sys:String x:Key="Setup.Misc.System.StopUsingPclCe.ContinueAndRemove">Continue and remove instance configs</sys:String>
-    <sys:String x:Key="Setup.Misc.System.StopUsingPclCe.Message">This will delete all PCL CE settings, cached data, saved account information, and other related data from this computer. Your acceptance of any licence agreements will also be revoked. PCL CE will close automatically when the process is complete.&#xA;&#xA;The following cannot be removed automatically:&#xA;- Local data from other PCL CE installations on this computer&#xA;- Your Natayark account&#xA;&#xA;To also remove PCL CE configuration files from Minecraft instances, choose 'Continue and remove instance configs'. This will not affect Minecraft settings, mods, saves, or other game data.&#xA;&#xA;This action cannot be undone. Are you sure you want to continue?</sys:String>
-    <sys:String x:Key="Setup.Misc.System.StopUsingPclCe.Message.Final">This is the final warning! Are you sure you want to continue?&#xA;All PCL CE data on this computer will be lost forever! (A long time!)</sys:String>
-    <sys:String x:Key="Setup.Misc.System.StopUsingPclCe.Title">Stop using PCL CE?</sys:String>
+    <sys:String x:Key="Setup.Misc.System.StopUsingPclCe.Message">This will delete all PCL Ice Edition settings, cached data, saved account information, and other related data from this computer. Your acceptance of any licence agreements will also be revoked. PCL Ice Edition will close automatically when the process is complete.&#xA;&#xA;The following cannot be removed automatically:&#xA;- Local data from other PCL Ice Edition installations on this computer&#xA;- Your Natayark account&#xA;&#xA;To also remove PCL Ice Edition configuration files from Minecraft instances, choose 'Continue and remove instance configs'. This will not affect Minecraft settings, mods, saves, or other game data.&#xA;&#xA;This action cannot be undone. Are you sure you want to continue?</sys:String>
+    <sys:String x:Key="Setup.Misc.System.StopUsingPclCe.Message.Final">This is the final warning! Are you sure you want to continue?&#xA;All PCL Ice Edition data on this computer will be lost forever! (A long time!)</sys:String>
+    <sys:String x:Key="Setup.Misc.System.StopUsingPclCe.Title">Stop using PCL Ice Edition?</sys:String>
     <sys:String x:Key="Setup.Misc.System.Telemetry">Enable telemetry data collection</sys:String>
     <sys:String x:Key="Setup.Misc.System.Telemetry.ToolTip">When enabled, the launcher will collect and report errors and device environment information. This helps developers fix potential issues and better plan and develop the launcher.&#xA;The following information will be collected: launcher errors, launcher version information and identifier, Windows system version and architecture, installed physical memory size, NAT and IPv6 support status, and whether original PCL, HMCL, or BakaXL have been used.&#xA;&#xA;This data is not associated with you, and we will never sell it to any third party. Not enabling this will not affect other features, but may affect developers' ability to fix potential bugs.&#xA;&#xA;This change will take effect after restarting the launcher.</sys:String>
     <sys:String x:Key="Setup.Misc.System.Title">System</sys:String>
@@ -3116,7 +3116,7 @@
     <!-- Setup.Ui.Background -->
 
     <sys:String x:Key="Setup.Ui.Background.Blur">Background blur</sys:String>
-    <sys:String x:Key="Setup.Ui.Background.Blur.ToolTip">Strong blur may cause serious FPS drops in the launcher. Please use it cautiously.&#xA;It is not recommended to enable blur when making a modpack to ensure that PCL CE can run smoothly on low-performance devices.</sys:String>
+    <sys:String x:Key="Setup.Ui.Background.Blur.ToolTip">Strong blur may cause serious FPS drops in the launcher. Please use it cautiously.&#xA;It is not recommended to enable blur when making a modpack to ensure that PCL Ice Edition can run smoothly on low-performance devices.</sys:String>
     <sys:String x:Key="Setup.Ui.Background.Clear">Clear all</sys:String>
     <sys:String x:Key="Setup.Ui.Background.Clear.Confirm.Message">All files in the background folder are about to be deleted. This operation is irrevocable. Are you sure?</sys:String>
     <sys:String x:Key="Setup.Ui.Background.Clear.Success">The background has been cleared!</sys:String>
@@ -3124,7 +3124,7 @@
     <sys:String x:Key="Setup.Ui.Background.ColorOverlay">Overlay coloured background</sys:String>
     <sys:String x:Key="Setup.Ui.Background.ContentAdapt">Adaptive</sys:String>
     <sys:String x:Key="Setup.Ui.Background.NoAvailableContent">No available background detected!</sys:String>
-    <sys:String x:Key="Setup.Ui.Background.OpenFolder.ToolTip">Put background images or videos in this folder. PCL CE will randomly load one each time it starts.</sys:String>
+    <sys:String x:Key="Setup.Ui.Background.OpenFolder.ToolTip">Put background images or videos in this folder. PCL Ice Edition will randomly load one each time it starts.</sys:String>
     <sys:String x:Key="Setup.Ui.Background.Refresh">Refresh</sys:String>
     <sys:String x:Key="Setup.Ui.Background.Refresh.Success">The background has been refreshed: {0}</sys:String>
     <sys:String x:Key="Setup.Ui.Background.Refresh.ToolTip">Randomly load a background image or video from this folder</sys:String>
@@ -3234,7 +3234,7 @@
     <sys:String x:Key="Setup.Ui.Homepage.NetUpdate">Online</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.NetUpdate.Hint">Get homepage content from the specified URL. Server owners can also use it to update server announcements dynamically.&#xA;If you have created a stable online homepage, click this hint to share it. Approved submissions may be added to the presets!</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.NetWarning">Please exercise caution when using homepages provided by strangers. Malicious homepages may cause harm!</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.MigrationWarning">PCL CE has fully migrated to Avalonia UI. Please use AXAML homepage files where possible. Legacy WPF XAML custom homepages have limited support and are not recommended. Homepage authors are also encouraged to switch to the new AXAML format.</sys:String>
+    <sys:String x:Key="Setup.Ui.Homepage.MigrationWarning">PCL Ice Edition has fully migrated to Avalonia UI. Please use AXAML homepage files where possible. Legacy WPF XAML custom homepages have limited support and are not recommended. Homepage authors are also encouraged to switch to the new AXAML format.</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.PresetLabel">Homepage presets</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Refresh">Refresh</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Refresh.Success">Homepage refreshed!</sys:String>
@@ -3258,7 +3258,7 @@
     <sys:String x:Key="Setup.Ui.Homepage.Preset.Bangumi">[WPF] Bangumi Anime (Author: wzyaeu)</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Preset.OpenBmclapi">[WPF] OpenBMCLAPI Dashboard Lite (Authors: Silverteal, Mxmilu666)</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Preset.OpenMcim">OpenMCIM Dashboard (Author: SALTWOOD)</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.PclAnnouncement">[WPF] PCL CE Announcements</sys:String>
+    <sys:String x:Key="Setup.Ui.Homepage.Preset.PclAnnouncement">PCL Ice Edition announcements</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Preset.PclManual">[WPF] PCL New Feature Manual (Author: WForst-Breeze)</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Preset.PclMarket">PCL Homepage Market (Author: MoYuan-CN)</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Preset.PclNews">PCL News Bulletin (Author: Joker2184)</sys:String>
@@ -3288,12 +3288,12 @@
     <sys:String x:Key="Setup.Ui.Music.Clear.Confirm.Message">All files in the music folder are about to be deleted. This operation is irrevocable. Are you sure?</sys:String>
     <sys:String x:Key="Setup.Ui.Music.Delete.Success">The music has been deleted!</sys:String>
     <sys:String x:Key="Setup.Ui.Music.Deleting">Deleting music...</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.OpenFolder.ToolTip">Put the music in this folder, and PCL CE will play all of them.</sys:String>
+    <sys:String x:Key="Setup.Ui.Music.OpenFolder.ToolTip">Put the music in this folder, and PCL Ice Edition will play all of them.</sys:String>
     <sys:String x:Key="Setup.Ui.Music.Refresh">Refresh</sys:String>
     <sys:String x:Key="Setup.Ui.Music.Refresh.ToolTip">Refresh the playlist and play music on the list.</sys:String>
     <sys:String x:Key="Setup.Ui.Music.Shuffle">Shuffle playing</sys:String>
     <sys:String x:Key="Setup.Ui.Music.Smtc">Integrate with System Media Transport Controls (SMTC)</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Smtc.ToolTip">When enabled, you can use the system control centre and shortcuts to control PCL CE's media playback.&#xA;Can be used with software such as Lyricify Lite or FluentFlyout.</sys:String>
+    <sys:String x:Key="Setup.Ui.Music.Smtc.ToolTip">When enabled, you can use the system control centre and shortcuts to control PCL Ice Edition's media playback.&#xA;Can be used with software such as Lyricify Lite or FluentFlyout.</sys:String>
     <sys:String x:Key="Setup.Ui.Music.StartInGame">Play whilst an instance is running</sys:String>
     <sys:String x:Key="Setup.Ui.Music.StopInGame">Play whilst no instance is running</sys:String>
     <sys:String x:Key="Setup.Ui.Music.Title">Musics</sys:String>
@@ -3350,7 +3350,7 @@
     <sys:String x:Key="Setup.Update.Latest">Already up to date</sys:String>
     <sys:String x:Key="Setup.Update.MirrorChyanCdk.Get">Get CDK</sys:String>
     <sys:String x:Key="Setup.Update.MirrorChyanCdk.Label">MirrorChyan CDK</sys:String>
-    <sys:String x:Key="Setup.Update.MirrorChyanCdk.ToolTip">MirrorChyan (mirrorchyan.com) is a paid third-party application distribution platform that provides high-speed download sources in China.&#xA;This is an optional service. Leaving the CDK blank does not affect normal use or updates.&#xA;If you have a MirrorChyan CDK, you can provide it to PCL CE, and the launcher will prioritise its high-speed download source for software updates. This can also help reduce pressure on the community update server...</sys:String>
+    <sys:String x:Key="Setup.Update.MirrorChyanCdk.ToolTip">MirrorChyan (mirrorchyan.com) is a paid third-party application distribution platform that provides high-speed download sources in China.&#xA;This is an optional service. Leaving the CDK blank does not affect normal use or updates.&#xA;If you have a MirrorChyan CDK, you can provide it to PCL Ice Edition, and the launcher will prioritise its high-speed download source for software updates. This can also help reduce pressure on the community update server...</sys:String>
     <sys:String x:Key="Setup.Update.OtherOptions.Placeholder">AquaCL 3 is the first major update of PCL CE. It brings a refreshing new design, uses the latest development technologies, completely rebuilds the core experience, and adds support for macOS, Linux, and other platforms.</sys:String>
     <sys:String x:Key="Setup.Update.OtherOptions.Title">Other update options - upgrade to AquaCL</sys:String>
     <sys:String x:Key="Setup.Update.RestartInstall">Restart to install</sys:String>
@@ -3401,7 +3401,7 @@
 
     <!-- SystemDialog -->
 
-    <sys:String x:Key="SystemDialog.Browser.OpenFailed.Message">PCL CE could not open this link. The link was copied to the clipboard and can be opened manually.&#xA;&#xA;Link: {0}</sys:String>
+    <sys:String x:Key="SystemDialog.Browser.OpenFailed.Message">PCL Ice Edition could not open this link. The link was copied to the clipboard and can be opened manually.&#xA;&#xA;Link: {0}</sys:String>
     <sys:String x:Key="SystemDialog.Browser.OpenFailed.Title">Failed to open link</sys:String>
     <sys:String x:Key="SystemDialog.Fatal.Message.WithFeedbackGuidance">{0}&#xA;&#xA;If you think this is a launcher issue, please submit feedback so it can be investigated.&#xA;Export logs: Settings → View logs → Export all logs</sys:String>
     <sys:String x:Key="SystemDialog.Fatal.Title">Fatal error</sys:String>
@@ -3411,7 +3411,7 @@
     <sys:String x:Key="SystemDialog.Folder.OpenFailed.Message">Failed to open File Explorer. Try closing security software, such as 360 Total Security.&#xA;&#xA;Path: {0}</sys:String>
     <sys:String x:Key="SystemDialog.Folder.SelectTitle">Select folder</sys:String>
     <sys:String x:Key="SystemDialog.Startup.DotNetRuntimeOutdated.Message">Your .NET Desktop Runtime is outdated or corrupted. Please reinstall .NET {0}.</sys:String>
-    <sys:String x:Key="SystemDialog.Startup.InitializationTitle">PCL CE failed to initialise</sys:String>
+    <sys:String x:Key="SystemDialog.Startup.InitializationTitle">PCL Ice Edition failed to initialise</sys:String>
 
     <!-- SystemDialog.Error -->
 
@@ -3453,7 +3453,7 @@
     <sys:String x:Key="Tools.GameLink.Error.NetworkTestFailed">Failed to get network test results. See the details below.</sys:String>
     <sys:String x:Key="Tools.GameLink.Error.ServerExit">An error occurred whilst exiting the server!</sys:String>
     <sys:String x:Key="Tools.GameLink.Error.ServerMessage">A lobby server error occurred.&#xA;&#xA;Original error:&#xA;{0}</sys:String>
-    <sys:String x:Key="Tools.GameLink.Error.UpdateRequired">Please update to the latest PCL CE to use lobby features.</sys:String>
+    <sys:String x:Key="Tools.GameLink.Error.UpdateRequired">Please update to the latest PCL Ice Edition to use lobby features.</sys:String>
     <sys:String x:Key="Tools.GameLink.Eula.Disabled">Lobby feature disabled!</sys:String>
     <sys:String x:Key="Tools.GameLink.Eula.NotAccepted">You haven't accepted the lobby terms yet</sys:String>
     <sys:String x:Key="Tools.GameLink.Eula.RevokeConfirm">Are you sure you want to revoke the lobby agreement authorisation?</sys:String>
@@ -3495,13 +3495,13 @@
     <!-- Tools.GameLink.Agreement -->
 
     <sys:String x:Key="Tools.GameLink.Agreement.Accept">I have read and agree</sys:String>
-    <sys:String x:Key="Tools.GameLink.Agreement.Body">By using the lobby feature, you agree to the following terms:&#xA;&#xA;I agree to comply with applicable laws and regulations and will not use the lobby feature for illegal or prohibited purposes.&#xA;I agree to bear all risks associated with using the lobby feature.&#xA;I acknowledge and agree that PCL CE collects processed device identifiers, Natayark ID, and other information, and may provide them to law enforcement when necessary.&#xA;To protect minors' personal information, I confirm that I am at least 14 years old before using the lobby.&#xA;&#xA;Additionally, you must also agree to the PCL CE lobby privacy policy and the Natayark OpenID terms of service.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Agreement.Description">Service documents and introductions used by PCL CE Lobby are listed below.</sys:String>
+    <sys:String x:Key="Tools.GameLink.Agreement.Body">By using the lobby feature, you agree to the following terms:&#xA;&#xA;I agree to comply with applicable laws and regulations and will not use the lobby feature for illegal or prohibited purposes.&#xA;I agree to bear all risks associated with using the lobby feature.&#xA;I acknowledge and agree that PCL Ice Edition collects processed device identifiers, Natayark ID, and other information, and may provide them to law enforcement when necessary.&#xA;To protect minors' personal information, I confirm that I am at least 14 years old before using the lobby.&#xA;&#xA;Additionally, you must also agree to the PCL Ice Edition lobby privacy policy and the Natayark OpenID terms of service.</sys:String>
+    <sys:String x:Key="Tools.GameLink.Agreement.Description">Service documents and introductions used by PCL Ice Edition Lobby are listed below.</sys:String>
     <sys:String x:Key="Tools.GameLink.Agreement.NatayarkTerms">Natayark OpenID ToS</sys:String>
     <sys:String x:Key="Tools.GameLink.Agreement.NatayarkTermsInfo">View Natayark OpenID terms of service.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Agreement.PrivacyPolicy">PCL CE Lobby Privacy Policy</sys:String>
-    <sys:String x:Key="Tools.GameLink.Agreement.PrivacyPolicyInfo">Learn how PCL CE handles your personal information.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Agreement.Title">PCL CE Lobby Terms &amp; Conditions</sys:String>
+    <sys:String x:Key="Tools.GameLink.Agreement.PrivacyPolicy">PCL Ice Edition Lobby Privacy Policy</sys:String>
+    <sys:String x:Key="Tools.GameLink.Agreement.PrivacyPolicyInfo">Learn how PCL Ice Edition handles your personal information.</sys:String>
+    <sys:String x:Key="Tools.GameLink.Agreement.Title">PCL Ice Edition Lobby Terms &amp; Conditions</sys:String>
 
     <!-- Tools.GameLink.Finish -->
 
@@ -3538,7 +3538,7 @@
     <sys:String x:Key="Tools.GameLink.Natayark.Login">Log in to Natayark</sys:String>
     <sys:String x:Key="Tools.GameLink.Natayark.LoginComplete">Login completed</sys:String>
     <sys:String x:Key="Tools.GameLink.Natayark.LoginFailed">NAID login failed. Please log in again in Settings.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.LoginPrompt">PCL CE will open a login page. Please complete the login in your browser, then return to the launcher to continue.</sys:String>
+    <sys:String x:Key="Tools.GameLink.Natayark.LoginPrompt">PCL Ice Edition will open a login page. Please complete the login in your browser, then return to the launcher to continue.</sys:String>
     <sys:String x:Key="Tools.GameLink.Natayark.LoginTitle">Log in to Natayark Network</sys:String>
     <sys:String x:Key="Tools.GameLink.Natayark.LogoutComplete">Logged out!</sys:String>
     <sys:String x:Key="Tools.GameLink.Natayark.LogoutConfirm">Are you sure you want to log out?</sys:String>
@@ -3577,7 +3577,7 @@
     <sys:String x:Key="Tools.Test.Dependency.MissingMessage">Required dependency '{0}' is missing.&#xA;&#xA;Click OK to open Microsoft Store.</sys:String>
     <sys:String x:Key="Tools.Test.Dependency.Title">Dependency check</sys:String>
     <sys:String x:Key="Tools.Test.Error.OperationFailed">A test utility operation failed. See the details below.</sys:String>
-    <sys:String x:Key="Tools.Test.LaunchCount.Message">PCL CE has launched games for you {0} times.</sys:String>
+    <sys:String x:Key="Tools.Test.LaunchCount.Message">PCL Ice Edition has launched games for you {0} times.</sys:String>
     <sys:String x:Key="Tools.Test.LaunchCount.Title">View launch count</sys:String>
     <sys:String x:Key="Tools.Test.ServerQuery.Title">Check server</sys:String>
     <sys:String x:Key="Tools.Test.Title">Utilities</sys:String>
@@ -3613,19 +3613,19 @@
     <!-- Tools.Test.Clean -->
 
     <sys:String x:Key="Tools.Test.Clean.Cleared">Cache cleared</sys:String>
-    <sys:String x:Key="Tools.Test.Clean.ClearedMessage">Cleaned {0} files!&#xA;PCL CE will restart...</sys:String>
+    <sys:String x:Key="Tools.Test.Clean.ClearedMessage">Cleaned {0} files!&#xA;PCL Ice Edition will restart...</sys:String>
     <sys:String x:Key="Tools.Test.Clean.CloseGameFirst">Please close all running games first...</sys:String>
-    <sys:String x:Key="Tools.Test.Clean.ConfirmMessage">About to clean game logs, error reports, caches, and other files.&#xA;These folders should not contain important files, but are you sure you want to continue?&#xA;&#xA;PCL CE will restart automatically after cleanup.</sys:String>
+    <sys:String x:Key="Tools.Test.Clean.ConfirmMessage">About to clean game logs, error reports, caches, and other files.&#xA;These folders should not contain important files, but are you sure you want to continue?&#xA;&#xA;PCL Ice Edition will restart automatically after cleanup.</sys:String>
     <sys:String x:Key="Tools.Test.Clean.ConfirmTitle">Confirm cleanup</sys:String>
     <sys:String x:Key="Tools.Test.Clean.NoFiles">No files to clean!</sys:String>
     <sys:String x:Key="Tools.Test.Clean.Title">Clean game junk</sys:String>
-    <sys:String x:Key="Tools.Test.Clean.ToolTip">Clean PCL CE cache, Minecraft logs, crash reports, and other junk files</sys:String>
+    <sys:String x:Key="Tools.Test.Clean.ToolTip">Clean PCL Ice Edition cache, Minecraft logs, crash reports, and other junk files</sys:String>
     <sys:String x:Key="Tools.Test.Clean.WaitForDownload">Please wait for all downloads to complete before cleaning...</sys:String>
 
     <!-- Tools.Test.CustomDownload -->
 
     <sys:String x:Key="Tools.Test.CustomDownload.Aborted">{0} aborted!</sys:String>
-    <sys:String x:Key="Tools.Test.CustomDownload.Description">Use PCL CE's high-speed multi-threaded download engine to download any file. Note: some websites may return 403 Forbidden errors and cannot be downloaded.</sys:String>
+    <sys:String x:Key="Tools.Test.CustomDownload.Description">Use PCL Ice Edition's high-speed multi-threaded download engine to download any file. Note: some websites may return 403 Forbidden errors and cannot be downloaded.</sys:String>
     <sys:String x:Key="Tools.Test.CustomDownload.FileName">File name</sys:String>
     <sys:String x:Key="Tools.Test.CustomDownload.Finished">{0} completed!</sys:String>
     <sys:String x:Key="Tools.Test.CustomDownload.LoaderName">Custom download file: {0} </sys:String>
@@ -3658,11 +3658,11 @@
     <sys:String x:Key="Tools.Test.Shortcut.ConfirmMessage">This shortcut will not be automatically removed. Please remove it manually before deleting/moving the launcher.&#xA;&#xA;{0} location: {1}&#xA;{2} location: {3}</sys:String>
     <sys:String x:Key="Tools.Test.Shortcut.Created">Shortcut created on {0}</sys:String>
     <sys:String x:Key="Tools.Test.Shortcut.Desktop">Desktop</sys:String>
-    <sys:String x:Key="Tools.Test.Shortcut.FileName">PCL CE{0}</sys:String>
+    <sys:String x:Key="Tools.Test.Shortcut.FileName">PCL Ice Edition{0}</sys:String>
     <sys:String x:Key="Tools.Test.Shortcut.SelectLocation">Select shortcut location</sys:String>
     <sys:String x:Key="Tools.Test.Shortcut.StartMenu">Start menu</sys:String>
     <sys:String x:Key="Tools.Test.Shortcut.Title">Create shortcut</sys:String>
-    <sys:String x:Key="Tools.Test.Shortcut.ToolTip">Create a shortcut to the PCL CE executable</sys:String>
+    <sys:String x:Key="Tools.Test.Shortcut.ToolTip">Create a shortcut to the PCL Ice Edition executable</sys:String>
 
     <!-- Tools.Test.Skin -->
 
@@ -3680,17 +3680,17 @@
     <sys:String x:Key="Update.Action">Update</sys:String>
     <sys:String x:Key="Update.Available">A new launcher version is available ({0} -&gt; {1})&#xA;Update now?</sys:String>
     <sys:String x:Key="Update.Check.Failed">Unable to get latest version information. Please check your network connection.</sys:String>
-    <sys:String x:Key="Update.CommunityNotice.Body">You are using PCL CE from PCL-Community. Please DO NOT report issues to the original repository!&#xA;PCL-Community and its members are not affiliated with LTCat (龙腾猫跃), and do not guarantee your usage.&#xA;&#xA;If you downloaded PCL CE by mistake, we recommend using the original PCL instead.&#xA;If you downloaded PCL CE by mistake, we recommend using the original PCL instead.&#xA;If you downloaded PCL CE by mistake, we recommend using the original PCL instead.&#xA;&#xA;Differences from the original version:&#xA;- Themes: only some fixed blue themes; no plans to add new themes.&#xA;- Toolbox: some content from the original version is missing (Echo Cave, Don't Click).&#xA;&#xA;This message will be shown once after a launcher update.</sys:String>
+    <sys:String x:Key="Update.CommunityNotice.Body">You are using PCL Ice Edition, an independent third-party modification of PCL and PCL Community Edition. Please report issues to the PCL Ice Edition repository, not the original PCL or PCL Community Edition repositories.&#xA;&#xA;The original PCL author is LTCat (龙腾猫跃). PCL Ice Edition is independently maintained and is not an official release from LTCat or PCL-Community.&#xA;&#xA;This edition includes movable data and account storage protected by your own password, English localisation, and advanced account sign-in options. Support for the original authors and purchasing Minecraft are still encouraged.&#xA;&#xA;This notice is shown once after a launcher update.</sys:String>
     <sys:String x:Key="Update.CommunityNotice.Confirm">I understand</sys:String>
-    <sys:String x:Key="Update.CommunityNotice.Title">PCL CE notice</sys:String>
+    <sys:String x:Key="Update.CommunityNotice.Title">PCL Ice Edition notice</sys:String>
     <sys:String x:Key="Update.Error.FetchFailed">Failed to get launcher update. Please check your network connection.</sys:String>
     <sys:String x:Key="Update.Error.FileNotFound">Update file not found</sys:String>
     <sys:String x:Key="Update.Error.OperationFailed">An update operation failed. See the details below.</sys:String>
     <sys:String x:Key="Update.Error.Sha256Mismatch">Update file SHA256 mismatch. Expected: {0}, actual: {1}</sys:String>
     <sys:String x:Key="Update.Error.UnableToGetUpdate">Unable to get update information</sys:String>
     <sys:String x:Key="Update.Error.UpdateBlocked">Update failed</sys:String>
-    <sys:String x:Key="Update.Error.UpdateBlockedMessage">PCL CE cannot update because it was blocked by Windows Security or does not have sufficient permissions.&#xA;Please add the PCL CE folder to the exclusion list, or manually replace the current file with {0}PCL\Plain Craft Launcher Community Edition.exe!</sys:String>
-    <sys:String x:Key="Update.Service.PclCe">PCL CE service</sys:String>
+    <sys:String x:Key="Update.Error.UpdateBlockedMessage">PCL Ice Edition cannot update because it was blocked by Windows Security or does not have sufficient permissions.&#xA;Please add the PCL Ice Edition folder to the exclusion list, or manually replace the current file with {0}PCL\Plain Craft Launcher Community Edition.exe!</sys:String>
+    <sys:String x:Key="Update.Service.PclCe">PCL Ice Edition service</sys:String>
     <sys:String x:Key="Update.Title">Launcher update</sys:String>
     <sys:String x:Key="Update.ManualDownloadRequired">In-app update installation is not available on this platform. Please download it manually from the release page.</sys:String>
 
@@ -3736,39 +3736,39 @@
     <sys:String x:Key="Watcher.Progress.OpenAlLoaded">Log 4/5: OpenAL loaded</sys:String>
     <sys:String x:Key="Watcher.Progress.TexturesLoaded">Log 5/5: Textures loaded</sys:String>
     <sys:String x:Key="Watcher.Progress.UserSet">Log 2/5: Game user set</sys:String>
-    <sys:String x:Key="Watcher.SecurityBlocked">PCL CE cannot access the game window due to anti-cheat or security software</sys:String>
+    <sys:String x:Key="Watcher.SecurityBlocked">PCL Ice Edition cannot access the game window due to anti-cheat or security software</sys:String>
     <sys:String x:Key="Watcher.Start">Started Minecraft log monitoring</sys:String>
     <sys:String x:Key="Watcher.WindowLoaded">Minecraft window loaded: {0} ({1})</sys:String>
     <sys:String x:Key="Watcher.WindowMaximized">Minecraft window maximised: {0}</sys:String>
 
     <sys:String x:Key="Tools.Test.Dependency.MissingTitle">Missing dependency</sys:String>
     <sys:String x:Key="Instance.Export.Task.Prefix">Export instance</sys:String>
-    <sys:String x:Key="Download.Feature.Migrating">正在遷移</sys:String>
-    <sys:String x:Key="Download.Feature.Migrating.Description">正在遷移下載資料，請稍候。</sys:String>
-    <sys:String x:Key="Download.Install.Finished">安裝完成</sys:String>
-    <sys:String x:Key="Download.Install.InstanceLocation">實例位置</sys:String>
-    <sys:String x:Key="Download.Install.InstanceName">實例名稱</sys:String>
-    <sys:String x:Key="Download.Install.Loader.Unsupported">不支援的載入器</sys:String>
-    <sys:String x:Key="Download.Install.NameInvalid">實例名稱無效</sys:String>
-    <sys:String x:Key="Download.Install.NoFolder">未選擇資料夾</sys:String>
-    <sys:String x:Key="Download.Install.Section.Instance">實例</sys:String>
-    <sys:String x:Key="Download.Install.Section.Loader">載入器</sys:String>
-    <sys:String x:Key="Download.Install.Section.Version">版本</sys:String>
-    <sys:String x:Key="Download.Install.Title">安裝</sys:String>
-    <sys:String x:Key="Instance.Saves.Datapack.Delete.ConfirmTitle">刪除資料包</sys:String>
+    <sys:String x:Key="Download.Feature.Migrating">Migrating</sys:String>
+    <sys:String x:Key="Download.Feature.Migrating.Description">Migrating download data, please wait.</sys:String>
+    <sys:String x:Key="Download.Install.Finished">Installation finished</sys:String>
+    <sys:String x:Key="Download.Install.InstanceLocation">Instance location</sys:String>
+    <sys:String x:Key="Download.Install.InstanceName">Instance name</sys:String>
+    <sys:String x:Key="Download.Install.Loader.Unsupported">Unsupported loader</sys:String>
+    <sys:String x:Key="Download.Install.NameInvalid">Invalid instance name</sys:String>
+    <sys:String x:Key="Download.Install.NoFolder">No folder selected</sys:String>
+    <sys:String x:Key="Download.Install.Section.Instance">Instance</sys:String>
+    <sys:String x:Key="Download.Install.Section.Loader">Loader</sys:String>
+    <sys:String x:Key="Download.Install.Section.Version">Version</sys:String>
+    <sys:String x:Key="Download.Install.Title">Install</sys:String>
+    <sys:String x:Key="Instance.Saves.Datapack.Delete.ConfirmTitle">Delete datapack</sys:String>
     <sys:String x:Key="Instance.Saves.Datapack.Delete.ConfirmMessage">Delete datapack {0}?&#xA;It will be moved to the recycle bin.</sys:String>
     <sys:String x:Key="Instance.Saves.Datapack.Delete.ConfirmPermanent">Permanently delete datapack {0}?&#xA;The recycle bin is unavailable, so this cannot be undone!</sys:String>
-    <sys:String x:Key="Instance.Saves.Delete.ConfirmTitle">刪除存檔</sys:String>
+    <sys:String x:Key="Instance.Saves.Delete.ConfirmTitle">Delete save</sys:String>
     <sys:String x:Key="Instance.Saves.Delete.ConfirmMessage">Delete save {0}?&#xA;It will be moved to the recycle bin.</sys:String>
     <sys:String x:Key="Instance.Saves.Delete.ConfirmPermanent">Permanently delete save {0}?&#xA;The recycle bin is unavailable, so this cannot be undone!</sys:String>
-    <sys:String x:Key="Instance.Saves.DeletedPermanent">已永久刪除</sys:String>
-    <sys:String x:Key="PageLaunch.Homepage.Custom.Error.Missing">自訂主頁檔案不存在</sys:String>
-    <sys:String x:Key="PageLaunch.Homepage.Custom.Source">來源</sys:String>
-    <sys:String x:Key="PageLaunch.Homepage.Custom.Title">自訂主頁</sys:String>
-    <sys:String x:Key="PageLaunch.Homepage.Custom.Unsupported">暫不支援此主頁</sys:String>
-    <sys:String x:Key="PageLaunch.Login.ProfileEdit.Unavailable">目前帳戶不支援修改名稱</sys:String>
-    <sys:String x:Key="PageLaunch.Login.SkinUpload.Unavailable">目前帳戶不支援更換皮膚</sys:String>
-    <sys:String x:Key="Select.Instance.Delete.RecycleBinUnavailable">資源回收筒不可用，將永久刪除</sys:String>
+    <sys:String x:Key="Instance.Saves.DeletedPermanent">Permanently deleted</sys:String>
+    <sys:String x:Key="PageLaunch.Homepage.Custom.Error.Missing">Custom homepage file does not exist</sys:String>
+    <sys:String x:Key="PageLaunch.Homepage.Custom.Source">Source</sys:String>
+    <sys:String x:Key="PageLaunch.Homepage.Custom.Title">Custom homepage</sys:String>
+    <sys:String x:Key="PageLaunch.Homepage.Custom.Unsupported">This homepage is not supported yet</sys:String>
+    <sys:String x:Key="PageLaunch.Login.ProfileEdit.Unavailable">This account does not support profile name editing</sys:String>
+    <sys:String x:Key="PageLaunch.Login.SkinUpload.Unavailable">This account does not support skin changes</sys:String>
+    <sys:String x:Key="Select.Instance.Delete.RecycleBinUnavailable">Recycle bin is unavailable; files will be permanently deleted</sys:String>
     <sys:String x:Key="Tools.GameLink.Unavailable.NatTest">NAT test is unavailable</sys:String>
     <sys:String x:Key="Common.Validate.Blacklisted">Input cannot contain {0}!</sys:String>
     <sys:String x:Key="Common.Validate.Empty">Input cannot be empty!</sys:String>
@@ -3829,4 +3829,150 @@
     <sys:String x:Key="Setup.Ui.Background.PauseVideo.ToolTip">If enabled, the background cannot be refreshed whilst the game is running</sys:String>
     <sys:String x:Key="Setup.Ui.Background.HardwareAcceleration">Use hardware-accelerated decoding for video backgrounds</sys:String>
     <sys:String x:Key="Setup.Ui.Background.HardwareAcceleration.ToolTip">Prefer FFmpeg hardware decoding to reduce CPU usage. Falls back to software decoding when unavailable. Hardware decoding may increase VRAM usage.</sys:String>
+
+    <!-- Ice Edition -->
+
+    <sys:String x:Key="Ice.Update.NoRelease">No matching PCL Ice Edition release has been published for this package yet.</sys:String>
+    <sys:String x:Key="Ice.Update.Manual">Download the matching Full or Lite package from the PCL Ice Edition releases page. Your IceData folder is retained.</sys:String>
+    <sys:String x:Key="Ice.Announcement.ActionUnavailable">This feature is not installed or is currently unavailable.</sys:String>
+    <sys:String x:Key="Ice.Brand.Independent">PCL Ice Edition is an independent third-party modification of PCL and PCL Community Edition.</sys:String>
+    <sys:String x:Key="Tools.GameLink.Error.NotConfigured">Multiplayer services are not configured for PCL Ice Edition.</sys:String>
+    <sys:String x:Key="Tools.GameLink.Natayark.NotConfigured">The Natayark sign-in client is not configured.</sys:String>
+
+    <!-- Portable credentials, advanced sign-in, package creation, and localized exports -->
+
+    <sys:String x:Key="Setup.Storage.Title">Storage and credentials</sys:String>
+    <sys:String x:Key="Setup.Storage.Description">Account credentials are encrypted with your password in IceData. Use the same password to unlock them on another device. Keep your password; if it is lost, you will need to sign in again.</sys:String>
+    <sys:String x:Key="Setup.Storage.OldPassword">Current password</sys:String>
+    <sys:String x:Key="Setup.Storage.Password">Password (8 to 1024 characters)</sys:String>
+    <sys:String x:Key="Setup.Storage.ConfirmPassword">Confirm new password</sys:String>
+    <sys:String x:Key="Setup.Storage.Create">Create credential vault</sys:String>
+    <sys:String x:Key="Setup.Storage.Unlock">Unlock credential vault</sys:String>
+    <sys:String x:Key="Setup.Storage.Lock">Lock credential vault</sys:String>
+    <sys:String x:Key="Setup.Storage.ChangePassword">Change vault password</sys:String>
+    <sys:String x:Key="Setup.Storage.PasswordMismatch">The passwords do not match.</sys:String>
+    <sys:String x:Key="Setup.Storage.PasswordLength">The password must contain 8 to 1024 characters.</sys:String>
+    <sys:String x:Key="Setup.Storage.UnlockFailed">Unlocking failed. Check the password or the vault file.</sys:String>
+    <sys:String x:Key="Setup.Storage.OperationCompleted">Operation completed.</sys:String>
+    <sys:String x:Key="Setup.Storage.State.NotCreated">The credential vault has not been created.</sys:String>
+    <sys:String x:Key="Setup.Storage.State.Locked">The credential vault is locked. Unlock it before signing in or refreshing an account.</sys:String>
+    <sys:String x:Key="Setup.Storage.State.Unlocked">The credential vault is unlocked.</sys:String>
+    <sys:String x:Key="Setup.Storage.Migrate">Migrate legacy data</sys:String>
+    <sys:String x:Key="Setup.Storage.Migrate.Source">Select the legacy launcher folder</sys:String>
+    <sys:String x:Key="Setup.Storage.Migrate.Data">Select the legacy data folder (cancel to skip)</sys:String>
+    <sys:String x:Key="Setup.Storage.Migrate.Local">Select the legacy local data folder (cancel to skip)</sys:String>
+    <sys:String x:Key="Setup.Storage.Migrate.Minecraft">Select the legacy Minecraft folder (cancel to skip)</sys:String>
+    <sys:String x:Key="Setup.Storage.Migrate.Java">Select the legacy Java folder (cancel to skip)</sys:String>
+    <sys:String x:Key="Setup.Storage.Migrate.Destination">Select the parent folder for the migrated data</sys:String>
+    <sys:String x:Key="Setup.Storage.Migrate.Confirm">Copy legacy data from: {0}&#xA;&#xA;Destination: {1}&#xA;&#xA;The original data will be retained. Continue migrating?</sys:String>
+    <sys:String x:Key="Setup.Storage.Migrate.Completed">Migration completed: {0}&#xA;Place the launcher next to the new IceData folder and restart it.</sys:String>
+    <sys:String x:Key="Launch.Account.Token.Advanced">Advanced sign-in: import a token</sys:String>
+    <sys:String x:Key="Launch.Account.Token.Description">Choose a token type and validate the account details before saving. Access tokens must be imported again after expiry. A refresh token requires the client ID of the application that issued it.</sys:String>
+    <sys:String x:Key="Launch.Account.Token.MinecraftAccessToken">Minecraft access token</sys:String>
+    <sys:String x:Key="Launch.Account.Token.MicrosoftAccessToken">Microsoft access token</sys:String>
+    <sys:String x:Key="Launch.Account.Token.MicrosoftRefreshToken">Microsoft refresh token</sys:String>
+    <sys:String x:Key="Launch.Account.Token.ClientId">Client ID of the application that issued the token</sys:String>
+    <sys:String x:Key="Launch.Account.Token.Value">Paste a token</sys:String>
+    <sys:String x:Key="Launch.Account.Token.Validate">Validate token</sys:String>
+    <sys:String x:Key="Launch.Account.Token.Confirm">Confirm and save account</sys:String>
+    <sys:String x:Key="Launch.Account.Token.Preview">Player: {0}&#xA;UUID: {1}&#xA;Credentials: {2}</sys:String>
+    <sys:String x:Key="Launch.Account.Token.Refreshable">Can refresh automatically</sys:String>
+    <sys:String x:Key="Launch.Account.Token.AccessOnly">Access token only; import again after expiry</sys:String>
+    <sys:String x:Key="Launch.Account.Token.ReimportRequired">The token is no longer valid. Import it again or sign in with Microsoft.</sys:String>
+    <sys:String x:Key="Launch.Account.Token.NotOwned">This account does not own Minecraft: Java Edition.</sys:String>
+    <sys:String x:Key="Launch.Account.Token.ValidationFailed">Token validation failed. Check the token type and value.</sys:String>
+    <sys:String x:Key="Launch.Account.Token.InvalidInput">Enter a valid token. For a refresh token, also enter the correct client ID.</sys:String>
+    <sys:String x:Key="Launch.Account.Token.NetworkFailed">A network error occurred during validation. Please try again later.</sys:String>
+    <sys:String x:Key="Launch.Account.Token.Expired">Token expired</sys:String>
+    <sys:String x:Key="Launch.Account.Token.ExpiresAt">Expires: {0}</sys:String>
+    <sys:String x:Key="Launch.Account.Token.ExpiryUnknown">Expiry time unknown</sys:String>
+    <sys:String x:Key="Crash.Report.File.LaunchScript">Launch script{0}</sys:String>
+    <sys:String x:Key="Crash.Report.File.RawOutput">Game output before crash.log</sys:String>
+    <sys:String x:Key="Crash.Report.File.LauncherLog">PCL Ice Edition launcher.log</sys:String>
+    <sys:String x:Key="Crash.Report.File.Environment">Environment and launch information.txt</sys:String>
+    <sys:String x:Key="Crash.Report.File.ModList">Mod list.txt</sys:String>
+    <sys:String x:Key="Instance.Resource.Export.CsvHeader">File name,Resource name,Resource version,Version updated,Mod ID,Platform project ID,File size (bytes),File path</sys:String>
+    <sys:String x:Key="Select.Folder.AccessDenied.Path">PCL Ice Edition does not have permission to access this folder: {0}</sys:String>
+    <sys:String x:Key="Homepage.Render.EmptyContent">The AXAML content is empty.</sys:String>
+    <sys:String x:Key="Homepage.Render.RootNotControl">The AXAML root is not a displayable control.</sys:String>
+    <sys:String x:Key="Homepage.Render.EmptyRoot">The AXAML root is empty.</sys:String>
+    <sys:String x:Key="Homepage.Render.TemplateDepthExceeded">ControlTemplate nesting is too deep. Expansion has stopped.</sys:String>
+    <sys:String x:Key="Homepage.Render.UnsupportedElement">Unsupported element: {0}</sys:String>
+    <sys:String x:Key="Launch.Account.LoginDialog.Error.InvalidDeviceData">The device authorisation data is invalid.</sys:String>
+    <sys:String x:Key="Launch.Account.LoginDialog.Error.MissingPollHandler">No polling handler is configured for device authorisation.</sys:String>
+    <sys:String x:Key="Launch.Account.LoginDialog.Error.EmptyTokenResponse">The token response is empty.</sys:String>
+    <sys:String x:Key="Launch.Account.LoginDialog.Error.Expired">Device authorisation has expired.</sys:String>
+    <sys:String x:Key="Launch.Account.LoginDialog.Error.Declined">The user declined device authorisation.</sys:String>
+    <sys:String x:Key="Launch.Account.LoginDialog.Error.Unknown">Device authorisation returned an unknown error.</sys:String>
+    <sys:String x:Key="Launch.Account.LoginDialog.Error.Closed">The sign-in dialog was closed before sign-in completed.</sys:String>
+    <sys:String x:Key="Authoring.Title">Trimmed package creator</sys:String>
+    <sys:String x:Key="Authoring.Description">Create a standalone launcher package from a full template. Unselected modules and their files are physically removed. Preset settings are written to an immutable manifest and locked in the generated package.</sys:String>
+    <sys:String x:Key="Authoring.Template">Full template</sys:String>
+    <sys:String x:Key="Authoring.ChooseTemplate">Choose template folder</sys:String>
+    <sys:String x:Key="Authoring.TemplateIdentity">Template identity</sys:String>
+    <sys:String x:Key="Authoring.Features">Modules to retain</sys:String>
+    <sys:String x:Key="Authoring.SelectAll">Select all</sys:String>
+    <sys:String x:Key="Authoring.SelectNone">Select none</sys:String>
+    <sys:String x:Key="Authoring.Dependencies">Required dependencies</sys:String>
+    <sys:String x:Key="Authoring.Preset">Locked preset settings</sys:String>
+    <sys:String x:Key="Authoring.Name">Preset name</sys:String>
+    <sys:String x:Key="Authoring.SettingKey">Setting key</sys:String>
+    <sys:String x:Key="Authoring.SettingValue">Setting value as JSON</sys:String>
+    <sys:String x:Key="Authoring.SettingInstance">Instance ID (leave empty for global settings)</sys:String>
+    <sys:String x:Key="Authoring.AddSetting">Add setting</sys:String>
+    <sys:String x:Key="Authoring.RemoveSetting">Remove setting</sys:String>
+    <sys:String x:Key="Authoring.SettingsCount">Number of preset settings</sys:String>
+    <sys:String x:Key="Authoring.IncludeData">Include current IceData</sys:String>
+    <sys:String x:Key="Authoring.IncludeCredentials">Retain the encrypted credential vault</sys:String>
+    <sys:String x:Key="Authoring.DataDescription">Optionally copy the current IceData. Account credentials are retained only in the password-encrypted vault. The password is still required to unlock them on another device.</sys:String>
+    <sys:String x:Key="Authoring.Export">Create launcher package</sys:String>
+    <sys:String x:Key="Authoring.Cancel">Cancel</sys:String>
+    <sys:String x:Key="Authoring.Validating">Validating template and preset…</sys:String>
+    <sys:String x:Key="Authoring.Copying">Copying selected modules…</sys:String>
+    <sys:String x:Key="Authoring.Verifying">Verifying the generated package…</sys:String>
+    <sys:String x:Key="Authoring.Completed">The launcher package has been created.</sys:String>
+    <sys:String x:Key="Authoring.Error">Package creation failed. Check the template, preset, and destination folder.</sys:String>
+    <sys:String x:Key="Authoring.NoTemplate">Select a valid full template first.</sys:String>
+    <sys:String x:Key="Authoring.NoFeature">Select at least one module.</sys:String>
+    <sys:String x:Key="Authoring.UnknownSetting">Unknown setting key. Check the spelling.</sys:String>
+    <sys:String x:Key="Authoring.LockedCredentials">Unlock the credential vault before exporting account credentials.</sys:String>
+    <sys:String x:Key="Authoring.InvalidValue">The setting value must be valid JSON matching the type of the key.</sys:String>
+    <sys:String x:Key="Authoring.Destination">Choose the destination folder for the package</sys:String>
+    <sys:String x:Key="Authoring.Busy">Package creation is in progress. Please wait or cancel.</sys:String>
+    <sys:String x:Key="Authoring.Ready">Ready</sys:String>
+    <sys:String x:Key="Authoring.Phase.Validating">Validating template and preset</sys:String>
+    <sys:String x:Key="Authoring.Phase.Copying">Copying selected modules</sys:String>
+    <sys:String x:Key="Authoring.Phase.Verifying">Verifying the generated package</sys:String>
+    <sys:String x:Key="Authoring.Phase.Publishing">Finalising the package in the destination folder</sys:String>
+    <sys:String x:Key="Main.Title.Help">Help</sys:String>
+    <sys:String x:Key="Main.Title.Launch">Launch</sys:String>
+
+	<!-- Homepage validation diagnostics -->
+	<sys:String x:Key="Homepage.Validation.ContentTooLong">The XAML content is too long ({0} characters; maximum {1}).</sys:String>
+	<sys:String x:Key="Homepage.Validation.DocumentType">DOCTYPE and entity declarations are not allowed in XAML.</sys:String>
+	<sys:String x:Key="Homepage.Validation.ParseFailed">Failed to parse {0}: {1}</sys:String>
+	<sys:String x:Key="Homepage.Validation.EmptyContent">The XAML content is empty.</sys:String>
+	<sys:String x:Key="Homepage.Validation.XamlType">XAML type not allowed: x:{0}</sys:String>
+	<sys:String x:Key="Homepage.Validation.ElementType">Element type not allowed: {0}</sys:String>
+	<sys:String x:Key="Homepage.Validation.Namespace">Namespace not allowed: {0} (element {1})</sys:String>
+	<sys:String x:Key="Homepage.Validation.ExternalDictionary">Loading external resource dictionaries is not allowed.</sys:String>
+	<sys:String x:Key="Homepage.Validation.XamlAttribute">XAML attribute not allowed: x:{0}</sys:String>
+	<sys:String x:Key="Homepage.Validation.AttributeNamespace">Attribute namespace not allowed: {0}</sys:String>
+	<sys:String x:Key="Homepage.Validation.EventAttribute">Event or command attribute not allowed: {0}</sys:String>
+	<sys:String x:Key="Homepage.Validation.MarkupAttribute">Markup extension not allowed ({0}="{1}")</sys:String>
+	<sys:String x:Key="Homepage.Validation.MarkupExtension">Markup extension not allowed: {0}</sys:String>
+	<sys:String x:Key="Homepage.Validation.PathTraversal">The resource address contains path traversal ({0}="{1}")</sys:String>
+	<sys:String x:Key="Homepage.Validation.ResourceAddress">Local or external resource address not allowed ({0}="{1}")</sys:String>
+	<sys:String x:Key="Homepage.Validation.PropertyElement">Property element not allowed: {0}</sys:String>
+	<sys:String x:Key="Homepage.Validation.GeometryChildren">Geometry cannot contain child elements. Use a path string.</sys:String>
+	<sys:String x:Key="Homepage.Validation.GeometryLength">The Geometry path is too long.</sys:String>
+	<sys:String x:Key="Homepage.Validation.ClrAttribute">CLR attached property not allowed: {0}</sys:String>
+	<sys:String x:Key="Homepage.Validation.SetterCommand">Command properties are not allowed in Style Setters.</sys:String>
+	<sys:String x:Key="Setup.Misc.System.ExportSettings.FileName">PCL Ice Edition global settings.json</sys:String>
+	<sys:String x:Key="Minecraft.Download.Stage.IgnoreFlagDescription">Temporarily hides this instance from the PCL Ice Edition instance list.</sys:String>
+	<sys:String x:Key="Instance.Resource.Error.ReadAccessDenied">Permission to read this file was denied. Check the file permissions or try running PCL Ice Edition as administrator.</sys:String>
+	<sys:String x:Key="Authoring.CaptureSettings">Capture current preferences</sys:String>
+	<sys:String x:Key="Authoring.ClearSettings">Clear fixed settings</sys:String>
+	<sys:String x:Key="Authoring.LoadRecipe">Load preset recipe</sys:String>
+	<sys:String x:Key="Authoring.SaveRecipe">Save preset recipe</sys:String>
 </ResourceDictionary>

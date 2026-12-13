@@ -1,0 +1,52 @@
+<Project>
+  <!-- Preserve the original UI internal surface while splitting compilation ownership. -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'PCL.Launcher.Core'">
+    <InternalsVisibleTo Include="PCL.Launcher.UI.Common" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.InstallUiSupport" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.ResourceUiSupport" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Instance.Settings" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Instance.Install" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Instance.Resources" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Instance.Saves" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Instance.Export" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Download.Versions" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Download.Resources" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Tools.Utilities" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'PCL.Launcher.UI.Common'">
+    <InternalsVisibleTo Include="PCL.Launcher" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.InstallUiSupport" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.ResourceUiSupport" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Download.Versions" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Download.Resources" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Instance.Settings" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Instance.Install" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Instance.Resources" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Instance.Saves" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Instance.Export" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Instance.Screenshots" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Instance.Servers" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Tools.Utilities" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Tools.Link" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Settings.Launch" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Settings.Java" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Settings.GameManage" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Settings.GameLink" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Settings.Appearance" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Settings.Language" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Settings.Misc" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Settings.Update" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Settings.Storage" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'PCL.Launcher.Features.InstallUiSupport'">
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Download.Versions" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Instance.Install" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Download.Resources" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'PCL.Launcher.Features.ResourceUiSupport'">
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Download.Resources" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Instance.Resources" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Instance.Saves" />
+    <InternalsVisibleTo Include="PCL.Launcher.Features.Instance.Settings" />
+  </ItemGroup>
+</Project>

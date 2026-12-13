@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using PCL.Core.Platform;
 
 namespace PCL;
@@ -33,6 +34,7 @@ public static class UpdateUi
 public interface IAnnouncementActionHandler
 {
     void Execute(string command, string? parameter);
+    void Execute(IceAnnouncementAction action);
 }
 
 public static class AnnouncementActions

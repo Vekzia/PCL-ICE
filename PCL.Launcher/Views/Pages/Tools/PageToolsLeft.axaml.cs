@@ -97,7 +97,7 @@ public partial class PageToolsLeft : MyPageLeft
             {
                 Select(SubPageIds.ToolsGameLink);
                 PageSelected?.Invoke(SubPageIds.ToolsGameLink);
-                PageToolsGameLink.Current?.Reload();
+                if (PageRouter.CurrentPage is IRefreshable refreshable) refreshable.Refresh();
             });
         _items.Clear();
         _items.AddRange(result.Items);

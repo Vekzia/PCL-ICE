@@ -15,5 +15,38 @@
     <Project Path="PCL.Core.UI\PCL.Core.UI.csproj" Type="C#" />
     <Project Path="PCL.Platform\PCL.Platform.csproj" Type="C#" />
     <Project Path="PCL.Localization\PCL.Localization.csproj" Type="C#" />
-    <Project Path="PCL.Launcher\PCL.Launcher.csproj" Type="C#" />
+    <Project Path="PCL.Launcher.Contracts\PCL.Launcher.Contracts.csproj" Type="C#" />
+ <Project Path="PCL.Launcher.UI.Common\PCL.Launcher.UI.Common.csproj" Type="C#" />
+ <Project Path="PCL.Launcher\PCL.Launcher.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Download.Resources/PCL.Launcher.Features.Download.Resources.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Download.Versions/PCL.Launcher.Features.Download.Versions.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/InstallUiSupport/PCL.Launcher.Features.InstallUiSupport.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Instance.Export/PCL.Launcher.Features.Instance.Export.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Instance.Install/PCL.Launcher.Features.Instance.Install.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Instance.Resources/PCL.Launcher.Features.Instance.Resources.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Instance.Saves/PCL.Launcher.Features.Instance.Saves.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Instance.Screenshots/PCL.Launcher.Features.Instance.Screenshots.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Instance.Servers/PCL.Launcher.Features.Instance.Servers.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Instance.Settings/PCL.Launcher.Features.Instance.Settings.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/ResourceUiSupport/PCL.Launcher.Features.ResourceUiSupport.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Settings.Appearance/PCL.Launcher.Features.Settings.Appearance.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Settings.GameLink/PCL.Launcher.Features.Settings.GameLink.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Settings.GameManage/PCL.Launcher.Features.Settings.GameManage.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Settings.Java/PCL.Launcher.Features.Settings.Java.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Settings.Language/PCL.Launcher.Features.Settings.Language.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Settings.Launch/PCL.Launcher.Features.Settings.Launch.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Settings.Misc/PCL.Launcher.Features.Settings.Misc.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Settings.Storage/PCL.Launcher.Features.Settings.Storage.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Settings.Update/PCL.Launcher.Features.Settings.Update.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Tools.Link/PCL.Launcher.Features.Tools.Link.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Tools.Utilities/PCL.Launcher.Features.Tools.Utilities.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Authoring/PCL.Launcher.Authoring.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Authoring/PCL.Launcher.Features.Authoring.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Settings.About/PCL.Launcher.Features.Settings.About.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Settings.Feedback/PCL.Launcher.Features.Settings.Feedback.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Settings.Log/PCL.Launcher.Features.Settings.Log.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Homepage/PCL.Launcher.Features.Homepage.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/Help/PCL.Launcher.Features.Help.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/MarkupSupport/PCL.Launcher.Features.MarkupSupport.csproj" Type="C#" />
+  <Project Path="PCL.Launcher.Features/SettingsUiSupport/PCL.Launcher.Features.SettingsUiSupport.csproj" Type="C#" />
 </Solution>

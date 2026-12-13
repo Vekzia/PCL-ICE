@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using System.Net;
 using PCL.Core.App;
 
@@ -31,8 +32,8 @@ public static class RequestSigning
         var userAgent = !string.IsNullOrEmpty(customUserAgent)
             ? customUserAgent
             : useBrowserUserAgent
-                ? $"PCL2/{LauncherCommon.UpstreamVersion}.{LauncherCommon.VersionBranchCode} PCLCE/{LauncherCommon.VersionStandardCode} Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36 Edg/136.0.0.0"
-                : $"PCL2/{LauncherCommon.UpstreamVersion}.{LauncherCommon.VersionBranchCode} PCLCE/{LauncherCommon.VersionStandardCode}";
+                ? IceBrandProfile.Current.CreateUserAgent(Basics.VersionName, browserCompatible: true)
+                : IceBrandProfile.Current.UserAgent;
         client.Headers.Add("User-Agent", userAgent);
     }
 }

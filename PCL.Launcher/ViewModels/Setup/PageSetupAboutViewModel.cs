@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using System.Collections.ObjectModel;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
@@ -15,8 +16,7 @@ namespace PCL;
 /// <summary>设置页面「关于」页的视图模型。</summary>
 public partial class PageSetupAboutViewModel : ViewModelBase
 {
-    private const string ContributorsApi =
-        "https://api.github.com/repos/PCL-Community/PCL2-CE/contributors";
+    private static string ContributorsApi => EndpointCatalog.Current.ContributorsApi.AbsoluteUri;
 
     private int _clickCount;
 

@@ -461,7 +461,7 @@ public partial class PageInstanceSavesDatapack : MyPageRight, IRefreshable, ICom
                 await ViewModel.UpdateEntriesAsync([entry]);
                 break;
             case 2:
-                PageInstanceCompResourceViewModel.ShowUpdateLog(entry);
+                LocalCompPageSupport.ShowUpdateLog(entry);
                 break;
         }
     }

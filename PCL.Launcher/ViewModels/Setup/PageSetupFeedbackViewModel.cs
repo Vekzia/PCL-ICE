@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using System.Collections.ObjectModel;
 using System.Text.Json.Nodes;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -84,7 +85,7 @@ public partial class PageSetupFeedbackViewModel : ViewModelBase
     public static List<FeedbackItem> FetchFeedbackList()
     {
         var json = Requester.FetchJson(
-            "https://api.github.com/repos/PCL-Community/PCL2-CE/issues?state=all&sort=created&per_page=200",
+            EndpointCatalog.Current.IssuesApi.AbsoluteUri,
             new RequestParam
             {
                 Retries = 3,

@@ -1,3 +1,4 @@
+using PCL.Core.Utils.Secret;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
@@ -76,9 +77,12 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
         _panLaunchingInfo.SizeChanged += OnLaunchingInfoSizeChanged;
 
         ViewModel.RefreshPageRequested += OnRefreshPageRequested;
+        AttachedToVisualTree += (_, _) => CredentialVaultService.StateChanged += OnVaultStateChanged;
+        DetachedFromVisualTree += (_, _) => CredentialVaultService.StateChanged -= OnVaultStateChanged;
 
         ExtraButtonsPanel.AprilGiveupResetAction = ResetAprilState;
         FileDragHandler.AuthlibServerDropped += OnAuthlibServerDropped;
+        PCL.Launcher.Contracts.ShellEvents.AuthServerProfileRequested += OnAuthlibServerDropped;
 
         Loaded += (_, _) =>
         {
@@ -91,6 +95,13 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
             RefreshProgressGradient();
         };
     }
+
+    private void OnVaultStateChanged(object? sender, EventArgs e) => Dispatcher.UIThread.Post(() =>
+    {
+        if (VisualRoot is null) return;
+        RefreshPage(false);
+        RefreshButtonsUI();
+    });
 
     public static PageLaunchLeft? Current { get; private set; }
 

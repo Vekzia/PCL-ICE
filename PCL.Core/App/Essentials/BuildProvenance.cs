@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -19,7 +20,7 @@ internal static class BuildProvenance
     public const bool Enabled = true;
 
     // 如果你在做 PCL-CE fork 并且有自己的 Sentry，记得改掉这里的地址！
-    private const string ReleaseApiUrl = "https://api.github.com/repos/PCL-Community/PCL-CE/releases/tags/v";
+    private static string ReleaseApiUrl => new Uri(EndpointCatalog.Current.ApiRepository, "releases/tags/v").AbsoluteUri;
     private const string DigestPrefix = "sha256:";
 
     private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(8);

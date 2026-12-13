@@ -3,7 +3,7 @@
         xmlns:svg="using:PCL.UI.Controls.SvgIcon"
         x:Class="PCL.UI.Controls.MyIconTextButton">
     <Border.Styles>
-        <StyleInclude Source="avares://PCL.Launcher/UI/Styles/Controls/MyIconTextButton.axaml" />
+        <StyleInclude Source="avares://PCL.Launcher.UI.Common/UI/Styles/Controls/MyIconTextButton.axaml" />
     </Border.Styles>
     <Grid>
         <StackPanel Orientation="Horizontal">

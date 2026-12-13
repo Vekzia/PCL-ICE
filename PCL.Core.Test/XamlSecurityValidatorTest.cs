@@ -1,11 +1,59 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Xml.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using PCL.Core.Platform;
 using PCL.Xaml;
 
 namespace PCL.Test;
 
 [TestClass]
+[DoNotParallelize]
 public sealed class XamlSecurityValidatorTest
 {
+    [TestInitialize]
+    public void InitializeLocalization()
+    {
+        ApplicationRuntime.ResetForTests();
+        ApplicationRuntime.Initialize(new ApplicationServices
+        {
+            Platform = new PlatformModule { Kind = PlatformKind.Linux, Capabilities = PlatformCapabilities.Linux },
+            Ui = new UiModule(),
+            Services = new XmlLocalizationBackend()
+        });
+    }
+
+    [TestCleanup]
+    public void CleanupLocalization()
+    {
+        ApplicationRuntime.Shutdown();
+        ApplicationRuntime.ResetForTests();
+    }
+
+    private sealed class XmlLocalizationBackend : IServiceProvider, ILocalizationBackend
+    {
+        private readonly Dictionary<string, string> _values = LoadValues();
+        public object? GetService(Type serviceType) => serviceType == typeof(ILocalizationBackend) ? this : null;
+        public string? TryFindResource(string key) => _values.GetValueOrDefault(key);
+        public void ApplyLanguageResources(string baseLanguageCode, string? currentLanguageCode) { }
+        private static Dictionary<string, string> LoadValues()
+        {
+            var directory = new DirectoryInfo(AppContext.BaseDirectory);
+            while (directory is not null)
+            {
+                var path = Path.Combine(directory.FullName, "PCL.Localization", "Languages", "en-US.axaml");
+                if (File.Exists(path)) return XDocument.Load(path).Descendants()
+                    .Where(element => element.Name.LocalName == "String")
+                    .ToDictionary(element => element.Attribute(XName.Get("Key", "http://schemas.microsoft.com/winfx/2006/xaml"))!.Value,
+                        element => element.Value, StringComparer.Ordinal);
+                directory = directory.Parent;
+            }
+            throw new DirectoryNotFoundException("Could not locate English localization resources.");
+        }
+    }
+
     [TestMethod]
     public void AllowsWhitelistedHomepageFragment()
     {

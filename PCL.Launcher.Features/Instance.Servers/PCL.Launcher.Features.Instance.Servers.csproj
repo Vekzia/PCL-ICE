@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IceFeatureId>instance.servers</IceFeatureId>
+    <IceFeatureEntryType>PCL.Launcher.Features.Instance.Servers.InstanceServersModule</IceFeatureEntryType>
+    <IceFeatureVersion>1.0.0</IceFeatureVersion>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PCL</RootNamespace>
+    <AssemblyName>PCL.Launcher.Features.Instance.Servers</AssemblyName>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Markup.Xaml.Loader" Version="12.2.1" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+    <ProjectReference Include="../../PCL.Launcher.Contracts/PCL.Launcher.Contracts.csproj" />
+    <ProjectReference Include="../../PCL.Launcher.UI.Common/PCL.Launcher.UI.Common.csproj" />
+    <ProjectReference Include="../../PCL.Launcher.Core/PCL.Launcher.Core.csproj" />
+    <ProjectReference Include="../../PCL.Core.SourceGenerators/PCL.Core.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../PCL.Launcher/GlobalUsings.cs" Link="GlobalUsings.cs" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Instance/PageInstanceServer.cs" Link="Views/Pages/Instance/PageInstanceServer.cs" />
+    <AvaloniaXaml Include="../../PCL.Launcher/Views/Pages/Instance/PageInstanceServer.axaml" Link="Views/Pages/Instance/PageInstanceServer.axaml" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Instance/ServerCard.cs" Link="Views/Pages/Instance/ServerCard.cs" />
+    <AvaloniaXaml Include="../../PCL.Launcher/Views/Pages/Instance/ServerCard.axaml" Link="Views/Pages/Instance/ServerCard.axaml" />
+    <Compile Include="../../PCL.Launcher/ViewModels/Instance/PageInstanceServerViewModel.cs" Link="ViewModels/Instance/PageInstanceServerViewModel.cs" />
+    <Compile Include="../../PCL.Launcher/ViewModels/Instance/ServerCardViewModel.cs" Link="ViewModels/Instance/ServerCardViewModel.cs" />
+  </ItemGroup>
+</Project>

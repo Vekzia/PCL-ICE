@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -15,7 +15,8 @@ public sealed class ProfileManagement<TProfileModel>
     private ProfileJson<TProfileModel> _profiles = new();
     private TProfileModel? _current;
 
-    public bool IsLoaded { get; private set; }
+    private bool _isLoaded;
+    public bool IsLoaded { get { lock (_syncLock) return _isLoaded; } private set { lock (_syncLock) _isLoaded = value; } }
     public int LastUsed { get { lock (_syncLock) return _profiles.LastUsed; } }
     public TProfileModel? Current { get { lock (_syncLock) return _current; } }
 
@@ -150,6 +151,17 @@ public sealed class ProfileManagement<TProfileModel>
         {
             _EnsureLoaded();
             return JsonSerializer.Serialize(_profiles, JsonCompat.SerializerOptions);
+        }
+    }
+
+    /// <summary>Drop in-memory credentials when the vault is locked; require an explicit reload.</summary>
+    public void Unload()
+    {
+        lock (_syncLock)
+        {
+            _profiles = new ProfileJson<TProfileModel>();
+            _current = null;
+            IsLoaded = false;
         }
     }
 

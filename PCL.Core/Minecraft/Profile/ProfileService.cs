@@ -42,6 +42,16 @@ public partial class ProfileService
             if (!_loadStarted)
             {
                 _loadStarted = true;
+                CredentialVaultService.Locking += (_, _) =>
+                {
+                    // Account mutations already persist; locking only releases the in-memory snapshot.
+                    _profiles.Unload();
+                };
+                CredentialVaultService.StateChanged += (_, _) =>
+                {
+                    if (CredentialVaultService.IsUnlocked) Load();
+                    else _profiles.Unload();
+                };
                 _loadTask = Task.Run(() =>
                 {
                     try
@@ -67,6 +77,7 @@ public partial class ProfileService
 
     public static void Load()
     {
+        if (CredentialVaultService.IsEnabled && !CredentialVaultService.IsUnlocked) return;
         if (_profiles.IsLoaded) return;
 
         var encryptedProvider = ConfigService.GetProvider(ConfigSource.SharedEncrypt);
@@ -97,6 +108,11 @@ public partial class ProfileService
             return;
         }
 
+        if (Paths.Layout.IsPortable)
+        {
+            _profiles.LoadFromString("{\"lastUsed\":-1,\"profiles\":[]}");
+            return;
+        }
         if (!_TryMigrateLegacy(out var migrated))
         {
             Context.Error("迁移旧档案失败；为避免覆盖原始凭据，本次不会保存档案配置。");
@@ -110,7 +126,7 @@ public partial class ProfileService
 
     public static void Save()
     {
-        if (!IsLoaded || !_canPersist) return;
+        if (!IsLoaded || !_canPersist || (CredentialVaultService.IsEnabled && !CredentialVaultService.IsUnlocked)) return;
         lock (_saveLock)
             Config.System.ProfilesConfig.SetValue(_profiles.Serialize(), forceNewValue: true);
     }
@@ -158,15 +174,51 @@ public partial class ProfileService
         Save();
     }
 
+    private static readonly ProfileAuthenticationCoordinator<McProfile> _authentication = new();
+    private static readonly MicrosoftProfileAuthenticationService _microsoftAuthentication = new(
+        snapshot => Profiles.FirstOrDefault(p => !string.IsNullOrEmpty(snapshot.ProfileId) ? p.ProfileId == snapshot.ProfileId
+            : p.ProfileType == ProfileType.Microsoft && p.Uuid == snapshot.Uuid) ?? snapshot,
+        (request, existing, ct) => _CreateProviderAsync(ProfileType.Microsoft, request, existing, ct),
+        (accessToken, ct) => new TokenImportService().ValidateMinecraftAccessTokenAsync(accessToken, ct),
+        (result, existing) => ApplyAuthenticationResult(result, existing ?? _FindMatchingProfile(result), false));
+
     public static async Task<McProfile> AuthenticateAsync(ProfileType profileType, AuthenticationRequest request,
         McProfile? existing, bool select, CancellationToken token)
     {
         ArgumentNullException.ThrowIfNull(request);
+        if (!await CredentialVaultService.EnsureUnlockedAsync(token).ConfigureAwait(false))
+            throw new OperationCanceledException("Credential vault unlock canceled.", token);
         _EnsureLoaded();
+        if (profileType == ProfileType.Microsoft)
+        {
+            var authenticated = await _microsoftAuthentication.AuthenticateAsync(request, existing?.ProfileType == profileType ? existing : null, token).ConfigureAwait(false);
+            CredentialVaultService.ThrowIfLocked();
+            if (select) Select(authenticated);
+            return authenticated;
+        }
+        if (existing is null) return await _AuthenticateCoreAsync(profileType, request, null, select, token).ConfigureAwait(false);
+        var originalToken = existing.AccessToken;
+        var key = string.IsNullOrEmpty(existing.ProfileId) ? $"{profileType}:{existing.Uuid}:{existing.Server}" : existing.ProfileId;
+        var result = await _authentication.RunAsync(key, async () =>
+        {
+            var latest = Profiles.FirstOrDefault(p => !string.IsNullOrEmpty(existing.ProfileId) ? p.ProfileId == existing.ProfileId
+                : p.ProfileType == existing.ProfileType && p.Uuid == existing.Uuid && p.Server == existing.Server) ?? existing;
+            // A concurrent request may have already rotated credentials while this caller held an old snapshot.
+            if (request.ForceRefresh && latest.AccessToken != originalToken && latest.ExpiresAt is not null && !latest.IsExpired && !string.IsNullOrWhiteSpace(latest.AccessToken))
+                return latest;
+            return await _AuthenticateCoreAsync(profileType, request, latest, false, token).ConfigureAwait(false);
+        }, token).ConfigureAwait(false);
+        CredentialVaultService.ThrowIfLocked();
+        if (select) Select(result);
+        return result;
+    }
 
+    private static async Task<McProfile> _AuthenticateCoreAsync(ProfileType profileType, AuthenticationRequest request,
+        McProfile? existing, bool select, CancellationToken token)
+    {
         var canUseExisting = existing?.ProfileType == profileType;
 
-        if (canUseExisting && !request.ForceRefresh &&
+        if (canUseExisting && !request.ForceRefresh && request.OAuthResult is null &&
             (profileType is ProfileType.Microsoft or ProfileType.YggdrasilConnect) &&
             existing!.ExpiresAt is { } expires &&
             expires > DateTimeOffset.UtcNow.AddMinutes(1) &&
@@ -200,7 +252,8 @@ public partial class ProfileService
             }
         }
 
-        if (canUseExisting && (!request.ForceReselectProfile || profileType != ProfileType.Authlib))
+        if (canUseExisting && request.OAuthResult is null && (profileType != ProfileType.Microsoft || existing!.EffectiveRefreshCapability == RefreshCapability.RefreshToken) &&
+            (!request.ForceReselectProfile || profileType != ProfileType.Authlib))
         {
             try
             {
@@ -213,7 +266,9 @@ public partial class ProfileService
             catch (IdentityModelAuthenticationException ex)
             {
                 Context.Warn("刷新档案失败，将尝试重新认证", ex);
-                if (ex.Error?.StartsWith("xsts_", StringComparison.OrdinalIgnoreCase) == true)
+                if (existing?.CredentialOrigin == CredentialOrigin.ImportedMicrosoftRt && string.Equals(ex.Error, "invalid_grant", StringComparison.OrdinalIgnoreCase))
+                    throw new IdentityModelAuthenticationException("reimport_required", "The refresh token expired. Import a new token.");
+                if (ex.Error == "reimport_required" || ex.Error?.StartsWith("xsts_", StringComparison.OrdinalIgnoreCase) == true)
                     throw;
                 if (!string.Equals(ex.Error, "invalid_grant", StringComparison.OrdinalIgnoreCase) &&
                     request.RefreshFailureHandler is not null &&
@@ -245,10 +300,11 @@ public partial class ProfileService
 
         if (result is null)
         {
-            var loginRequest = request with { RefreshToken = null, IdToken = existing?.IdToken ?? request.IdToken };
+            var loginRequest = request with { RefreshToken = canUseExisting ? null : request.RefreshToken, IdToken = existing?.IdToken ?? request.IdToken };
             result = await provider.AuthenticateAsync(loginRequest, token).ConfigureAwait(false);
         }
 
+        token.ThrowIfCancellationRequested();
         var matched = canUseExisting ? existing : _FindMatchingProfile(result);
         return ApplyAuthenticationResult(result, matched, select);
     }
@@ -256,12 +312,17 @@ public partial class ProfileService
     public static McProfile ApplyAuthenticationResult(AuthenticationResult result, McProfile? existing = null, bool select = true)
     {
         ArgumentNullException.ThrowIfNull(result);
+        CredentialVaultService.ThrowIfLocked();
         var profile = existing?.Clone() ?? new McProfile { ProfileId = Guid.NewGuid().ToString("N") };
         profile.ProfileType = result.ProfileType;
         profile.UserName = result.UserName;
         profile.Uuid = result.Uuid;
         profile.AccessToken = result.AccessToken;
-        profile.RefreshToken = result.RefreshToken;
+        profile.CredentialOrigin = result.CredentialOrigin;
+        profile.RefreshCapability = result.RefreshCapability;
+        profile.OAuthClientMetadata = result.OAuthClientMetadata?.Copy() ?? profile.OAuthClientMetadata;
+        profile.RefreshToken = !string.IsNullOrWhiteSpace(result.RefreshToken) ? result.RefreshToken
+            : result.RefreshCapability == RefreshCapability.None ? string.Empty : profile.RefreshToken;
         profile.ClientToken = result.ClientToken;
         profile.TokenType = result.TokenType;
         profile.ExpiresAt = result.ExpiresAt;
@@ -290,7 +351,7 @@ public partial class ProfileService
         switch (profileType)
         {
             case ProfileType.Microsoft:
-                return MicrosoftProvider.Create();
+                return MicrosoftProvider.Create(existing?.OAuthClientMetadata?.ClientId ?? request.ClientId);
             case ProfileType.Authlib:
                 return new AuthlibProvider(request.Server ?? existing?.Server ??
                     throw new InvalidOperationException("Authlib profile has no server."));
@@ -318,6 +379,7 @@ public partial class ProfileService
 
     private static void _EnsureLoaded()
     {
+        CredentialVaultService.ThrowIfLocked();
         if (IsLoaded) return;
 
         Task? task;
@@ -352,6 +414,7 @@ public partial class ProfileService
             if (node is not JsonObject root || root["profiles"] is not JsonArray)
                 return false;
             _profiles.LoadFromString(json);
+            _canPersist = true;
             return true;
         }
         catch (Exception ex)

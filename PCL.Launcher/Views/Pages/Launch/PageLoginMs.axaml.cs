@@ -1,3 +1,4 @@
+using PCL.Core.Utils.Secret;
 using Avalonia.Controls;
 using PCL.UI.Controls;
 
@@ -13,6 +14,12 @@ public partial class PageLoginMs : StackPanel, ILoginPage, ILoginPage_Bindable
     {
         InitializeComponent();
         DataContext = ViewModel;
+        AttachedToVisualTree += (_, _) => CredentialVaultService.Locking += OnVaultLocking;
+        DetachedFromVisualTree += (_, _) =>
+        {
+            CredentialVaultService.Locking -= OnVaultLocking;
+            ViewModel.ClearTokenForm();
+        };
 
         ViewModel.BackRequested += RequestBack;
         ViewModel.RefreshRequested += RequestRefresh;
@@ -24,6 +31,8 @@ public partial class PageLoginMs : StackPanel, ILoginPage, ILoginPage_Bindable
             LauncherUi.Interaction?.OpenWebsite("https://www.minecraft.net/zh-hans");
         ResetLoginState();
     }
+
+    private void OnVaultLocking(object? sender, EventArgs e) => LauncherCommon.RunInUi(ViewModel.ClearTokenForm);
 
     public PageLoginMsViewModel ViewModel { get; } = new();
 

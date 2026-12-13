@@ -38,6 +38,7 @@ public partial class PageSelectRight : MyPageRight, IRefreshable, IShellShortcut
         ViewModel = viewModel;
         InitializeComponent();
         Current = this;
+        PCL.Launcher.Contracts.ShellEvents.IsInstanceSelectionShowingHidden = () => ViewModel.ShowHidden;
         PanScroll = PanBack;
         DataContext = ViewModel;
         ViewModel.PropertyChanged += (_, e) =>

@@ -570,13 +570,9 @@ public partial class PageDownloadCompDetail : MyPageRight
     #region 另存为
 
     /// <summary>按资源类型记录上一次另存为的目录，与 WPF 的 cachedFolder 行为一致。</summary>
-    public static Dictionary<Comp.CompType, string> CachedFolder { get; } = [];
+    public static Dictionary<Comp.CompType, string> CachedFolder => ResourceSaveFolders.CachedFolder;
 
-    public static void SetCachedFolder(Comp.CompType type, string? folder)
-    {
-        if (!string.IsNullOrWhiteSpace(folder))
-            CachedFolder[type] = folder;
-    }
+    public static void SetCachedFolder(Comp.CompType type, string? folder) => ResourceSaveFolders.SetCachedFolder(type, folder);
 
     private async Task SaveFileAsync(Comp.CompFile file)
     {

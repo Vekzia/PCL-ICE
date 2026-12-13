@@ -56,7 +56,7 @@ public static class HomepageHints
         try
         {
             using var stream =
-                Basics.GetResourceStream($"Resources/hints/{languageCode}.txt");
+                typeof(HomepageHints).Assembly.GetManifestResourceStream($"PCL.Homepage.Hints.{languageCode}.txt");
             if (stream is null)
                 return null;
             using var reader = new StreamReader(stream);

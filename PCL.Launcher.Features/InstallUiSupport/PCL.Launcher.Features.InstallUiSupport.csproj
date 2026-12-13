@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IceFeatureId>support.install-ui</IceFeatureId>
+    <IceFeatureEntryType>PCL.Launcher.Features.InstallUiSupport.InstallUiSupportModule</IceFeatureEntryType>
+    <IceFeatureVersion>1.0.0</IceFeatureVersion>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PCL</RootNamespace>
+    <AssemblyName>PCL.Launcher.Features.InstallUiSupport</AssemblyName>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Markup.Xaml.Loader" Version="12.2.1" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+    <ProjectReference Include="../../PCL.Launcher.Contracts/PCL.Launcher.Contracts.csproj" />
+    <ProjectReference Include="../../PCL.Launcher.UI.Common/PCL.Launcher.UI.Common.csproj" />
+    <ProjectReference Include="../../PCL.Launcher.Core/PCL.Launcher.Core.csproj" />
+    <ProjectReference Include="../../PCL.Core.SourceGenerators/PCL.Core.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="../../PCL.Launcher/Assets/Images/Blocks/OptiFabric.png" Link="Assets/Images/Blocks/OptiFabric.png" IceFeatureExclusive="true" />
+    <Compile Include="../../PCL.Launcher/GlobalUsings.cs" Link="GlobalUsings.cs" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Download/InstallLoaderCard.axaml.cs" Link="Views/Pages/Download/InstallLoaderCard.axaml.cs" />
+    <AvaloniaXaml Include="../../PCL.Launcher/Views/Pages/Download/InstallLoaderCard.axaml" Link="Views/Pages/Download/InstallLoaderCard.axaml" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Download/InstallLoaderSelector.cs" Link="Views/Pages/Download/InstallLoaderSelector.cs" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Download/DownloadVersionActions.cs" Link="Views/Pages/Download/DownloadVersionActions.cs" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Download/DownloadVersionList.cs" Link="Views/Pages/Download/DownloadVersionList.cs" />
+    <Compile Include="../../PCL.Launcher/UI/Install/McInstallFlow.cs" Link="UI/Install/McInstallFlow.cs" />
+    <Compile Include="../../PCL.Launcher/UI/Controls/Minecraft/MinecraftInstallLoaderCardsView.cs" Link="UI/Controls/Minecraft/MinecraftInstallLoaderCardsView.cs" />
+    <Compile Include="../../PCL.Launcher/UI/Controls/Minecraft/MinecraftInstallWarningsView.cs" Link="UI/Controls/Minecraft/MinecraftInstallWarningsView.cs" />
+    <Compile Include="../../PCL.Launcher/UI/Controls/Minecraft/MinecraftVersionCatalog.cs" Link="UI/Controls/Minecraft/MinecraftVersionCatalog.cs" />
+    <Compile Include="../../PCL.Launcher/UI/Controls/Minecraft/MinecraftVersionListView.axaml.cs" Link="UI/Controls/Minecraft/MinecraftVersionListView.axaml.cs" />
+    <AvaloniaXaml Include="../../PCL.Launcher/UI/Controls/Minecraft/MinecraftVersionListView.axaml" Link="UI/Controls/Minecraft/MinecraftVersionListView.axaml" />
+  </ItemGroup>
+</Project>

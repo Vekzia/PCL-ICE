@@ -7,7 +7,7 @@
       RenderTransformOrigin="0.5,0.5"
       ToolTip.Placement="Left">
     <Grid.Styles>
-        <StyleInclude Source="avares://PCL.Launcher/UI/Styles/Controls/MyExtraTextButton.axaml" />
+        <StyleInclude Source="avares://PCL.Launcher.UI.Common/UI/Styles/Controls/MyExtraTextButton.axaml" />
     </Grid.Styles>
     <Grid.RenderTransform>
         <ScaleTransform ScaleX="0"

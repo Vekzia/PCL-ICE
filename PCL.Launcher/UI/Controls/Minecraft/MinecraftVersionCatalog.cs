@@ -5,7 +5,7 @@ using PCL.Views.Pages.Download;
 
 namespace PCL.UI.Controls.Minecraft;
 
-internal sealed class MinecraftVersionCatalog(
+public sealed class MinecraftVersionCatalog(
     StackPanel host,
     DownloadVersionListMode mode,
     Action<JsonObject>? onSelect = null)

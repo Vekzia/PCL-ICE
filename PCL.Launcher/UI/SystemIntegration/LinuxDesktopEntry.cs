@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using System.Text;
 using PCL.Core.App;
 using PCL.Core.Logging;
@@ -34,8 +35,8 @@ public static class LinuxDesktopEntry
 
             var desktopPath = Path.Combine(applications, $"{AppId}.desktop");
             var content = LinuxDesktopEntryFile.Build(
-                "PCL Community Edition",
-                "Plain Craft Launcher Community Edition",
+                IceBrandProfile.Current.Name,
+                IceBrandProfile.Current.FullName,
                 executable,
                 workingDirectory: AppContext.BaseDirectory,
                 icon: iconPath,

@@ -29,8 +29,6 @@ public static class EasyTierInstaller
         var archiveName = package.GetArchiveName(version);
         return
         [
-            $"https://staticassets.naids.com/resources/pclce/static/easytier/{archiveName}",
-            $"https://s3.pysio.online/pcl2-ce/static/easytier/{archiveName}",
             $"https://github.com/EasyTier/EasyTier/releases/download/v{version}/{archiveName}"
         ];
     }
@@ -59,7 +57,7 @@ public static class EasyTierInstaller
 
             const string version = EasyTierMetadata.CurrentEasyTierVer;
             var package = EasyTierMetadata.Package;
-            var versionRoot = Path.Combine(Paths.SharedLocalData, "EasyTier", version);
+            var versionRoot = Path.GetDirectoryName(EasyTierMetadata.GetInstallRoot(version, package))!;
             Directory.CreateDirectory(versionRoot);
 
             var archivePath = Path.Combine(versionRoot, $".download-{Guid.NewGuid():N}.zip");
@@ -91,7 +89,8 @@ public static class EasyTierInstaller
         EasyTierPackage package,
         CancellationToken cancellationToken = default)
     {
-        var versionRoot = Path.Combine(Paths.SharedLocalData, "EasyTier", version);
+        var finalRoot = EasyTierMetadata.GetInstallRoot(version, package);
+        var versionRoot = Path.GetDirectoryName(finalRoot)!;
         Directory.CreateDirectory(versionRoot);
 
         var stagingRoot = Path.Combine(versionRoot, $".staging-{Guid.NewGuid():N}");
@@ -114,7 +113,6 @@ public static class EasyTierInstaller
                 throw new InvalidDataException(
                     $"EasyTier 依赖包不完整：{package.GetArchiveName(version)}");
 
-            var finalRoot = Path.Combine(versionRoot, package.FolderName);
             if (Directory.Exists(finalRoot))
                 Directory.Delete(finalRoot, true);
 
@@ -186,6 +184,8 @@ public static class EasyTierInstaller
 
     private static void _CleanupOldVersions(string currentVersion)
     {
+        // A scoped install root is independent of the application's version cache.
+        if (EasyTierMetadata.InstallRootOverride.Value is not null) return;
         var root = Path.Combine(Paths.SharedLocalData, "EasyTier");
         if (!Directory.Exists(root))
             return;

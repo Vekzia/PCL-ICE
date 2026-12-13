@@ -1,3 +1,4 @@
+using PCL.Core.App.Localization;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Avalonia.Controls;
@@ -22,7 +23,7 @@ public static partial class RuntimeXamlRenderer
         {
             if (_templateDepth >= MaxTemplateDepth)
             {
-                result.Warnings.Add("ControlTemplate 嵌套过深，已停止展开");
+                result.Warnings.Add(Lang.Text("Homepage.Render.TemplateDepthExceeded"));
                 return null;
             }
 

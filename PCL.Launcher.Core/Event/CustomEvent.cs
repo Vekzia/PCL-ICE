@@ -1,4 +1,4 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using PCL.Core.App;
 using PCL.Core.App.Configuration;
 using PCL.Core.App.Localization;
@@ -324,13 +324,9 @@ public class CustomEvent
         if (args.Length == 1)
             throw new ArgumentException(
                 Lang.Text("Event.Error.MissingArgs", type.ToString(), "SettingName|Value"));
-        if (ConfigService.TryGetConfigItemNoType(args[0], out var item)
-            && item.Source != ConfigSource.SharedEncrypt)
-        {
-            if (!CanWriteSettingFromCustomEvent(args[0]))
-                return;
-            item.SetValueNoType(args[1], InstanceList.McMcInstanceSelected?.PathInstance);
-        }
+        if (!ConfigService.TryGetConfigItemNoType(args[0], out var item)
+            || item.Source == ConfigSource.SharedEncrypt || !CanWriteSettingFromCustomEvent(args[0])) return;
+        if (!item.SetValueNoType(args[1], InstanceList.McMcInstanceSelected?.PathInstance)) return;
 
         if (args.Length == 2)
             LauncherUi.Interaction?.ShowHint(
@@ -371,7 +367,7 @@ public class CustomEvent
         if (!Uri.TryCreate(args[0], UriKind.Absolute, out var uri)
             || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
         {
-            LauncherUi.Interaction?.OpenWebsite("https://docs.pclc.cc/ce");
+            LauncherUi.Interaction?.OpenWebsite(PCL.Core.App.Branding.EndpointCatalog.Current.Help.AbsoluteUri);
             return;
         }
 

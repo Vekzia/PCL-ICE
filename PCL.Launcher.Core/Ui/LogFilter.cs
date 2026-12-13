@@ -38,7 +38,7 @@ public static class LogFilter
         try
         {
             if (Current is { } current)
-                return current.FilterAccessToken(raw, filterChar);
+                return CredentialRedactor.Redact(current.FilterAccessToken(raw, filterChar), [login?.AccessToken]);
         }
         catch (Exception ex)
         {

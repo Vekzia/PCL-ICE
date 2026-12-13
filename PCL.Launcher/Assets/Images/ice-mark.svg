@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="ice-mark-title ice-mark-description">
+  <title id="ice-mark-title">PCL Ice Edition mark</title>
+  <desc id="ice-mark-description">An angular blue iceberg and ice crystal surrounding a white play triangle, with no background tile.</desc>
+  <defs>
+    <linearGradient id="snow" x1="480" y1="170" x2="750" y2="470" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F1FFFF"/>
+      <stop offset=".5" stop-color="#C3F1FF"/>
+      <stop offset="1" stop-color="#60BDEC"/>
+    </linearGradient>
+    <linearGradient id="left-face" x1="235" y1="390" x2="525" y2="785" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5FD5FF"/>
+      <stop offset="1" stop-color="#1C80DA"/>
+    </linearGradient>
+    <linearGradient id="right-face" x1="590" y1="400" x2="850" y2="740" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#43A9F6"/>
+      <stop offset="1" stop-color="#1252B8"/>
+    </linearGradient>
+    <linearGradient id="center-face" x1="475" y1="455" x2="650" y2="874" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#278FE2"/>
+      <stop offset="1" stop-color="#124190"/>
+    </linearGradient>
+    <linearGradient id="play-face" x1="420" y1="450" x2="640" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DAF9FF"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linejoin="round">
+    <path d="M176 506 470 171 643 342 702 289 848 506 684 706 518 858 286 700Z" fill="#66CFF8" stroke="#0C3A6A" stroke-opacity=".18" stroke-width="10"/>
+    <path d="M176 506 470 171 407 380Z" fill="#8CE4FF"/>
+    <path d="M470 171 643 342 702 289 848 506 643 460 532 374 407 380Z" fill="url(#snow)"/>
+    <path d="M176 506 407 380 518 466 286 700Z" fill="url(#left-face)"/>
+    <path d="M407 380 532 374 643 460 518 466Z" fill="#B2EDFF"/>
+    <path d="M176 506 286 700 518 858 338 591Z" fill="#2B9ADE"/>
+    <path d="M286 700 518 466 518 858Z" fill="#389FE7"/>
+    <path d="M518 466 643 460 684 706 518 858Z" fill="url(#center-face)"/>
+    <path d="M643 460 848 506 684 706Z" fill="url(#right-face)"/>
+    <path d="M684 706 848 506 709 735 518 858Z" fill="#1764BC"/>
+    <path d="M470 171 407 380 532 374Z" fill="#FBFFFF"/>
+    <path d="M702 289 643 342 738 376Z" fill="#F3FCFF"/>
+  </g>
+  <path d="M188 506H836" fill="none" stroke="#CEF5FF" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/>
+  <path d="M470 171 407 380 518 466 518 858" fill="none" stroke="#E6FBFF" stroke-opacity=".35" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M441 453Q441 435 458 444L650 553Q665 562 650 571L458 680Q441 689 441 671Z" fill="#062750" fill-opacity=".24" transform="translate(0 14)"/>
+  <path d="M441 453Q441 435 458 444L650 553Q665 562 650 571L458 680Q441 689 441 671Z" fill="url(#play-face)"/>
+  <path d="m437 242-32 37" fill="none" stroke="#ECFBFF" stroke-opacity=".8" stroke-width="8" stroke-linecap="round"/>
+</svg>

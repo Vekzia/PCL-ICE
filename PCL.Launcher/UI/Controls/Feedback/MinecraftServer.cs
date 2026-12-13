@@ -20,7 +20,7 @@ namespace PCL.UI.Controls;
 public class MinecraftServer : Grid
 {
     private const string DefaultLogoUri =
-        "avares://PCL.Launcher/Assets/Images/Icons/DefaultServer.png";
+        "avares://PCL.Launcher.UI.Common/Assets/Images/Icons/DefaultServer.png";
 
     private static readonly Bitmap? DefaultLogo = LoadDefaultLogo();
 

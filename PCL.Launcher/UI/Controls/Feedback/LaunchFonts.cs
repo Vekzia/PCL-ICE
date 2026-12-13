@@ -16,7 +16,7 @@ internal static class LaunchFonts
 {
     public const string ApplicationFontKey = "LaunchFontFamily";
     private const string EmbeddedFontFamily = "PCL English";
-    internal const string EmbeddedFontUri = "avares://PCL.Launcher/Assets/Fonts#PCL English";
+    internal const string EmbeddedFontUri = "avares://PCL.Launcher.UI.Common/Assets/Fonts#PCL English";
 
     private static readonly Lock PreviewFallbackLock = new();
     private static string? _previewFallbackChain;

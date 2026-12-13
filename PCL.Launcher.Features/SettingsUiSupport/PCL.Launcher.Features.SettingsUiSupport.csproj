@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IceFeatureId>support.settings-ui</IceFeatureId>
+    <IceFeatureEntryType>PCL.Launcher.Features.SettingsUiSupport.SettingsUiSupportModule</IceFeatureEntryType>
+    <IceFeatureVersion>1.0.0</IceFeatureVersion>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PCL</RootNamespace>
+    <AssemblyName>PCL.Launcher.Features.SettingsUiSupport</AssemblyName>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Markup.Xaml.Loader" Version="12.2.1" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+    <ProjectReference Include="../../PCL.Launcher.Contracts/PCL.Launcher.Contracts.csproj" />
+    <ProjectReference Include="../../PCL.Launcher.UI.Common/PCL.Launcher.UI.Common.csproj" />
+    <ProjectReference Include="../../PCL.Launcher.Core/PCL.Launcher.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../PCL.Launcher/GlobalUsings.cs" Link="GlobalUsings.cs" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Setup/PageSetupHost.cs" Link="Views/Pages/Setup/PageSetupHost.cs" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Setup/PageSetupLeft.axaml.cs" Link="Views/Pages/Setup/PageSetupLeft.axaml.cs" />
+    <Compile Include="../../PCL.Launcher/ViewModels/Setup/PageSetupLeftViewModel.cs" Link="ViewModels/Setup/PageSetupLeftViewModel.cs" />
+    <Compile Include="../../PCL.Launcher/Navigation/Catalog/SetupPageModule.cs" Link="Navigation/Catalog/SetupPageModule.cs" />
+    <AvaloniaXaml Include="../../PCL.Launcher/Views/Pages/Setup/PageSetupLeft.axaml" Link="Views/Pages/Setup/PageSetupLeft.axaml" />
+  </ItemGroup>
+</Project>

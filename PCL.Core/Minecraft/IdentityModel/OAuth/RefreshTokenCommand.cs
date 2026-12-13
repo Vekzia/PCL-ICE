@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -14,6 +15,6 @@ public sealed class RefreshTokenCommand(IOAuthClient client, string refreshToken
             token,
             new Dictionary<string, string> { ["scope"] = string.Join(' ', scopes) }).ConfigureAwait(false);
         var success = result.EnsureSuccess();
-        return success with { RefreshToken = success.RefreshToken ?? refreshToken };
+        return success with { RefreshToken = string.IsNullOrWhiteSpace(success.RefreshToken) ? refreshToken : success.RefreshToken };
     }
 }

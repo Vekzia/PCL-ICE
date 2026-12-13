@@ -7,7 +7,7 @@ using PCL.Core.UI.Dialogs;
 using PCL.UI.Controls;
 using PCL.UI.SystemIntegration;
 using PCL.Views.Pages;
-using PCL.Views.Shell;
+using PCL.Launcher.Contracts;
 
 namespace PCL.Navigation;
 
@@ -172,8 +172,7 @@ public static class PageRouter
 
             try
             {
-                ExtraButtonsPanel.Current?.RefreshBackButton();
-                ExtraButtonsPanel.Current?.RefreshDownloadButton();
+                ShellEvents.RequestQuickActionsRefresh();
             }
             catch (Exception ex)
             {

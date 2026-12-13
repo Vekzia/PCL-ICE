@@ -13,13 +13,14 @@ public static class EasyTierMetadata
     /// <summary>当前平台/架构对应的依赖包描述。</summary>
     public static EasyTierPackage Package => EasyTierPlatform.Current;
 
+    // Scoped to an async execution context; tests never mutate the application layout.
+    internal static readonly System.Threading.AsyncLocal<string?> InstallRootOverride = new();
+
     /// <summary>当前版本、当前平台依赖包的安装根目录。</summary>
-    public static string InstallRoot =>
-        Path.Combine(
-            Paths.SharedLocalData,
-            "EasyTier",
-            CurrentEasyTierVer,
-            Package.FolderName);
+    public static string InstallRoot => GetInstallRoot(CurrentEasyTierVer, Package);
+
+    internal static string GetInstallRoot(string version, EasyTierPackage package) => InstallRootOverride.Value ??
+        Path.Combine(Paths.SharedLocalData, "EasyTier", version, package.FolderName);
 
     /// <summary>EasyTier 核心可执行文件路径。</summary>
     public static string CorePath => Path.Combine(InstallRoot, Package.CoreFileName);

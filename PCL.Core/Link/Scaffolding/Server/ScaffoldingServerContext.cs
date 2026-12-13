@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using PCL.Core.Link.Scaffolding.Client.Models;
 using PCL.Core.Link.Scaffolding.EasyTier;
 using PCL.Core.Link.Scaffolding.Server.Abstractions;
@@ -70,7 +71,7 @@ public class ScaffoldingServerContext : IServerContext
             Name = playerName,
             MachineId = Utils.Secret.Identify.LauncherId,
             // Please update ScaffoldingFactory.cs at the same time.
-            Vendor = $"PCL CE {Basics.VersionName}, EasyTier {EasyTierMetadata.CurrentEasyTierVer}",
+            Vendor = $"{IceBrandProfile.Current.Name} {Basics.VersionName}, EasyTier {EasyTierMetadata.CurrentEasyTierVer}",
             Kind = PlayerKind.HOST
         };
 

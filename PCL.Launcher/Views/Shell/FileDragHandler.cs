@@ -9,7 +9,8 @@ using PCL.Core.Logging;
 using PCL.Core.UI.Dialogs;
 using PCL.Core.UI.Hints;
 using PCL.Navigation;
-using PCL.Views.Pages.Instance;
+using PCL.Launcher.Contracts;
+using PCL.UI.Controls;
 
 namespace PCL.Views.Shell;
 
@@ -301,7 +302,7 @@ public sealed class FileDragHandler
 
     private static McInstance? ResolveTargetInstance()
     {
-        return PageInstanceLeft.ResolveInstance() ?? InstanceList.McMcInstanceSelected;
+        return InstanceContext.CurrentInstance ?? InstanceList.McMcInstanceSelected;
     }
 
     private static async Task<bool> TryInstallSchematics(IReadOnlyList<string> paths)
@@ -457,7 +458,7 @@ public sealed class FileDragHandler
 
                     HintService.Show(
                         Hints.Success(Lang.Text("Main.FileDrag.Imported", name)));
-                    if (PageRouter.CurrentPage is PageInstanceSaves saves)
+                    if (PageRouter.CurrentPage is IRefreshable saves)
                         LauncherCommon.RunInUi(saves.Refresh);
                 }
                 catch (Exception ex)

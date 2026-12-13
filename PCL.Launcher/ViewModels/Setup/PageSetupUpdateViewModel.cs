@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using CommunityToolkit.Mvvm.ComponentModel;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
@@ -104,7 +105,7 @@ public partial class PageSetupUpdateViewModel : ViewModelBase
 
     public void Reload()
     {
-        CurrentVersionText = "PCL CE " + VersionNameFormat(LauncherCommon.VersionBaseName);
+        CurrentVersionText = IceBrandProfile.Current.Name + " " + VersionNameFormat(LauncherCommon.VersionBaseName);
         MirrorChyanKey = Config.Update.MirrorChyanKey;
         UpdateModeIndex = Math.Clamp((int)Config.Update.UpdateMode, 0, 3);
         SetUpdateButtonState(InstallButtonState);
@@ -139,7 +140,7 @@ public partial class PageSetupUpdateViewModel : ViewModelBase
             var version = await Task.Run(() =>
                 UpdateManager.remoteServer.GetLatestVersion(channel, arch));
             _latestVersion = version;
-            UpdateNameText = "PCL CE " + VersionNameFormat(version.VersionName);
+            UpdateNameText = IceBrandProfile.Current.Name + " " + VersionNameFormat(version.VersionName);
             _changelogSummary = ExtractSummary(version.Changelog);
             OnPropertyChanged(nameof(ChangelogText));
 
@@ -184,7 +185,7 @@ public partial class PageSetupUpdateViewModel : ViewModelBase
         if (IsFlatpak)
             return;
 
-        if (!UpdatePolicies.Current.SupportsInAppUpdate)
+        if (!UpdateManager.SupportsInAppUpdate)
         {
             OpenReleasesPage();
             return;
@@ -293,8 +294,7 @@ public partial class PageSetupUpdateViewModel : ViewModelBase
     public static void OpenReleasesPage()
     {
         Basics.OpenPath(
-            "https://github.com/PCL-Community/PCL2-CE/releases/v"
-            + LauncherCommon.VersionBaseName);
+            EndpointCatalog.Current.Releases.AbsoluteUri);
     }
 
     /// <summary>切换更新通道；返回 false 表示用户取消，调用方需要把下拉恢复原值。</summary>

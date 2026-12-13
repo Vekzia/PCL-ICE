@@ -12,6 +12,7 @@ namespace PCL;
 /// <summary>界面个性化设置页的视图模型。</summary>
 public partial class PageSetupUIViewModel : ViewModelBase
 {
+    public static bool IsMacOS => OperatingSystem.IsMacOS();
     private int _backgroundCount;
 
     [ObservableProperty] private bool _darkCustomVisible;

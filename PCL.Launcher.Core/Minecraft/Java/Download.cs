@@ -99,11 +99,7 @@ public static partial class JavaRuntime
             $"准备下载 Java {targetVersion}（{targetName}）：{address}");
 
         var manifest = FetchJavaRuntimeManifest(address);
-        _lastJavaBaseDir = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            ".minecraft",
-            "runtime",
-            targetName);
+        _lastJavaBaseDir = Path.Combine(PCL.Core.App.Paths.Layout.Java, targetName);
 
         var results = CreateJavaDownloadFiles(manifest, _lastJavaBaseDir);
         loader.output = results;

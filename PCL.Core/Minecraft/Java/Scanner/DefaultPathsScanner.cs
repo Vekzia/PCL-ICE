@@ -32,6 +32,7 @@ public class DefaultPathsScanner : IJavaScanner
     {
         var roots = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
+            Paths.Layout.Java,
             Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
                 ".minecraft",

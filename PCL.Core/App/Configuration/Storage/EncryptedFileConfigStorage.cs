@@ -22,6 +22,34 @@ public class EncryptedFileConfigStorage(ConfigStorage source) : ConfigStorage
 
     protected override bool OnAccess<TKey, TValue>(StorageAction action, ref TKey key, [NotNullWhen(true)] ref TValue value, object? argument)
     {
+        if (CredentialVaultService.IsEnabled)
+        {
+            var vaultKey = key?.ToString() ?? throw new ArgumentException("Missing credential key.");
+            if (!CredentialVaultService.IsUnlocked)
+            {
+                if (action is StorageAction.Set or StorageAction.Delete) CredentialVaultService.ThrowIfLocked();
+                return false;
+            }
+            var vault = CredentialVaultService.Vault;
+            switch (action)
+            {
+                case StorageAction.Set:
+                    vault.Write(vaultKey, typeof(TValue) == typeof(string) ? value?.ToString() ?? string.Empty : JsonSerializer.Serialize(value, _SerializerOptions));
+                    return false;
+                case StorageAction.Delete:
+                    vault.Delete(vaultKey);
+                    return false;
+                case StorageAction.Exists:
+                    Unsafe.As<TValue, bool>(ref value) = vault.Contains(vaultKey);
+                    return value is not null;
+                case StorageAction.Get:
+                    if (!vault.TryRead(vaultKey, out var plaintext)) return false;
+                    if (typeof(TValue) == typeof(string)) Unsafe.As<TValue, string>(ref value) = plaintext;
+                    else if (typeof(TValue) == typeof(bool)) Unsafe.As<TValue, bool>(ref value) = plaintext.ToLowerInvariant() is "true" or "1";
+                    else value = JsonSerializer.Deserialize<TValue>(plaintext, _SerializerOptions) ?? throw new InvalidOperationException("Invalid credential value.");
+                    return value is not null;
+            }
+        }
         try
         {
             switch (action)

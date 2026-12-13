@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PCL</RootNamespace>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Markup.Xaml.Loader" Version="12.2.1" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+    <ProjectReference Include="../PCL.Launcher.Contracts/PCL.Launcher.Contracts.csproj" />
+    <ProjectReference Include="../PCL.Core.UI/PCL.Core.UI.csproj" />
+    <ProjectReference Include="../PCL.Platform/PCL.Platform.csproj" />
+    <ProjectReference Include="../PCL.Core.SourceGenerators/PCL.Core.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../PCL.Launcher/ViewModels/Launch/MyMsgLoginViewModel.cs" Link="ViewModels/MyMsgLoginViewModel.cs" />
+    <Compile Include="../PCL.Launcher/UI/SystemIntegration/LayoutProbe.cs" Link="UI/SystemIntegration/LayoutProbe.cs" />
+    <Compile Include="../PCL.Launcher/GlobalUsings.cs" Link="GlobalUsings.cs" />
+    <Compile Include="../PCL.Launcher/UI/Controls/**/*.cs" Exclude="../PCL.Launcher/UI/Controls/Minecraft/**/*.cs" Link="UI/Controls/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../PCL.Launcher/UI/Dialogs/**/*.cs;../PCL.Launcher/UI/Localization/**/*.cs;../PCL.Launcher/UI/Theming/**/*.cs;../PCL.Launcher/UI/Events/**/*.cs" Link="UI/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../PCL.Launcher/UI/DialogPresenter.cs;../PCL.Launcher/UI/HintPresenter.cs" Link="UI/%(Filename)%(Extension)" />
+    <Compile Include="../PCL.Launcher/Navigation/*.cs" Exclude="../PCL.Launcher/Navigation/PageIds.cs;../PCL.Launcher/Navigation/SubPageIds.cs;../PCL.Launcher/Navigation/MainTab.cs;../PCL.Launcher/Navigation/PageRoute.cs;../PCL.Launcher/Navigation/PageParameter.cs;../PCL.Launcher/Navigation/PageDescriptor.cs;../PCL.Launcher/Navigation/IPageHost.cs;../PCL.Launcher/Navigation/IPageModule.cs;../PCL.Launcher/Navigation/PageCatalogBuilder.cs;../PCL.Launcher/Navigation/PageCatalog.cs" Link="Navigation/%(Filename)%(Extension)" />
+    <Compile Include="../PCL.Launcher/Views/Pages/IPageView.cs;../PCL.Launcher/Views/Pages/Setup/ISetupPage.cs" Link="Contracts/%(Filename)%(Extension)" />
+    <AvaloniaXaml Include="../PCL.Launcher/UI/Controls/**/*.axaml" Exclude="../PCL.Launcher/UI/Controls/Minecraft/**/*.axaml" Link="UI/Controls/%(RecursiveDir)%(Filename)%(Extension)" />
+    <AvaloniaResource Include="../PCL.Launcher/UI/Styles/**/*.axaml" Link="UI/Styles/%(RecursiveDir)%(Filename)%(Extension)" />
+    <AvaloniaResource Include="../PCL.Launcher/UI/Theming/*.axaml" Link="UI/Theming/%(Filename)%(Extension)" />
+    <AvaloniaResource Include="../PCL.Launcher/Assets/**/*" Exclude="../PCL.Launcher/Assets/Images/Icons/A.png;../PCL.Launcher/Assets/Images/Icons/B.png;../PCL.Launcher/Assets/Images/Icons/R.png;../PCL.Launcher/Assets/Images/Icons/Disabled.png;../PCL.Launcher/Assets/Images/Icons/Unavailable.png;../PCL.Launcher/Assets/Images/Blocks/OptiFabric.png" Link="Assets/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../PCL.Launcher/Views/Pages/Instance/InstancePageHelper.cs" Link="Views/Pages/Instance/InstancePageHelper.cs" />
+    <Compile Include="../PCL.Launcher/Views/Pages/Instance/InstanceSetupHost.cs" Link="Views/Pages/Instance/InstanceSetupHost.cs" />
+    <Compile Include="../PCL.Launcher/Views/Pages/Instance/PageInstanceLeft.axaml.cs" Link="Views/Pages/Instance/PageInstanceLeft.axaml.cs" />
+    <Compile Include="../PCL.Launcher/ViewModels/Instance/PageInstanceLeftViewModel.cs" Link="ViewModels/Instance/PageInstanceLeftViewModel.cs" />
+    <Compile Include="../PCL.Launcher/Views/Pages/Download/PageDownloadLeft.axaml.cs" Link="Views/Pages/Download/PageDownloadLeft.axaml.cs" />
+    <Compile Include="../PCL.Launcher/Views/Pages/Download/PageDownloadHost.cs" Link="Views/Pages/Download/PageDownloadHost.cs" />
+    <Compile Include="../PCL.Launcher/Views/Pages/Tools/PageToolsLeft.axaml.cs" Link="Views/Pages/Tools/PageToolsLeft.axaml.cs" />
+    <Compile Include="../PCL.Launcher/ViewModels/Pages/PageToolsLeftViewModel.cs" Link="ViewModels/Pages/PageToolsLeftViewModel.cs" />
+    <Compile Include="../PCL.Launcher/Views/Pages/Tools/ToolsPageHost.cs" Link="Views/Pages/Tools/ToolsPageHost.cs" />
+    <Compile Include="../PCL.Launcher/Views/Shell/FileDragHandler.cs" Link="Views/Shell/FileDragHandler.cs" />
+    <Compile Include="../PCL.Launcher/UI/Crash/CrashRunner.cs" Link="UI/Crash/CrashRunner.cs" />
+    <Compile Include="../PCL.Launcher/UI/Crash/CrashReportExporter.cs" Link="UI/Crash/CrashReportExporter.cs" />
+    <Compile Include="../PCL.Launcher/UI/Crash/CrashResultFormatter.cs" Link="UI/Crash/CrashResultFormatter.cs" />
+    <AvaloniaXaml Include="../PCL.Launcher/Views/Pages/Instance/PageInstanceLeft.axaml" Link="Views/Pages/Instance/PageInstanceLeft.axaml" />
+    <AvaloniaXaml Include="../PCL.Launcher/Views/Pages/Download/PageDownloadLeft.axaml" Link="Views/Pages/Download/PageDownloadLeft.axaml" />
+    <AvaloniaXaml Include="../PCL.Launcher/Views/Pages/Tools/PageToolsLeft.axaml" Link="Views/Pages/Tools/PageToolsLeft.axaml" />
+    <Compile Include="../PCL.Launcher/ViewModels/Instance/InstanceCategoryPresentation.cs" Link="ViewModels/Instance/InstanceCategoryPresentation.cs" />
+  </ItemGroup>
+</Project>

@@ -254,29 +254,29 @@ public static partial class States
         /// <summary>
         /// 启动器打开次数。
         /// </summary>
-        [ConfigItem<int>("SystemCount", 0, ConfigSource.SharedEncrypt)] public partial int StartupCount { get; set; }
+        [ConfigItem<int>("SystemCount", 0, ConfigSource.Shared)] public partial int StartupCount { get; set; }
 
         /// <summary>
         /// 游戏启动次数。
         /// </summary>
-        [ConfigItem<int>("SystemLaunchCount", 0, ConfigSource.SharedEncrypt)] public partial int LaunchCount { get; set; }
+        [ConfigItem<int>("SystemLaunchCount", 0, ConfigSource.Shared)] public partial int LaunchCount { get; set; }
 
         /// <summary>
         /// 上个版本。
         /// </summary>
-        [ConfigItem<int>("SystemLastVersionReg", 0, ConfigSource.SharedEncrypt)] public partial int LastVersion { get; set; }
+        [ConfigItem<int>("SystemLastVersionReg", 0, ConfigSource.Shared)] public partial int LastVersion { get; set; }
 
         // [ConfigItem<int>("SystemHighestSavedBetaVersionReg", 0, ConfigSource.SharedEncrypt)] public partial int LastSavedBetaVersion { get; set; }
 
         /// <summary>
         /// 上个最高 Beta 版本。
         /// </summary>
-        [ConfigItem<int>("SystemHighestBetaVersionReg", 0, ConfigSource.SharedEncrypt)] public partial int LastBetaVersion { get; set; }
+        [ConfigItem<int>("SystemHighestBetaVersionReg", 0, ConfigSource.Shared)] public partial int LastBetaVersion { get; set; }
 
         /// <summary>
         /// 上个最高 Alpha 版本。
         /// </summary>
-        [ConfigItem<int>("SystemHighestAlphaVersionReg", 0, ConfigSource.SharedEncrypt)] public partial int LastAlphaVersion { get; set; }
+        [ConfigItem<int>("SystemHighestAlphaVersionReg", 0, ConfigSource.Shared)] public partial int LastAlphaVersion { get; set; }
 
         /// <summary>
         /// 全局配置版本。
@@ -334,7 +334,7 @@ public static partial class States
         /// <summary>
         /// 公告缓存。
         /// </summary>
-        [ConfigItem<string>("LinkAnnounceCache", "", ConfigSource.SharedEncrypt)] public partial string AnnounceCache { get; set; }
+        [ConfigItem<string>("LinkAnnounceCache", "", ConfigSource.Shared)] public partial string AnnounceCache { get; set; }
 
         /// <summary>
         /// 公告缓存版本。
@@ -354,7 +354,7 @@ public static partial class States
         /// <summary>
         /// 首次网络测试状态。
         /// </summary>
-        [ConfigItem<bool>("LinkFirstTimeNetTest", true, ConfigSource.SharedEncrypt)] public partial bool DoFirstTimeNetTest { get; set; }
+        [ConfigItem<bool>("LinkFirstTimeNetTest", true, ConfigSource.Shared)] public partial bool DoFirstTimeNetTest { get; set; }
 
     }
 

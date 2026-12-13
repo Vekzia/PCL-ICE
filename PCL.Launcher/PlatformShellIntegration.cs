@@ -238,17 +238,19 @@ internal sealed class MacOsShellIntegration : IPlatformShellIntegration
             || NativeMenu.GetMenu(application) is not { Items.Count: 0 } appMenu)
             return;
 
-        appMenu.Add(
-            _CreateMenuItem(
-                "Main.Menu.About",
+        if (PageCatalog.FindSubPage(PageIds.Setup, SubPageIds.SetupAbout) is not null)
+        {
+            appMenu.Add(_CreateMenuItem("Main.Menu.About",
                 () => _ShowPage(window, () => PageRouter.Navigate(PageIds.Setup, SubPageIds.SetupAbout))));
-        appMenu.Add(new NativeMenuItemSeparator());
-        appMenu.Add(
-            _CreateMenuItem(
-                "Main.Menu.Settings",
+            appMenu.Add(new NativeMenuItemSeparator());
+        }
+        if (PageCatalog.GetPage(PageIds.Setup) is not null)
+        {
+            appMenu.Add(_CreateMenuItem("Main.Menu.Settings",
                 () => _ShowPage(window, () => PageRouter.Navigate(PageIds.Setup)),
                 new KeyGesture(Key.OemComma, KeyModifiers.Meta)));
-        appMenu.Add(new NativeMenuItemSeparator());
+            appMenu.Add(new NativeMenuItemSeparator());
+        }
         appMenu.Add(
             _CreateMenuItem(
                 "Main.Menu.Hide",

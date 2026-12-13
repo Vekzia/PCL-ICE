@@ -108,6 +108,31 @@ public class LocalizationTest
             LocalizationService.ResolveLanguage("zh-HK").Code);
     }
 
+    [TestMethod]
+    public void UnsupportedLanguageShouldFallBackToCompleteEnglish()
+    {
+        Assert.AreEqual("en-US", LocalizationService.DefaultLanguageCode);
+        foreach (var language in new[] { "de-DE", "unknown", "zh-HK" })
+            Assert.AreEqual("en-US", LocalizationService.ResolveLanguage(language).Code);
+        Assert.AreEqual("zh-CN", LocalizationService.ResolveLanguage("zh-CN").Code);
+        Assert.AreEqual("zh-TW", LocalizationService.ResolveLanguage("zh-TW").Code);
+        Assert.AreEqual("en-GB", LocalizationService.ResolveLanguage(" en_GB ").Code);
+    }
+
+    [TestMethod]
+    public void SystemLanguageShouldPreferExactAndNeutralMatchesBeforeEnglishFallback()
+    {
+        var cases = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "zh-CN", ["zh-TW"] = "zh-TW", ["zh-HK"] = "zh-CN",
+            ["en-US"] = "en-US", ["en-GB"] = "en-GB", ["en-NZ"] = "en-US",
+            ["de-DE"] = "en-US", ["fr-CA"] = "fr-FR", ["ja-JP"] = "ja-JP"
+        };
+        foreach (var (culture, expected) in cases)
+            Assert.AreEqual(expected, LocalizationService.ResolveSystemLanguage(CultureInfo.GetCultureInfo(culture)).Code, culture);
+        Assert.AreEqual("en-US", LocalizationService.ResolveSystemLanguage(CultureInfo.InvariantCulture).Code);
+    }
+
     private static HashSet<string> LoadKeys(string language)
     {
         return [.. LoadKeyList(language)];

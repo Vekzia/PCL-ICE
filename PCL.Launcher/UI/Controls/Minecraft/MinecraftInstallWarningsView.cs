@@ -49,7 +49,7 @@ public class MinecraftInstallWarningsView : UserControl
         Content = panel;
     }
 
-    internal void SetWarnings(InstallLoaderSelector.InstallLoaderWarningState flags)
+    public void SetWarnings(InstallLoaderSelector.InstallLoaderWarningState flags)
     {
         _legacyOptiFabric.IsVisible = flags.LegacyOptiFabric;
         _legacyFabricApi.IsVisible = flags.LegacyFabricApi;

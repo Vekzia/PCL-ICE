@@ -13,7 +13,6 @@ using PCL.Core.Utils;
 using PCL.Core.Utils.OS;
 using PCL.Core.ViewModel;
 using PCL.Navigation;
-using PCL.Views.Pages.Launch;
 // ReSharper disable once RedundantUsingDirective
 using PCL.Core.IO.Net;
 // ReSharper disable once RedundantUsingDirective
@@ -670,38 +669,11 @@ public partial class PageInstanceSetupViewModel : ViewModelBase
     {
         if (!CanCreateOtherProfile())
             return;
-        PageLoginAuth.PendingAuthServer = AuthServerAddress;
         PageRouter.Navigate(PageIds.Launch);
-        LauncherCommon.RunInNewThread(
-            () =>
-            {
-                Thread.Sleep(150);
-                LauncherCommon.RunInUi(() =>
-                    PageLaunchLeft.Current?.RefreshPage(
-                        true,
-                        GameLaunch.McLoginType.Auth));
-            },
-            "Instance Auth Profile",
-            ThreadPriority.BelowNormal);
+        PCL.Launcher.Contracts.ShellEvents.RequestAuthServerProfile(AuthServerAddress);
     }
 
-    public static bool CanCreateOtherProfile()
-    {
-#if DEBUG || DEBUGCI
-        return true;
-#else
-        try
-        {
-            return ProfileService.HasMicrosoftProfile
-                   || (Lang.IsFeaturesUnrestricted && ProfileService.Profiles.Count > 0)
-                   || !NetworkHelper.IsNetworkAvailable();
-        }
-        catch
-        {
-            return false;
-        }
-#endif
-    }
+    public static bool CanCreateOtherProfile() => AccountPolicy.CanCreateThirdParty;
 
     public async Task<bool> ApplyRendererAsync(int index)
     {

@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using Avalonia;
 using PCL.Core.Logging;
 using PCL.Core.Platform;
@@ -8,7 +9,7 @@ public sealed class LinuxNotificationService(
     IExternalCommandRunner commandRunner)
     : NotificationServiceBase(commandRunner)
 {
-    private const string AppName = "PCL Community Edition";
+    private static string AppName => IceBrandProfile.Current.Name;
     private const int ExpireTimeMs = 5000;
 
     public override bool IsAvailable => HasSessionBus || Application.Current is not null;

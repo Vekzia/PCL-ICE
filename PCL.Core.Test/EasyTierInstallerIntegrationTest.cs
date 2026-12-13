@@ -20,11 +20,11 @@ public sealed class EasyTierInstallerIntegrationTest
     [UnsupportedOSPlatform("windows")]
     public async Task CliRunAsyncReadsStandardOutput()
     {
-        var previous = Paths.SharedLocalData;
+        var previous = EasyTierMetadata.InstallRootOverride.Value;
         var root = Path.Combine(
             Path.GetTempPath(),
             $"pcl-easytier-cli-test-{Guid.NewGuid():N}");
-        Paths.SharedLocalData = root;
+        EasyTierMetadata.InstallRootOverride.Value = Path.Combine(root, "install");
         try
         {
             Directory.CreateDirectory(EasyTierMetadata.InstallRoot);
@@ -46,7 +46,7 @@ public sealed class EasyTierInstallerIntegrationTest
         }
         finally
         {
-            Paths.SharedLocalData = previous;
+            EasyTierMetadata.InstallRootOverride.Value = previous;
             try
             {
                 if (Directory.Exists(root)) Directory.Delete(root, true);
@@ -61,16 +61,19 @@ public sealed class EasyTierInstallerIntegrationTest
     [TestMethod]
     public async Task InstallArchiveCreatesRequiredFilesAndExecutableBits()
     {
-        var previous = Paths.SharedLocalData;
+        var previous = EasyTierMetadata.InstallRootOverride.Value;
         var root = Path.Combine(
             Path.GetTempPath(),
             $"pcl-easytier-test-{Guid.NewGuid():N}");
-        Paths.SharedLocalData = root;
+        EasyTierMetadata.InstallRootOverride.Value = Path.Combine(root, "install");
         try
         {
             var package = EasyTierMetadata.Package;
             const string version = EasyTierMetadata.CurrentEasyTierVer;
             Directory.CreateDirectory(root);
+            var sibling = Path.Combine(root, "other-version", "keep.txt");
+            Directory.CreateDirectory(Path.GetDirectoryName(sibling)!);
+            await File.WriteAllTextAsync(sibling, "preserve-other-version", TestContext.CancellationToken);
             var archivePath = Path.Combine(root, package.GetArchiveName(version));
 
             await using (var archive = await ZipFile.OpenAsync(
@@ -98,6 +101,10 @@ public sealed class EasyTierInstallerIntegrationTest
             Assert.IsTrue(EasyTierMetadata.IsInstalled);
             Assert.IsTrue(File.Exists(EasyTierMetadata.CorePath));
             Assert.IsTrue(File.Exists(EasyTierMetadata.CliPath));
+            Assert.AreEqual(Path.Combine(root, "install"), EasyTierMetadata.InstallRoot);
+            Assert.IsTrue(await EasyTierInstaller.EnsureInstalledAsync(TestContext.CancellationToken));
+            Assert.AreEqual("preserve-other-version", await File.ReadAllTextAsync(sibling, TestContext.CancellationToken));
+            Assert.IsEmpty(Directory.GetDirectories(root, ".staging-*"));
 
             if (!OperatingSystem.IsWindows())
             {
@@ -113,7 +120,7 @@ public sealed class EasyTierInstallerIntegrationTest
         }
         finally
         {
-            Paths.SharedLocalData = previous;
+            EasyTierMetadata.InstallRootOverride.Value = previous;
             try
             {
                 if (Directory.Exists(root)) Directory.Delete(root, true);

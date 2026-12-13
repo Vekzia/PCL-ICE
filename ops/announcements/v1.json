@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "brandId": "pcl-ice",
+  "repository": "Vekzia/PCL-ICE",
+  "announcements": [
+    {
+      "id": "welcome-to-ice",
+      "revision": 1,
+      "publishedAt": "2026-12-12T00:00:00Z",
+      "title": { "en-US": "Welcome to PCL Ice Edition", "zh-CN": "欢迎使用 PCL Ice Edition" },
+      "body": {
+        "en-US": "This is an independent third-party modification based on PCL and PCL Community Edition. Original PCL author: LTCat. Keep your IceData folder when replacing the application package, and unlock portable credentials with your own vault password.",
+        "zh-CN": "这是基于 PCL 和 PCL 社区版独立开发的第三方修改版，原版作者为龙腾猫跃。替换程序包时请保留 IceData 文件夹，便携账号凭证使用你设置的账号库密码解锁。"
+      },
+      "flavors": [],
+      "rids": [],
+      "actions": [
+        {
+          "text": { "en-US": "Ice source and help", "zh-CN": "Ice 源码与帮助" },
+          "action": { "kind": "OpenUrl", "target": "https://github.com/Vekzia/PCL-ICE" }
+        },
+        {
+          "text": { "en-US": "Support LTCat", "zh-CN": "支持原作者" },
+          "action": { "kind": "OpenUrl", "target": "https://ifdian.net/a/LTCat" }
+        }
+      ]
+    }
+  ]
+}

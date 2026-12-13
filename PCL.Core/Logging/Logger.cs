@@ -643,7 +643,7 @@ public sealed class Logger : IAsyncDisposable
             Directory.CreateDirectory(Configuration.StoreFolder);
             File.AppendAllText(
                 Path.Combine(Configuration.StoreFolder, "Error.log"),
-                $"[{DateTime.Now:HH:mm:ss.fff}] {content}{Environment.NewLine}",
+                $"[{DateTime.Now:HH:mm:ss.fff}] {CredentialRedactor.Redact(content)}{Environment.NewLine}",
                 Encoding.UTF8);
         }
         catch (Exception)

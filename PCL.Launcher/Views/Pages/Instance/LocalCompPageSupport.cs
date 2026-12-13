@@ -1,3 +1,4 @@
+using PCL.Core.App;
 using Avalonia.Controls;
 using Avalonia.Input.Platform;
 using PCL.Core.App.Localization;
@@ -87,4 +88,33 @@ internal static class LocalCompPageSupport
             InstancePageHelper.ReportError("Instance.Resource.Error.OperationFailed", ex);
         }
     }
+    public static void ShowUpdateLog(LocalComp.LocalCompFile entry)
+    {
+        try
+        {
+            if (entry.Comp is not null)
+            {
+                var isNumeric = long.TryParse(entry.Comp.Id, out _);
+                var url = isNumeric
+                    ? entry.ChangelogUrls.FirstOrDefault(item => item.Contains(
+                        "curseforge.com",
+                        StringComparison.OrdinalIgnoreCase))
+                    : entry.ChangelogUrls.FirstOrDefault(item => item.Contains(
+                        "modrinth.com",
+                        StringComparison.OrdinalIgnoreCase));
+                if (!string.IsNullOrEmpty(url))
+                {
+                    Basics.OpenPath(url);
+                    return;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            LauncherCommon.Log(ex, "打开更新日志失败", LauncherLogLevel.Developer);
+        }
+
+        HintService.Show(Hints.Info(Lang.Text("Instance.Resource.Item.OpenChangelogFailed")));
+    }
+
 }

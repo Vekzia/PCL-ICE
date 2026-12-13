@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -87,6 +88,7 @@ public class LobbyService() : GeneralService("lobby", "LobbyService")
 
     public static async Task InitializeAsync()
     {
+        if (!EndpointCatalog.Current.IsLinkConfigured) throw new InvalidOperationException(Lang.Text("Tools.GameLink.Error.NotConfigured"));
         if (CurrentState is not LobbyState.Idle && CurrentState is not LobbyState.Error) return;
 
         _SetState(LobbyState.Initializing);
@@ -104,7 +106,7 @@ public class LobbyService() : GeneralService("lobby", "LobbyService")
 
             // refresh naid token
             var naidRefreshToken = States.Link.NaidRefreshToken;
-            if (!string.IsNullOrWhiteSpace(naidRefreshToken))
+            if (NatayarkProfileManager.IsConfigured && !string.IsNullOrWhiteSpace(naidRefreshToken))
             {
                 var expTime = States.Link.NaidRefreshExpireTime;
                 if (!string.IsNullOrWhiteSpace(expTime)
@@ -148,6 +150,7 @@ public class LobbyService() : GeneralService("lobby", "LobbyService")
     /// <summary>Discover minecraft shared world.</summary>
     public static async Task DiscoverWorldAsync()
     {
+        if (!EndpointCatalog.Current.IsLinkConfigured) return;
         if (_discoveringCts.IsCancellationRequested) return;
 
         if (_discoveringTask is { IsCompleted: false }) return;

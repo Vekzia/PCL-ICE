@@ -1,11 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
-        <AssemblyTitle>PCL CE</AssemblyTitle>
+        <AssemblyTitle>PCL Ice Edition</AssemblyTitle>
         <AssemblyName>PCL.Launcher</AssemblyName>
-        <Description>PCL CE 的界面层</Description>
-        <Company>PCL Community</Company>
-        <Product>PCL CE</Product>
+        <Description>Ice UI</Description>
+        <Company>PCL Ice</Company>
+        <Product>PCL Ice Edition</Product>
         <RootNamespace>PCL</RootNamespace>
         <OutputType>WinExe</OutputType>
         <TargetFramework>net10.0</TargetFramework>
@@ -44,9 +44,6 @@
         <EmbeddedResource Include="Resources\*.*" Exclude="Resources\metadata.json">
             <LogicalName>PCL.Resources.%(Filename)%(Extension)</LogicalName>
         </EmbeddedResource>
-        <EmbeddedResource Include="Resources\hints\*.txt">
-            <LogicalName>PCL.Resources.hints.%(Filename)%(Extension)</LogicalName>
-        </EmbeddedResource>
     </ItemGroup>
     <ItemGroup>
         <Content Include="Assets\Images\icon.png" Link="Assets\Images\icon.png" CopyToOutputDirectory="PreserveNewest" />
@@ -55,16 +52,238 @@
     </ItemGroup>
     <ItemGroup>
         <AvaloniaResource Include="Assets/IconPacks/**" />
-        <AvaloniaResource Include="Assets/Images/**" />
+        <AvaloniaResource Include="Assets/Images/**" Exclude="Assets/Images/Icons/A.png;Assets/Images/Icons/B.png;Assets/Images/Icons/R.png;Assets/Images/Icons/Disabled.png;Assets/Images/Icons/Unavailable.png;Assets/Images/Blocks/OptiFabric.png" />
         <AvaloniaResource Include="Assets/Fonts/**" />
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="..\PCL.Core.SourceGenerators\PCL.Core.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
         <ProjectReference Include="..\PCL.Core.UI\PCL.Core.UI.csproj" />
+        <ProjectReference Include="../PCL.Launcher.UI.Common/PCL.Launcher.UI.Common.csproj" />
         <ProjectReference Include="..\PCL.Launcher.Core\PCL.Launcher.Core.csproj" />
         <ProjectReference Include="..\PCL.Platform\PCL.Platform.csproj" />
     </ItemGroup>
-    <Target Name="UpdateMacOsAppHostSdk"
+     <!-- Sources linked into Contracts, Common or a feature are never compiled into the executable. -->
+  <ItemGroup>
+    <Compile Remove="Compatibility/UnionRuntimeCompatibility.cs" />
+    <Compile Remove="ViewModels/Instance/InstanceCategoryPresentation.cs" />
+    <Compile Remove="Navigation/*.cs" />
+    <Compile Remove="Navigation/Catalog/SetupPageModule.cs" />
+    <Compile Remove="UI/Controls/**/*.cs" />
+    <Compile Remove="UI/Controls/Minecraft/MinecraftInstallLoaderCardsView.cs" />
+    <Compile Remove="UI/Controls/Minecraft/MinecraftInstallWarningsView.cs" />
+    <Compile Remove="UI/Controls/Minecraft/MinecraftVersionCatalog.cs" />
+    <Compile Remove="UI/Controls/Minecraft/MinecraftVersionListView.axaml.cs" />
+    <Compile Remove="UI/Crash/CrashReportExporter.cs" />
+    <Compile Remove="UI/Crash/CrashResultFormatter.cs" />
+    <Compile Remove="UI/Crash/CrashRunner.cs" />
+    <Compile Remove="UI/DialogPresenter.cs" />
+    <Compile Remove="UI/Dialogs/**/*.cs" />
+    <Compile Remove="UI/Events/**/*.cs" />
+    <Compile Remove="UI/HintPresenter.cs" />
+    <Compile Remove="UI/Install/McInstallFlow.cs" />
+    <Compile Remove="UI/Localization/**/*.cs" />
+    <Compile Remove="UI/SystemIntegration/LayoutProbe.cs" />
+    <Compile Remove="UI/Theming/**/*.cs" />
+       <Compile Remove="ViewModels/Download/MyCompItemViewModel.cs" />
+    <Compile Remove="ViewModels/Download/PageCompViewModel.cs" />
+    <Compile Remove="ViewModels/Download/PageDownloadCompDetailViewModel.cs" />
+    <Compile Remove="ViewModels/Download/PageDownloadCompFavoritesViewModel.cs" />
+    <Compile Remove="ViewModels/Download/PageDownloadInstallViewModel.cs" />
+    <Compile Remove="ViewModels/Instance/MyLocalModItemViewModel.cs" />
+    <Compile Remove="ViewModels/Instance/PageInstanceCompResourceViewModel.cs" />
+    <Compile Remove="ViewModels/Instance/PageInstanceExportViewModel.cs" />
+    <Compile Remove="ViewModels/Instance/PageInstanceInstallViewModel.cs" />
+    <Compile Remove="ViewModels/Instance/PageInstanceLeftViewModel.cs" />
+    <Compile Remove="ViewModels/Instance/PageInstanceModDisabledViewModel.cs" />
+    <Compile Remove="ViewModels/Instance/PageInstanceOverallViewModel.cs" />
+    <Compile Remove="ViewModels/Instance/PageInstanceSavesDatapackViewModel.cs" />
+    <Compile Remove="ViewModels/Instance/PageInstanceSavesInfoViewModel.cs" />
+    <Compile Remove="ViewModels/Instance/PageInstanceSavesLeftViewModel.cs" />
+    <Compile Remove="ViewModels/Instance/PageInstanceSavesViewModel.cs" />
+    <Compile Remove="ViewModels/Instance/PageInstanceScreenshotViewModel.cs" />
+    <Compile Remove="ViewModels/Instance/PageInstanceServerViewModel.cs" />
+    <Compile Remove="ViewModels/Instance/PageInstanceSetupViewModel.cs" />
+    <Compile Remove="ViewModels/Instance/ScreenshotItemViewModel.cs" />
+    <Compile Remove="ViewModels/Instance/ServerCardViewModel.cs" />
+    <Compile Remove="ViewModels/Launch/MyMsgLoginViewModel.cs" />
+    <Compile Remove="ViewModels/Pages/PageToolsGameLinkViewModel.cs" />
+    <Compile Remove="ViewModels/Pages/PageToolsLeftViewModel.cs" />
+    <Compile Remove="ViewModels/Pages/PageToolsTestViewModel.cs" />
+    <Compile Remove="ViewModels/Setup/PageSetupGameLinkViewModel.cs" />
+    <Compile Remove="ViewModels/Setup/PageSetupGameManageViewModel.cs" />
+    <Compile Remove="ViewModels/Setup/PageSetupJavaViewModel.cs" />
+    <Compile Remove="ViewModels/Setup/PageSetupLaunchViewModel.cs" />
+    <Compile Remove="ViewModels/Setup/PageSetupLauncherLanguageViewModel.cs" />
+    <Compile Remove="ViewModels/Setup/PageSetupLauncherMiscViewModel.cs" />
+    <Compile Remove="ViewModels/Setup/PageSetupLeftViewModel.cs" />
+    <Compile Remove="ViewModels/Setup/PageSetupUIViewModel.cs" />
+    <Compile Remove="ViewModels/Setup/PageSetupUpdateViewModel.cs" />
+    <Compile Remove="Views/Pages/Download/Comp/CompCategoryTags.cs" />
+    <Compile Remove="Views/Pages/Download/Comp/CompFavoritesMenu.cs" />
+    <Compile Remove="Views/Pages/Download/Comp/MyCompItem.cs" />
+    <Compile Remove="Views/Pages/Download/Comp/PageComp.axaml.cs" />
+    <Compile Remove="Views/Pages/Download/Comp/PageDownloadCompDetail.axaml.cs" />
+    <Compile Remove="Views/Pages/Download/CompDetailHost.cs" />
+    <Compile Remove="Views/Pages/Download/DownloadVersionActions.cs" />
+    <Compile Remove="Views/Pages/Download/DownloadVersionList.cs" />
+    <Compile Remove="Views/Pages/Download/InstallLoaderCard.axaml.cs" />
+    <Compile Remove="Views/Pages/Download/InstallLoaderSelector.cs" />
+    <Compile Remove="Views/Pages/Download/PageDownloadClient.axaml.cs" />
+    <Compile Remove="Views/Pages/Download/PageDownloadCompFavorites.cs" />
+    <Compile Remove="Views/Pages/Download/PageDownloadCompPage.cs" />
+    <Compile Remove="Views/Pages/Download/PageDownloadHost.cs" />
+    <Compile Remove="Views/Pages/Download/PageDownloadInstall.axaml.cs" />
+    <Compile Remove="Views/Pages/Download/PageDownloadLeft.axaml.cs" />
+    <Compile Remove="Views/Pages/Download/PageDownloadLoaderPage.cs" />
+    <Compile Remove="Views/Pages/IPageView.cs" />
+    <Compile Remove="Views/Pages/Instance/InstancePageHelper.cs" />
+    <Compile Remove="Views/Pages/Instance/InstanceSetupHost.cs" />
+    <Compile Remove="Views/Pages/Instance/InstanceVersionItem.cs" />
+    <Compile Remove="Views/Pages/Instance/LocalCompPageSupport.cs" />
+    <Compile Remove="Views/Pages/Instance/MyLocalModItem.cs" />
+    <Compile Remove="Views/Pages/Instance/PageInstanceCompResource.axaml.cs" />
+    <Compile Remove="Views/Pages/Instance/PageInstanceExport.cs" />
+    <Compile Remove="Views/Pages/Instance/PageInstanceInstall.axaml.cs" />
+    <Compile Remove="Views/Pages/Instance/PageInstanceLeft.axaml.cs" />
+    <Compile Remove="Views/Pages/Instance/PageInstanceModDisabled.axaml.cs" />
+    <Compile Remove="Views/Pages/Instance/PageInstanceOverall.cs" />
+    <Compile Remove="Views/Pages/Instance/PageInstanceSaves.cs" />
+    <Compile Remove="Views/Pages/Instance/PageInstanceSavesDatapack.cs" />
+    <Compile Remove="Views/Pages/Instance/PageInstanceSavesInfo.cs" />
+    <Compile Remove="Views/Pages/Instance/PageInstanceSavesLeft.cs" />
+    <Compile Remove="Views/Pages/Instance/PageInstanceScreenshot.cs" />
+    <Compile Remove="Views/Pages/Instance/PageInstanceServer.cs" />
+    <Compile Remove="Views/Pages/Instance/PageInstanceSetup.cs" />
+    <Compile Remove="Views/Pages/Instance/ResourceSwipeSelector.cs" />
+    <Compile Remove="Views/Pages/Instance/ServerCard.cs" />
+    <Compile Remove="Views/Pages/Instance/VersionSavesHost.cs" />
+    <Compile Remove="Views/Pages/Setup/ISetupPage.cs" />
+    <Compile Remove="Views/Pages/Setup/PageSetupGameLink.axaml.cs" />
+    <Compile Remove="Views/Pages/Setup/PageSetupGameManage.axaml.cs" />
+    <Compile Remove="Views/Pages/Setup/PageSetupHost.cs" />
+    <Compile Remove="Views/Pages/Setup/PageSetupJava.axaml.cs" />
+    <Compile Remove="Views/Pages/Setup/PageSetupLaunch.axaml.cs" />
+    <Compile Remove="Views/Pages/Setup/PageSetupLauncherLanguage.axaml.cs" />
+    <Compile Remove="Views/Pages/Setup/PageSetupLauncherMisc.axaml.cs" />
+    <Compile Remove="Views/Pages/Setup/PageSetupLeft.axaml.cs" />
+    <Compile Remove="Views/Pages/Setup/PageSetupStorage.cs" />
+    <Compile Remove="Views/Pages/Setup/PageSetupUI.axaml.cs" />
+    <Compile Remove="Views/Pages/Setup/PageSetupUpdate.axaml.cs" />
+    <Compile Remove="Views/Pages/Tools/PageToolsGameLink.axaml.cs" />
+    <Compile Remove="Views/Pages/Tools/PageToolsLeft.axaml.cs" />
+    <Compile Remove="Views/Pages/Tools/PageToolsTest.axaml.cs" />
+    <Compile Remove="Views/Pages/Tools/ToolsPageHost.cs" />
+    <Compile Remove="Views/Shell/FileDragHandler.cs" />
+    <AvaloniaXaml Remove="UI/Controls/**/*.axaml" />
+    <AvaloniaResource Remove="UI/Controls/**/*.axaml" />
+    <AvaloniaXaml Remove="UI/Controls/Minecraft/MinecraftVersionListView.axaml" />
+    <AvaloniaResource Remove="UI/Controls/Minecraft/MinecraftVersionListView.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Download/Comp/MyCompItem.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Download/Comp/MyCompItem.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Download/Comp/PageComp.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Download/Comp/PageComp.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Download/Comp/PageDownloadCompDetail.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Download/Comp/PageDownloadCompDetail.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Download/InstallLoaderCard.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Download/InstallLoaderCard.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Download/PageDownloadClient.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Download/PageDownloadClient.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Download/PageDownloadCompFavorites.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Download/PageDownloadCompFavorites.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Download/PageDownloadInstall.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Download/PageDownloadInstall.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Download/PageDownloadLeft.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Download/PageDownloadLeft.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Instance/MyLocalModItem.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Instance/MyLocalModItem.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Instance/PageInstanceCompResource.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Instance/PageInstanceCompResource.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Instance/PageInstanceExport.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Instance/PageInstanceExport.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Instance/PageInstanceInstall.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Instance/PageInstanceInstall.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Instance/PageInstanceLeft.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Instance/PageInstanceLeft.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Instance/PageInstanceModDisabled.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Instance/PageInstanceModDisabled.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Instance/PageInstanceOverall.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Instance/PageInstanceOverall.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Instance/PageInstanceSaves.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Instance/PageInstanceSaves.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Instance/PageInstanceSavesDatapack.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Instance/PageInstanceSavesDatapack.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Instance/PageInstanceSavesInfo.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Instance/PageInstanceSavesInfo.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Instance/PageInstanceScreenshot.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Instance/PageInstanceScreenshot.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Instance/PageInstanceServer.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Instance/PageInstanceServer.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Instance/PageInstanceSetup.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Instance/PageInstanceSetup.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Instance/ServerCard.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Instance/ServerCard.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Setup/PageSetupGameLink.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Setup/PageSetupGameLink.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Setup/PageSetupGameManage.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Setup/PageSetupGameManage.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Setup/PageSetupJava.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Setup/PageSetupJava.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Setup/PageSetupLaunch.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Setup/PageSetupLaunch.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Setup/PageSetupLauncherLanguage.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Setup/PageSetupLauncherLanguage.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Setup/PageSetupLauncherMisc.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Setup/PageSetupLauncherMisc.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Setup/PageSetupLeft.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Setup/PageSetupLeft.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Setup/PageSetupUI.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Setup/PageSetupUI.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Setup/PageSetupUpdate.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Setup/PageSetupUpdate.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Tools/PageToolsGameLink.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Tools/PageToolsGameLink.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Tools/PageToolsLeft.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Tools/PageToolsLeft.axaml" />
+    <AvaloniaXaml Remove="Views/Pages/Tools/PageToolsTest.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Tools/PageToolsTest.axaml" />
+    <AvaloniaResource Remove="UI/Styles/**/*.axaml;UI/Theming/*.axaml;UI/Controls/**/*.axaml" />
+  </ItemGroup>
+  <PropertyGroup>
+    <IceBuildId Condition="'$(IceBuildId)' == ''">local-dev</IceBuildId>
+    <IceRid Condition="'$(IceRid)' == '' and '$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</IceRid>
+    <IceRid Condition="'$(IceRid)' == ''">$(NETCoreSdkRuntimeIdentifier)</IceRid>
+    <IceRuntimeFlavor Condition="'$(IceRuntimeFlavor)' == '' and '$(SelfContained)' == 'true'">self-contained</IceRuntimeFlavor>
+    <IceRuntimeFlavor Condition="'$(IceRuntimeFlavor)' == ''">framework-dependent</IceRuntimeFlavor>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="IceBuildId" Value="$(IceBuildId)" />
+    <AssemblyMetadata Include="IceRid" Value="$(IceRid)" />
+    <AssemblyMetadata Include="IceRuntimeFlavor" Value="$(IceRuntimeFlavor)" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaXaml Remove="Views/Pages/Instance/PageInstanceSavesLeft.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Instance/PageInstanceSavesLeft.axaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Views/Pages/Setup/PageSetupAbout.axaml.cs" />
+    <Compile Remove="ViewModels/Setup/PageSetupAboutViewModel.cs" />
+    <AvaloniaXaml Remove="Views/Pages/Setup/PageSetupAbout.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Setup/PageSetupAbout.axaml" />
+    <Compile Remove="Views/Pages/Setup/PageSetupFeedback.axaml.cs" />
+    <Compile Remove="ViewModels/Setup/PageSetupFeedbackViewModel.cs" />
+    <AvaloniaXaml Remove="Views/Pages/Setup/PageSetupFeedback.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Setup/PageSetupFeedback.axaml" />
+    <Compile Remove="Views/Pages/Setup/PageSetupLog.axaml.cs" />
+    <Compile Remove="ViewModels/Setup/PageSetupLogViewModel.cs" />
+    <AvaloniaXaml Remove="Views/Pages/Setup/PageSetupLog.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Setup/PageSetupLog.axaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Views/Pages/Homepage/**/*.cs;Views/Pages/Help/**/*.cs;Views/Pages/Launch/PageLaunchRight.axaml.cs;ViewModels/Pages/PageHelpDetailViewModel.cs;UI/Xaml/**/*.cs" />
+    <AvaloniaXaml Remove="Views/Pages/Homepage/**/*.axaml;Views/Pages/Help/**/*.axaml;Views/Pages/Launch/PageLaunchRight.axaml" />
+    <AvaloniaResource Remove="Views/Pages/Homepage/**/*.axaml;Views/Pages/Help/**/*.axaml;Views/Pages/Launch/PageLaunchRight.axaml" />
+  </ItemGroup>
+ <Target Name="UpdateMacOsAppHostSdk"
             AfterTargets="CopyFilesToOutputDirectory"
             Condition="$([MSBuild]::IsOSPlatform('OSX')) and '$(DesignTimeBuild)' != 'true' and '$(UseAppHost)' == 'true' and Exists('$(TargetDir)$(AssemblyName)') and ('$(RuntimeIdentifier)' == '' or $(RuntimeIdentifier.StartsWith('osx-')))">
         <PropertyGroup>

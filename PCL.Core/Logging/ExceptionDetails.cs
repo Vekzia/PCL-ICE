@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using System.Text.RegularExpressions;
 using PCL.Core.App.Localization;
 using PCL.Core.Utils.Diagnostics;
 
@@ -51,33 +50,12 @@ public static partial class ExceptionDetails
             : text[..limit] + Environment.NewLine + "…";
     }
 
-    [GeneratedRegex(
-        """(\b(?:access[_-]?token|refresh[_-]?token|client[_-]?secret|password|authorization)\b\s*[:=]\s*)(?:"[^"]*"|\S+)""",
-        RegexOptions.IgnoreCase)]
-    private static partial Regex _KeyValueCredentialPattern();
-
-    [GeneratedRegex(
-        @"([?&](?:access_token|refresh_token|token|password|client_secret)=)[^&\s]+",
-        RegexOptions.IgnoreCase)]
-    private static partial Regex _QueryStringCredentialPattern();
-
-    [GeneratedRegex(
-        @"\bBearer\s+[A-Za-z0-9._~+/=-]+",
-        RegexOptions.IgnoreCase)]
-    private static partial Regex _BearerTokenPattern();
-
-    private static string _RedactSensitiveText(string text)
-    {
-        text = _KeyValueCredentialPattern().Replace(text, "$1[redacted]");
-        text = _QueryStringCredentialPattern().Replace(text, "$1[redacted]");
-        text = _BearerTokenPattern().Replace(text, "Bearer [redacted]");
-        return text;
-    }
+    private static string _RedactSensitiveText(string text) => CredentialRedactor.Redact(text);
 
     public static string GetDebugDetails(Exception exception)
     {
         ArgumentNullException.ThrowIfNull(exception);
-        return exception.ToString();
+        return CredentialRedactor.Redact(exception.ToString());
     }
 
     public static string Compose(string summary, Exception? exception = null)
@@ -89,7 +67,7 @@ public static partial class ExceptionDetails
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(summary);
         return exception is null
-            ? summary
+            ? CredentialRedactor.Redact(summary)
             : Compose(summary, GetDialogDetails(exception));
     }
 
@@ -116,14 +94,14 @@ public static partial class ExceptionDetails
                     builder.Append("   at ").AppendLine(frame);
             }
 
-            return _TruncateForUser(builder.ToString().TrimEnd(), MaxDialogDetailsLength);
+            return _TruncateForUser(CredentialRedactor.Redact(builder.ToString().TrimEnd()), MaxDialogDetailsLength);
         }
         catch (Exception)
         {
             var fallback = exception.Message;
             if (string.IsNullOrWhiteSpace(fallback))
                 fallback = exception.GetType().FullName ?? exception.GetType().Name;
-            return _TruncateForUser(fallback, MaxDialogDetailsLength);
+            return _TruncateForUser(CredentialRedactor.Redact(fallback), MaxDialogDetailsLength);
         }
     }
 
@@ -132,7 +110,7 @@ public static partial class ExceptionDetails
         ArgumentException.ThrowIfNullOrWhiteSpace(summary);
 
         return string.IsNullOrWhiteSpace(details)
-            ? summary
-            : Lang.Text("SystemDialog.Error.Detail.WithException", summary.TrimEnd(), details);
+            ? CredentialRedactor.Redact(summary)
+            : CredentialRedactor.Redact(Lang.Text("SystemDialog.Error.Detail.WithException", summary.TrimEnd(), details));
     }
 }

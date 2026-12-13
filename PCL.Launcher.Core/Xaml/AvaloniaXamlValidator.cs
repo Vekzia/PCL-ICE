@@ -1,3 +1,4 @@
+using PCL.Core.App.Localization;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
@@ -60,14 +61,14 @@ public static partial class AvaloniaXamlValidator
 
         if (fragment.Length > MaxLength)
         {
-            result.Fail($"XAML 内容过长（{fragment.Length} 字符，上限 {MaxLength} 字符）");
+            result.Fail(Lang.Text("Homepage.Validation.ContentTooLong", fragment.Length, MaxLength));
             return result;
         }
 
         if (fragment.Contains("<!DOCTYPE", StringComparison.OrdinalIgnoreCase)
             || fragment.Contains("<!ENTITY", StringComparison.OrdinalIgnoreCase))
         {
-            result.Fail("不允许在 XAML 中声明 DOCTYPE 或实体");
+            result.Fail(Lang.Text("Homepage.Validation.DocumentType"));
             return result;
         }
 
@@ -87,13 +88,13 @@ public static partial class AvaloniaXamlValidator
         }
         catch (Exception ex)
         {
-            result.Fail("AXAML 解析失败：" + ex.Message);
+            result.Fail(Lang.Text("Homepage.Validation.ParseFailed", "AXAML", ex.Message));
             return result;
         }
 
         if (document.Root is null)
         {
-            result.Fail("AXAML 内容为空");
+            result.Fail(Lang.Text("Homepage.Validation.EmptyContent"));
             return result;
         }
 
@@ -121,7 +122,7 @@ public static partial class AvaloniaXamlValidator
         if (namespaceName == XamlSecurityValidator.XamlNamespace)
         {
             if (!localName.Equals("Array", StringComparison.Ordinal))
-                result.Fail($"不允许的 XAML 类型：x:{localName}");
+                result.Fail(Lang.Text("Homepage.Validation.XamlType", localName));
             return;
         }
 
@@ -133,13 +134,13 @@ public static partial class AvaloniaXamlValidator
 
         if (ForbiddenElementNames.Contains(localName))
         {
-            result.Fail($"不允许的元素类型：{localName}");
+            result.Fail(Lang.Text("Homepage.Validation.ElementType", localName));
             return;
         }
 
         if (!IsAllowedNamespace(namespaceName))
         {
-            result.Fail($"不允许的命名空间：{namespaceName}（元素 {localName}）");
+            result.Fail(Lang.Text("Homepage.Validation.Namespace", namespaceName, localName));
             return;
         }
 
@@ -149,7 +150,7 @@ public static partial class AvaloniaXamlValidator
                 .Any(attribute =>
                     attribute.Name.LocalName.Equals("Source", StringComparison.OrdinalIgnoreCase)))
         {
-            result.Fail("不允许加载外部资源字典");
+            result.Fail(Lang.Text("Homepage.Validation.ExternalDictionary"));
             return;
         }
 
@@ -169,7 +170,7 @@ public static partial class AvaloniaXamlValidator
             if (attributeNamespace == XamlSecurityValidator.XamlNamespace)
             {
                 if (localName is "Class" or "Static" or "DataType")
-                    result.Fail($"不允许的 XAML 属性：x:{localName}");
+                    result.Fail(Lang.Text("Homepage.Validation.XamlAttribute", localName));
                 continue;
             }
 
@@ -180,7 +181,7 @@ public static partial class AvaloniaXamlValidator
                     && attributeNamespace.StartsWith("using:PCL", StringComparison.Ordinal))
                     continue;
 
-                result.Fail($"不允许的属性命名空间：{attribute.Name}");
+                result.Fail(Lang.Text("Homepage.Validation.AttributeNamespace", attribute.Name));
                 continue;
             }
 
@@ -189,7 +190,7 @@ public static partial class AvaloniaXamlValidator
                 || localName.EndsWith("Click", StringComparison.OrdinalIgnoreCase)
                 || localName.EndsWith("Changed", StringComparison.OrdinalIgnoreCase))
                 if (!IsCustomEventAttribute(localName))
-                    result.Fail($"不允许的事件或命令属性：{localName}");
+                    result.Fail(Lang.Text("Homepage.Validation.EventAttribute", localName));
 
             if (localName is "Source"
                 or "ImageSource"
@@ -216,13 +217,13 @@ public static partial class AvaloniaXamlValidator
         var match = MarkupExtensionPattern().Match(trimmed);
         if (!match.Success)
         {
-            result.Fail($"不允许的标记扩展（{attributeName}=\"{value}\"）");
+            result.Fail(Lang.Text("Homepage.Validation.MarkupAttribute", attributeName, value));
             return;
         }
 
         var extension = match.Groups[1].Value;
         if (extension is not ("DynamicResource" or "StaticResource" or "TemplateBinding"))
-            result.Fail($"不允许的标记扩展：{extension}");
+            result.Fail(Lang.Text("Homepage.Validation.MarkupExtension", extension));
     }
 
     private static void ValidateSource(
@@ -240,8 +241,8 @@ public static partial class AvaloniaXamlValidator
 
         result.Fail(
             value.Contains("..", StringComparison.Ordinal)
-                ? $"不允许的路径穿越（{attributeName}=\"{value}\"）"
-                : $"不允许的本地或外部资源地址（{attributeName}=\"{value}\"）");
+                ? Lang.Text("Homepage.Validation.PathTraversal", attributeName, value)
+                : Lang.Text("Homepage.Validation.ResourceAddress", attributeName, value));
     }
 
     private static bool IsAllowedNamespace(string namespaceName)

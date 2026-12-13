@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using Avalonia.Input;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
@@ -13,7 +14,7 @@ namespace PCL.Views.Pages.Setup;
 /// </summary>
 public partial class PageSetupFeedback : MyPageRight, IRefreshable
 {
-    private const string IssuesUrl = "https://github.com/PCL-Community/PCL2-CE/issues";
+    private static string IssuesUrl => EndpointCatalog.Current.Issues.AbsoluteUri;
 
     private readonly Loading.LoaderTask<bool, List<FeedbackItem>> _loader;
     private bool _loaded;

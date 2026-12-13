@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -30,8 +30,12 @@ public sealed record AuthenticationRequest
 
 public sealed record AuthenticationCandidate(string Id, string Name);
 
-public sealed class AuthenticationResult
+public sealed record AuthenticationResult
 {
+    public override string ToString() => $"AuthenticationResult {{ ProfileType = {ProfileType}, CredentialOrigin = {CredentialOrigin}, RefreshCapability = {RefreshCapability} }}";
+    public CredentialOrigin CredentialOrigin { get; init; }
+    public RefreshCapability RefreshCapability { get; init; }
+    public OAuthClientMetadata? OAuthClientMetadata { get; init; }
     public required ProfileType ProfileType { get; init; }
     public required string UserName { get; init; }
     public required string Uuid { get; init; }

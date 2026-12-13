@@ -14,33 +14,6 @@ using PCL.UI.Controls;
 
 namespace PCL.Views.Shell;
 
-/// <summary>页面可实现的壳级快捷键扩展，由主窗口在按键时调用。</summary>
-public interface IShellShortcutTarget
-{
-    bool ToggleHiddenInstances();
-
-    bool LaunchGame();
-}
-
-/// <summary>功能隐藏（F12）的运行时开关，设置页读取该状态决定隐藏项是否显示。</summary>
-public static class HiddenFeatureState
-{
-    public static bool ForceShow { get; private set; }
-
-    public static event Action? Changed;
-
-    public static void Toggle()
-    {
-        ForceShow = !ForceShow;
-        Changed?.Invoke();
-    }
-
-    public static void Notify()
-    {
-        Changed?.Invoke();
-    }
-}
-
 /// <summary>主窗口级键盘与鼠标快捷键： Esc 返回、F11 切换隐藏实例、F12 切换功能隐藏、F5 刷新当前页、Enter 启动游戏、Alt 抑制系统菜单、鼠标侧键返回。</summary>
 public sealed class KeyboardHandler
 {

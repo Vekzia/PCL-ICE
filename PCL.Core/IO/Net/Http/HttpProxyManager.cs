@@ -43,6 +43,17 @@ public class HttpProxyManager : IWebProxy, IDisposable
         _ = Task.Run(RefreshSystemProxy);
     }
 
+    /// <summary>Swap address, credentials and mode as one snapshot for pooled HTTP handlers.</summary>
+    public void ApplyConfiguration(ProxyMode mode, Uri? address, ICredentials? credentials)
+    {
+        lock (_lock)
+        {
+            _customWebProxy.Address = address;
+            _customWebProxy.Credentials = credentials;
+            _mode = mode;
+        }
+    }
+
     public ProxyMode Mode
     {
         get

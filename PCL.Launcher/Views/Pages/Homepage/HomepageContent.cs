@@ -1,3 +1,7 @@
+using PCL.Core.App.Branding;
+using System.Security.Cryptography;
+using System.Text;
+
 using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.Logging;
@@ -46,7 +50,15 @@ public static class HomepageSource
 
     private static readonly Lock CacheLock = new();
 
-    public static string CachePath => Path.Combine(Paths.Temp, "Cache", CustomFileCacheName);
+    public static string CachePath => CachePathFor(States.UI.SavedHomepageUrl);
+
+    private static string CachePathFor(string? source)
+    {
+        var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(source ?? "")))[..24];
+        var target = IceOperationsContext.Target;
+        return Path.Combine(Paths.Temp, "Cache", IceBrandProfile.Current.CacheNamespace, target.Flavor, target.Rid,
+            "Homepage", hash, CustomFileCacheName);
+    }
 
     /// <summary>
     /// 重置主页的缓存状态。与 WPF 一致，这里不删除 <see cref="CachePath" />， 只清除记住的
@@ -54,13 +66,14 @@ public static class HomepageSource
     /// </summary>
     public static void ClearCache()
     {
+        var cachePath = CachePath;
         States.UI.SavedHomepageUrl = "";
         States.UI.SavedHomepageVersion = "";
         try
         {
             lock (CacheLock)
             {
-                var tempPath = CachePath + ".tmp";
+                var tempPath = cachePath + ".tmp";
                 if (File.Exists(tempPath))
                     File.Delete(tempPath);
             }
@@ -226,15 +239,21 @@ public static class HomepageSource
                 Kind = HomepageSourceKind.Blank
             };
 
+        if (Uri.TryCreate(url, UriKind.Absolute, out var parsedSource)
+            && (parsedSource.Host.Equals("s3.pysio.online", StringComparison.OrdinalIgnoreCase)
+                || parsedSource.Host.Equals("staticassets.naids.com", StringComparison.OrdinalIgnoreCase)
+                || parsedSource.Host.Equals("ddf.pcl-community.org", StringComparison.OrdinalIgnoreCase)))
+            url = EndpointCatalog.Current.Homepage(LocalizationService.CurrentLanguage.Code).AbsoluteUri;
+        var cachePath = CachePathFor(url);
         var cachedUrl = States.UI.SavedHomepageUrl;
-        var cacheExists = File.Exists(CachePath);
+        var cacheExists = File.Exists(cachePath);
         if (url == cachedUrl && cacheExists)
             try
             {
                 string cached;
                 lock (CacheLock)
                 {
-                    cached = File.ReadAllText(CachePath);
+                    cached = File.ReadAllText(cachePath);
                 }
 
                 if (!string.IsNullOrWhiteSpace(cached))
@@ -271,6 +290,7 @@ public static class HomepageSource
         Action<HomepageContent>? onBackgroundUpdated,
         bool forceDownload)
     {
+        var cachePath = CachePathFor(url);
         Task.Run(async () =>
         {
             HomepageContent updated;
@@ -304,12 +324,12 @@ public static class HomepageSource
 
                 lock (CacheLock)
                 {
-                    var directory = Path.GetDirectoryName(CachePath);
+                    var directory = Path.GetDirectoryName(cachePath);
                     if (!string.IsNullOrEmpty(directory))
                         Directory.CreateDirectory(directory);
-                    var tempPath = CachePath + ".tmp";
+                    var tempPath = cachePath + ".tmp";
                     File.WriteAllText(tempPath, content);
-                    File.Move(tempPath, CachePath, true);
+                    File.Move(tempPath, cachePath, true);
                 }
 
                 States.UI.SavedHomepageUrl = url;

@@ -7,6 +7,8 @@ using System.Threading;
 using PCL.Core.Logging;
 using PCL.Core.Utils;
 using PCL.Core.Utils.Diagnostics;
+using PCL.Core.Utils.Secret;
+using PCL.Core.App.Storage;
 
 namespace PCL.Core.App.Configuration.Storage;
 
@@ -21,6 +23,9 @@ public enum StorageAction
 /// <summary>存取仓库模型实现与底层抽象。</summary>
 public abstract class ConfigStorage : IConfigProvider
 {
+    /// <summary>The scope enforced even for callers that access a storage provider directly.</summary>
+    public ConfigSource? PolicySource { get; init; }
+
 #if DEBUG
     private static readonly bool _EnableTrace =
         Basics.CommandLineArguments.Contains("--trace-traffic");
@@ -96,13 +101,38 @@ public abstract class ConfigStorage : IConfigProvider
         [NotNullWhen(true)] ref TValue value,
         object? argument)
     {
+        if (PolicySource is { } source && key is string settingKey)
+        {
+            if (action is StorageAction.Set or StorageAction.Delete)
+            {
+                if (!ConfigurationPolicy.CanWrite(settingKey, source, argument)) return false;
+                if (source == ConfigSource.SharedEncrypt) CredentialVaultService.ThrowIfLocked();
+            }
+            else if (ConfigurationPolicy.Current.TryGetForcedValue(settingKey, source, argument, out var forced))
+            {
+                if (action == StorageAction.Exists) value = (TValue)(object)true;
+                else value = ConfigurationPolicy.DeserializeForced<TValue>(settingKey, forced);
+                return value is not null;
+            }
+        }
         const string logModule = "Config";
         var hasOutput = false;
         try
         {
-            hasOutput = OnAccess(action, ref key, ref value, argument);
+            // Transform only at leaf providers so nested cache/encryption wrappers do not encode twice.
+            if (this is FileConfigStorage && action == StorageAction.Set && key is string writeKey && value is string writePath)
+            {
+                var storedValue = (TValue)(object)PortableConfigPaths.Transform(writeKey, writePath, true);
+                hasOutput = OnAccess(action, ref key, ref storedValue, argument);
+            }
+            else
+            {
+                hasOutput = OnAccess(action, ref key, ref value, argument);
+                if (this is FileConfigStorage && hasOutput && action == StorageAction.Get && key is string readKey && value is string readPath)
+                    value = (TValue)(object)PortableConfigPaths.Transform(readKey, readPath, false);
+            }
         }
-        catch (Exception ex) when (ex is not OutOfMemoryException)
+        catch (Exception ex) when (ex is not OutOfMemoryException and not CredentialVaultLockedException)
         {
             Interlocked.Increment(ref _failureCount);
             var now = Environment.TickCount64;

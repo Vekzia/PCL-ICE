@@ -3,7 +3,6 @@ using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App;
 using PCL.Core.ViewModel;
 using PCL.Navigation;
-using PCL.Views.Pages.Select;
 using PCL.Views.Shell;
 
 namespace PCL;
@@ -18,7 +17,7 @@ public partial class PageInstanceModDisabledViewModel : ViewModelBase
     {
         var visible = HiddenFeatureState.ForceShow
             || !Config.Preference.Hide.PageDownload
-            || PageSelectRight.Current?.ShowHidden == true;
+            || PCL.Launcher.Contracts.ShellEvents.IsInstanceSelectionShowingHidden?.Invoke() == true;
         if (IsDownloadVisible == visible)
             return false;
 

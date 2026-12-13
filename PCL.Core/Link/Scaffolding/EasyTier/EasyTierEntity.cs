@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -39,11 +40,7 @@ public class EasyTierEntity
     private readonly string[] _fallbackNodeLinks =
     [
         "tcp://public.easytier.top:11010",
-        "tcp://public2.easytier.cn:54321",
-        "https://etnode.zkitefly.eu.org/node1",
-        "https://etnode.zkitefly.eu.org/node2",
-        "https://etnode.zkitefly.eu.org/-node1",
-        "https://etnode.zkitefly.eu.org/-node2"
+        "tcp://public2.easytier.cn:54321"
     ];
 
     private readonly int _rpcPort;
@@ -63,6 +60,7 @@ public class EasyTierEntity
         int scfPort,
         bool asHost)
     {
+        if (!EndpointCatalog.Current.IsLinkConfigured) throw new InvalidOperationException("PCL Ice Edition multiplayer services are not configured.");
         Lobby = lobby;
         MinecraftPort = minecraftPort;
         _scfPort = scfPort;

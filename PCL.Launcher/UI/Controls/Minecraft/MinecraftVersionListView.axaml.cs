@@ -16,14 +16,14 @@ public partial class MinecraftVersionListView : UserControl
         Grid.SetIsSharedSizeScope(PanVersions, true);
     }
 
-    internal MinecraftVersionCatalog Catalog =>
+    public MinecraftVersionCatalog Catalog =>
         _catalog ?? throw new InvalidOperationException("版本列表尚未初始化。");
 
     public bool HasVersions => _catalog?.HasVersions == true;
 
     public event Action? Rebuilt;
 
-    internal void Initialize(
+    public void Initialize(
         DownloadVersionListMode mode,
         Action<JsonObject>? onSelect,
         bool showInlineStatus)

@@ -10,7 +10,7 @@ using PCL.Core.Utils.Exts;
 using PCL.Core.ViewModel;
 using PCL.Navigation;
 using PCL.Network;
-using PCL.Views.Pages.Homepage;
+using PCL.Launcher.Contracts;
 using PCL.Views.Shell;
 
 namespace PCL;
@@ -232,7 +232,7 @@ public partial class PageLaunchLeftViewModel : ViewModelBase
         OnPropertyChanged(nameof(LaunchingNameText));
         OnPropertyChanged(nameof(LaunchingStageText));
         LaunchingHintText = Config.Preference.ShowLaunchingHint
-            ? HomepageHints.GetRandomHint(true, true)
+            ? (HomepageFeatures.Hints?.GetRandomHint(true, true) ?? string.Empty)
             : "";
         RefreshLaunchingMethod();
         RefreshLaunchingTitle();
@@ -302,9 +302,9 @@ public partial class PageLaunchLeftViewModel : ViewModelBase
             HasLaunchDownloader = hasLaunchDownloader;
             OnPropertyChanged(nameof(LaunchingDownloadText));
 
-            var shouldShowHint = isLaunched && Config.Preference.ShowLaunchingHint;
+            var shouldShowHint = isLaunched && Config.Preference.ShowLaunchingHint && HomepageFeatures.Hints is not null;
             if (shouldShowHint && !ShouldShowHint)
-                LaunchingHintText = HomepageHints.GetRandomHint(true, true);
+                LaunchingHintText = (HomepageFeatures.Hints?.GetRandomHint(true, true) ?? string.Empty);
             ShouldShowHint = shouldShowHint;
             return true;
         }

@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using PCL.Core.Minecraft.IdentityModel;
+using PCL.Core.Utils.Secret;
 using System.Net;
 using System.Net.Http;
 using System.Text.Json.Nodes;
@@ -222,7 +225,11 @@ public static class MicrosoftAccountService
         if (response.StatusCode != HttpStatusCode.Unauthorized) return response;
 
         response.Dispose();
-        var refreshed = await _RefreshProfileAsync(profile, token).ConfigureAwait(false);
+        var usedProfile = (ProfileService.Profiles.FirstOrDefault(p => p.ProfileId == profile.ProfileId) ?? profile).Clone();
+        usedProfile.AccessToken = accessToken;
+        if (usedProfile.EffectiveRefreshCapability != RefreshCapability.RefreshToken)
+            throw new IdentityModelAuthenticationException("reimport_required", "The access token expired. Import a new token.");
+        var refreshed = await _RefreshProfileAsync(usedProfile, token).ConfigureAwait(false);
         return await requestFactory(refreshed.AccessToken)
             .SendAsync(
                 NetworkService.GetClient(NetworkService.MinecraftService),
@@ -235,8 +242,20 @@ public static class MicrosoftAccountService
         McProfile profile,
         CancellationToken token)
     {
-        if (!profile.IsExpired && !string.IsNullOrWhiteSpace(profile.AccessToken))
+        if (!await CredentialVaultService.EnsureUnlockedAsync(token).ConfigureAwait(false))
+            throw new OperationCanceledException("Credential vault unlock canceled.", token);
+        profile = ProfileService.Profiles.FirstOrDefault(p => p.ProfileId == profile.ProfileId) ?? profile;
+        if (profile.ExpiresAt is not null && !profile.IsExpired && !string.IsNullOrWhiteSpace(profile.AccessToken))
             return profile.AccessToken;
+        if (profile.EffectiveRefreshCapability == RefreshCapability.None)
+        {
+            if (profile.IsExpired || string.IsNullOrWhiteSpace(profile.AccessToken))
+                throw new IdentityModelAuthenticationException("reimport_required", "The access token expired. Import a new token.");
+            var validated = await new TokenImportService().ValidateMinecraftAccessTokenAsync(profile.AccessToken, token).ConfigureAwait(false);
+            if (!string.Equals(validated.Uuid, profile.Uuid, StringComparison.OrdinalIgnoreCase))
+                throw new IdentityModelAuthenticationException("reimport_required", "The imported token belongs to a different profile.");
+            return profile.AccessToken;
+        }
 
         var refreshed = await _RefreshProfileAsync(profile, token).ConfigureAwait(false);
         return refreshed.AccessToken;
@@ -263,14 +282,14 @@ public static class MicrosoftAccountService
             .ConfigureAwait(false);
     }
 
-    private static async Task _EnsureSuccessAsync(
+    private static Task _EnsureSuccessAsync(
         HttpResponseMessage response,
         CancellationToken token)
     {
-        if (response.IsSuccessStatusCode) return;
-        var content = await response.AsStringAsync(token).ConfigureAwait(false);
+        token.ThrowIfCancellationRequested();
+        if (response.IsSuccessStatusCode) return Task.CompletedTask;
         throw new HttpRequestException(
-            $"Minecraft Services 请求失败（{(int)response.StatusCode}）：{content}",
+            $"Minecraft Services 请求失败（{(int)response.StatusCode}）。",
             null,
             response.StatusCode);
     }

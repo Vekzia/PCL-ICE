@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -21,18 +22,18 @@ public partial class PageSetupAbout : MyPageRight
         PanScroll = PanBack;
         DataContext = ViewModel;
 
-        ItemAboutPcl.Title = Basics.Metadata.Name;
+        ItemAboutPcl.Title = IceBrandProfile.Current.Name;
 
         BtnSponsorOriginalAuthor.Click += (_, _) => Basics.OpenPath("https://ifdian.net/a/LTCat");
         BtnGitHubHome.Click += (_, _) => Basics.OpenPath("https://github.com/PCL-Community");
         BtnSourceCode.Click +=
-            (_, _) => Basics.OpenPath("https://github.com/PCL-Community/PCL2-CE");
+            (_, _) => Basics.OpenPath(EndpointCatalog.Current.Repository.AbsoluteUri);
         BtnContributors.Click += (_, _) =>
-            Basics.OpenPath("https://github.com/PCL-Community/PCL2-CE/graphs/contributors");
+            Basics.OpenPath(EndpointCatalog.Current.Contributors.AbsoluteUri);
         BtnCommunitySource.Click +=
-            (_, _) => Basics.OpenPath("https://github.com/PCL-Community/PCL2-CE");
+            (_, _) => Basics.OpenPath(EndpointCatalog.Current.Repository.AbsoluteUri);
         BtnCommunityLobbyPrivacy.Click += (_, _) =>
-            Basics.OpenPath("https://www.pclc.cc/privacy/personal-info-brief.html");
+            Basics.OpenPath(EndpointCatalog.Current.Privacy.AbsoluteUri);
         BtnNatayarkTerms.Click += (_, _) => Basics.OpenPath("https://account.naids.com/policy");
         BtnUpstreamTerms.Click +=
             (_, _) => Basics.OpenPath("https://shimo.im/docs/rGrd8pY8xWkt6ryW");

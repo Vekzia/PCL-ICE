@@ -107,7 +107,7 @@ public partial class MyMsgLoginViewModel : ViewModelBase
 
             if (requestData is null || deviceCode is null)
             {
-                Finish(new InvalidDataException("设备授权数据无效"));
+                Finish(new InvalidDataException(Lang.Text("Launch.Account.LoginDialog.Error.InvalidDeviceData")));
                 return;
             }
 
@@ -117,12 +117,12 @@ public partial class MyMsgLoginViewModel : ViewModelBase
                 try
                 {
                     if (dialog.DeviceCodePoll is null)
-                        throw new InvalidOperationException("设备授权没有配置轮询处理程序。");
+                        throw new InvalidOperationException(Lang.Text("Launch.Account.LoginDialog.Error.MissingPollHandler"));
 
                     var result = await dialog.DeviceCodePoll(requestData, token);
                     token.ThrowIfCancellationRequested();
                     if (result is null)
-                        throw new InvalidDataException("微软令牌返回为空");
+                        throw new InvalidDataException(Lang.Text("Launch.Account.LoginDialog.Error.EmptyTokenResponse"));
 
                     if (result.IsError)
                         switch (result.Error)
@@ -140,7 +140,7 @@ public partial class MyMsgLoginViewModel : ViewModelBase
                                 Finish(
                                     new IdentityModelAuthenticationException(
                                         result.Error,
-                                        result.ErrorDescription ?? "设备授权已过期。"));
+                                        result.ErrorDescription ?? Lang.Text("Launch.Account.LoginDialog.Error.Expired")));
                                 return;
 
                             case "access_denied":
@@ -148,13 +148,13 @@ public partial class MyMsgLoginViewModel : ViewModelBase
                                 Finish(
                                     new IdentityModelAuthenticationException(
                                         result.Error,
-                                        result.ErrorDescription ?? "用户拒绝了设备授权。"));
+                                        result.ErrorDescription ?? Lang.Text("Launch.Account.LoginDialog.Error.Declined")));
                                 return;
 
                             default:
                                 throw new IdentityModelAuthenticationException(
                                     result.Error ?? "invalid_response",
-                                    result.ErrorDescription ?? "设备授权返回了未知错误。");
+                                    result.ErrorDescription ?? Lang.Text("Launch.Account.LoginDialog.Error.Unknown"));
                         }
 
                     if (dialog.LoginResultHandler is not null)
@@ -253,7 +253,7 @@ public partial class MyMsgLoginViewModel : ViewModelBase
     [RelayCommand]
     public void CancelLogin()
     {
-        Finish(new OperationCanceledException("用户取消了登录。"));
+        Finish(new OperationCanceledException(Lang.Text("Launch.Account.LoginCancelled")));
     }
 
     /// <summary>弹窗被关闭：停止轮询，并把未完成的结果以取消异常回报给调用方。</summary>
@@ -267,7 +267,7 @@ public partial class MyMsgLoginViewModel : ViewModelBase
         try
         {
             _dialog?.CompletionHandler?.Invoke(
-                new OperationCanceledException("登录弹窗在完成前被关闭。"));
+                new OperationCanceledException(Lang.Text("Launch.Account.LoginDialog.Error.Closed")));
         }
         catch (Exception ex)
         {

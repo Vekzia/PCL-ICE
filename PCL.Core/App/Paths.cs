@@ -26,56 +26,35 @@ public static class Paths
         const string linuxName = "pcl-ce";
 #endif
         PackageKind = _ReadPackageKind();
-
-        var isLinux = XdgPaths.IsLinux;
-        var appName = isLinux ? linuxName : name;
-
-        // fill paths
-        Data = Path.Combine(DefaultDirectory, "PCL");
-        SharedData = isLinux
-            ? Path.Combine(XdgPaths.ConfigHome, appName)
-            : GetSpecialPath(Special.ApplicationData, name);
-        SharedLocalData = isLinux
-            ? Path.Combine(XdgPaths.CacheHome, appName)
-            : GetSpecialPath(Special.LocalApplicationData, name);
-        State = isLinux
-            ? Path.Combine(XdgPaths.StateHome, appName)
-            : SharedLocalData;
-        Temp = Path.Combine(Path.GetTempPath(), appName);
-        OldSharedData = isLinux
-            ? Path.Combine(XdgPaths.ConfigHome, oldName)
-            : GetSpecialPath(Special.ApplicationData, oldName);
-
         var dataOverride = Environment.GetEnvironmentVariable("PCL_DATA_DIR");
-        if (!string.IsNullOrWhiteSpace(dataOverride))
-            Data = Path.GetFullPath(ExpandUserPath(dataOverride));
-        else if (!string.IsNullOrWhiteSpace(PackageKind) || !_CanWriteDirectory(DefaultDirectory))
-            Data = isLinux
-                ? Path.Combine(XdgPaths.DataHome, appName)
-                : Path.Combine(
-                    Environment.GetFolderPath(Special.UserProfile),
-                    "PCLCE");
-
-#if DEBUG
-        // read environment variables
-        var data = Data;
-        if (EnvironmentInterop.ReadVariable("PCL_PATH", ref data)) Data = data;
-        var sharedData = SharedData;
-        if (EnvironmentInterop.ReadVariable("PCL_PATH_SHARED", ref sharedData)) SharedData =
- sharedData;
-        var sharedLocalData = SharedLocalData;
-        if (EnvironmentInterop.ReadVariable("PCL_PATH_LOCAL", ref sharedLocalData))
-            SharedLocalData = sharedLocalData;
-        var temp = Temp;
-        if (EnvironmentInterop.ReadVariable("PCL_PATH_TEMP", ref temp)) Temp = temp;
-#endif
-        // create directories
-        Directory.CreateDirectory(Data);
-        Directory.CreateDirectory(SharedData);
-        Directory.CreateDirectory(SharedLocalData);
-        Directory.CreateDirectory(State);
-        Directory.CreateDirectory(Temp);
+        if (OperatingSystem.IsWindows())
+        {
+            // Deliberately fail visibly on a read-only volume; never silently split a portable install.
+            var root = string.IsNullOrWhiteSpace(dataOverride)
+                ? Path.Combine(DefaultDirectory, "IceData")
+                : Path.GetFullPath(ExpandUserPath(dataOverride), DefaultDirectory);
+            Layout = new Storage.StorageLayout(root);
+        }
+        else
+        {
+            var appName = XdgPaths.IsLinux ? linuxName : name;
+            var data = Path.Combine(DefaultDirectory, "PCL");
+            if (!string.IsNullOrWhiteSpace(dataOverride))
+                data = Path.GetFullPath(ExpandUserPath(dataOverride), DefaultDirectory);
+            else if (!string.IsNullOrWhiteSpace(PackageKind) || !_CanWriteDirectory(DefaultDirectory))
+                data = XdgPaths.IsLinux ? Path.Combine(XdgPaths.DataHome, appName)
+                    : Path.Combine(Environment.GetFolderPath(Special.UserProfile), "PCLCE");
+            var shared = XdgPaths.IsLinux ? Path.Combine(XdgPaths.ConfigHome, appName) : GetSpecialPath(Special.ApplicationData, name);
+            var local = XdgPaths.IsLinux ? Path.Combine(XdgPaths.CacheHome, appName) : GetSpecialPath(Special.LocalApplicationData, name);
+            var state = XdgPaths.IsLinux ? Path.Combine(XdgPaths.StateHome, appName) : local;
+            Layout = new Storage.StorageLayout(data, false, data, shared, local, state, Path.Combine(Path.GetTempPath(), appName));
+        }
+        OldSharedData = XdgPaths.IsLinux ? Path.Combine(XdgPaths.ConfigHome, oldName) : GetSpecialPath(Special.ApplicationData, oldName);
+        Layout.CreateDirectories();
     }
+
+    /// <summary>The once-selected immutable layout.</summary>
+    public static Storage.StorageLayout Layout { get; }
 
     /// <summary>The default directory used for relative path combining.</summary>
     public static string DefaultDirectory => Basics.ExecutableDirectory;
@@ -84,10 +63,10 @@ public static class Paths
     public static string? PackageKind { get; }
 
     /// <summary>Per-instance data directory.</summary>
-    public static string Data { get; set; }
+    public static string Data => Layout.Data;
 
     /// <summary>Shared synchronized data directory.</summary>
-    public static string SharedData { get; set; }
+    public static string SharedData => Layout.Shared;
 
     /// <summary>
     /// Shared synchronized data directory of old versions.<br /> Keep the value just for
@@ -99,19 +78,19 @@ public static class Paths
     /// Shared local data directory, used to put some large files that can be released or
     /// downloaded back anytime.
     /// </summary>
-    public static string SharedLocalData { get; set; }
+    public static string SharedLocalData => Layout.Local;
 
     /// <summary>
     /// State data directory. It must persist while the program is running and must not be
     /// treated as disposable cache.
     /// </summary>
-    public static string State { get; set; }
+    public static string State => Layout.State;
 
     /// <summary>
     /// Temporary files directory (can be deleted anytime, except when the program is
     /// running).
     /// </summary>
-    public static string Temp { get; set; }
+    public static string Temp => Layout.Temp;
 
     /// <summary>Get path string relative to a special folder.</summary>
     /// <param name="folder">the special folder</param>

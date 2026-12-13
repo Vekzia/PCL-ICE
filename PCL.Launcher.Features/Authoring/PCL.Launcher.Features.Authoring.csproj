@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PCL</RootNamespace>
+    <AssemblyName>PCL.Launcher.Features.Authoring</AssemblyName>
+    <IceFeatureId>authoring</IceFeatureId>
+    <IceFeatureEntryType>PCL.Launcher.Features.Authoring.AuthoringModule</IceFeatureEntryType>
+    <IceFeatureVersion>1.0.0</IceFeatureVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SettingsUiSupport/PCL.Launcher.Features.SettingsUiSupport.csproj" />
+    <ProjectReference Include="../../PCL.Launcher.UI.Common/PCL.Launcher.UI.Common.csproj" />
+    <ProjectReference Include="../../PCL.Launcher.Authoring/PCL.Launcher.Authoring.csproj" />
+  </ItemGroup>
+</Project>

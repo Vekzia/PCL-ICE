@@ -8,7 +8,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using PCL.Core.Platform;
 using PCL.Platform;
-using PCL.Views.Shell;
+using PCL.Launcher.Contracts;
 
 namespace PCL.UI.Controls;
 
@@ -347,6 +347,6 @@ public class MyScrollViewer : ScrollViewer
 
     private static void NotifyBackButtonRefresh()
     {
-        ExtraButtonsPanel.Current?.RefreshBackButton();
+        ShellEvents.RequestQuickActionsRefresh();
     }
 }

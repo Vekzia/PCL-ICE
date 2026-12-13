@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using System.Text.Json.Serialization;
 
 namespace PCL;
@@ -24,6 +25,7 @@ public class VersionAnnouncementContentModel
 
 public class AnnouncementBtnInfoModel
 {
+    [JsonPropertyName("action")] public IceAnnouncementAction? Action { get; set; }
     [JsonPropertyName("text")] public string Text { get; set; } = null!;
 
     [JsonPropertyName("command")] public string Command { get; set; } = null!;

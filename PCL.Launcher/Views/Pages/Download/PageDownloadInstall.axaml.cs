@@ -19,7 +19,7 @@ namespace PCL.Views.Pages.Download;
 /// 种加载器与附属组件，并执行合并安装。提交后立即回到版本选择，进度与取消在下载任务栏。 安装失败或取消后由 <see cref="McInstallRecovery" />
 /// 清理本次安装创建的路径，可用同名实例重试。
 /// </summary>
-public partial class PageDownloadInstall : MyPageRight, IPageView, IRefreshable
+public partial class PageDownloadInstall : MyPageRight, IPageView, IRefreshable, PCL.Launcher.Contracts.IReselectablePage
 {
     private readonly Loading.LoaderBase.PreviewFinishEventHandler _folderLoaderHandler;
     private readonly InstallLoaderSelector _selector;
@@ -139,6 +139,8 @@ public partial class PageDownloadInstall : MyPageRight, IPageView, IRefreshable
     }
 
     /// <summary>退出安装配置阶段，回到版本选择。</summary>
+    public void OnReselected() => ExitSelectPage();
+
     public void ExitSelectPage()
     {
         if (_vm.IsConfigStageVisible)

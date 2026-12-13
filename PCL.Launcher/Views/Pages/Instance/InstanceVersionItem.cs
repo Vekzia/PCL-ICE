@@ -7,7 +7,7 @@ namespace PCL.Views.Pages.Instance;
 ///     实例总览顶部卡片展示的实例条目。
 ///     结构与实例选择页的版本条目一致（名称、描述、版本标签、图标），仅用于展示，不挂任何操作按钮。
 /// </summary>
-internal static class InstanceVersionItem
+public static class InstanceVersionItem
 {
     public static MyListItem Create(McInstance instance)
     {

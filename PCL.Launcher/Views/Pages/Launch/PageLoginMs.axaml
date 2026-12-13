@@ -56,4 +56,22 @@
                          Opacity="0.3"
                          Text="{loc:Loc Launch.Account.Back}" />
     </Grid>
+    <Expander Header="{loc:Loc Launch.Account.Token.Advanced}" Margin="0,16,0,0" HorizontalAlignment="Stretch">
+        <StackPanel Spacing="8" Margin="0,8,0,0">
+            <TextBlock Text="{loc:Loc Launch.Account.Token.Description}" TextWrapping="Wrap" />
+            <ComboBox SelectedIndex="{Binding TokenTypeIndex, Mode=TwoWay}" IsEnabled="{Binding IsTokenFormEnabled}" HorizontalAlignment="Stretch">
+                <ComboBoxItem Content="{loc:Loc Launch.Account.Token.MinecraftAccessToken}" />
+                <ComboBoxItem Content="{loc:Loc Launch.Account.Token.MicrosoftAccessToken}" />
+                <ComboBoxItem Content="{loc:Loc Launch.Account.Token.MicrosoftRefreshToken}" />
+            </ComboBox>
+            <TextBox Text="{Binding TokenClientId, Mode=TwoWay}" PlaceholderText="{loc:Loc Launch.Account.Token.ClientId}" IsVisible="{Binding TokenNeedsClientId}" IsEnabled="{Binding IsTokenFormEnabled}" />
+            <TextBox Text="{Binding TokenValue, Mode=TwoWay}" PasswordChar="●" PlaceholderText="{loc:Loc Launch.Account.Token.Value}" IsEnabled="{Binding IsTokenFormEnabled}" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <ui:MyButton Text="{loc:Loc Launch.Account.Token.Validate}" Command="{Binding ValidateTokenCommand}" IsEnabled="{Binding IsTokenFormEnabled}" />
+                <ui:MyButton Text="{loc:Loc Common.Action.Cancel}" Command="{Binding CancelTokenValidationCommand}" IsVisible="{Binding IsTokenValidating}" />
+            </StackPanel>
+            <TextBlock Text="{Binding TokenStatus}" TextWrapping="Wrap" />
+            <ui:MyButton Text="{loc:Loc Launch.Account.Token.Confirm}" Command="{Binding ConfirmTokenCommand}" IsVisible="{Binding HasTokenPreview}" ColorType="Highlight" />
+        </StackPanel>
+    </Expander>
 </StackPanel>

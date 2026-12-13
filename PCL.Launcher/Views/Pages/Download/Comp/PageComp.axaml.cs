@@ -406,14 +406,3 @@ public partial class PageComp : UserControl
         StartNewSearch();
     }
 }
-
-/// <summary>打开资源详情页时携带的筛选上下文。</summary>
-/// <param name="Project">资源工程。</param>
-/// <param name="TargetType">目标资源种类。</param>
-/// <param name="TargetGameVersion">目标 Minecraft 版本；为空表示不限制。</param>
-/// <param name="TargetModLoader">目标模组加载器。</param>
-public sealed record CompDetailParameter(
-    Comp.CompProject Project,
-    Comp.CompType TargetType,
-    string? TargetGameVersion,
-    Comp.CompLoaderType TargetModLoader);

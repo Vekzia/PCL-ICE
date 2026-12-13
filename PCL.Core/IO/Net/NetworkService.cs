@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using Microsoft.Extensions.DependencyInjection;
 using PCL.Core.App;
 using PCL.Core.App.IoC;
@@ -63,12 +64,12 @@ public partial class NetworkService
     [LifecycleStart]
     private static void _Start()
     {
-        
+        HttpProxyConfiguration.Install();
         var services = new ServiceCollection();
         services.ConfigureHttpClientDefaults(b => b
             .ConfigurePrimaryHttpMessageHandler(_GetSocketsHttpHandler)
             .ConfigureHttpClient(c => c.DefaultRequestHeaders
-                .UserAgent.Add(new ProductInfoHeaderValue("PCL-CE", Basics.VersionName)))
+                .UserAgent.ParseAdd(IceBrandProfile.Current.UserAgent))
             .SetHandlerLifetime(TimeSpan.FromMinutes(LifeTime)));
         
         // 默认的 HTTP Client
@@ -132,6 +133,7 @@ public partial class NetworkService
     [LifecycleStop]
     private static void _Stop()
     {
+        HttpProxyConfiguration.Uninstall();
         _provider?.Dispose();
     }
 

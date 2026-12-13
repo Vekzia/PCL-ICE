@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IceFeatureId>support.resource-ui</IceFeatureId>
+    <IceFeatureEntryType>PCL.Launcher.Features.ResourceUiSupport.ResourceUiSupportModule</IceFeatureEntryType>
+    <IceFeatureVersion>1.0.0</IceFeatureVersion>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PCL</RootNamespace>
+    <AssemblyName>PCL.Launcher.Features.ResourceUiSupport</AssemblyName>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Markup.Xaml.Loader" Version="12.2.1" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+    <ProjectReference Include="../../PCL.Launcher.Contracts/PCL.Launcher.Contracts.csproj" />
+    <ProjectReference Include="../../PCL.Launcher.UI.Common/PCL.Launcher.UI.Common.csproj" />
+    <ProjectReference Include="../../PCL.Launcher.Core/PCL.Launcher.Core.csproj" />
+    <ProjectReference Include="../../PCL.Core.SourceGenerators/PCL.Core.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="../../PCL.Launcher/Assets/Images/Icons/Disabled.png" Link="Assets/Images/Icons/Disabled.png" IceFeatureExclusive="true" />
+    <AvaloniaResource Include="../../PCL.Launcher/Assets/Images/Icons/Unavailable.png" Link="Assets/Images/Icons/Unavailable.png" IceFeatureExclusive="true" />
+    <Compile Include="../../PCL.Launcher/GlobalUsings.cs" Link="GlobalUsings.cs" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Download/Comp/MyCompItem.cs" Link="Views/Pages/Download/Comp/MyCompItem.cs" />
+    <AvaloniaXaml Include="../../PCL.Launcher/Views/Pages/Download/Comp/MyCompItem.axaml" Link="Views/Pages/Download/Comp/MyCompItem.axaml" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Download/Comp/CompFavoritesMenu.cs" Link="Views/Pages/Download/Comp/CompFavoritesMenu.cs" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Download/Comp/CompCategoryTags.cs" Link="Views/Pages/Download/Comp/CompCategoryTags.cs" />
+    <Compile Include="../../PCL.Launcher/ViewModels/Download/MyCompItemViewModel.cs" Link="ViewModels/Download/MyCompItemViewModel.cs" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Instance/LocalCompPageSupport.cs" Link="Views/Pages/Instance/LocalCompPageSupport.cs" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Instance/MyLocalModItem.cs" Link="Views/Pages/Instance/MyLocalModItem.cs" />
+    <AvaloniaXaml Include="../../PCL.Launcher/Views/Pages/Instance/MyLocalModItem.axaml" Link="Views/Pages/Instance/MyLocalModItem.axaml" />
+    <Compile Include="../../PCL.Launcher/Views/Pages/Instance/ResourceSwipeSelector.cs" Link="Views/Pages/Instance/ResourceSwipeSelector.cs" />
+    <Compile Include="../../PCL.Launcher/ViewModels/Instance/MyLocalModItemViewModel.cs" Link="ViewModels/Instance/MyLocalModItemViewModel.cs" />
+  </ItemGroup>
+</Project>

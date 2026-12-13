@@ -45,6 +45,12 @@ public sealed class PlatformArchitectureTest
         var allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "App/Essentials/PromoteService.cs",
+            // Portable storage roots, path identity, DPAPI and Unix vault permissions are low-level platform boundaries.
+            "App/Paths.cs",
+            "App/Configuration/ConfigurationPolicy.cs",
+            "App/Storage/PortablePathReference.cs",
+            "Utils/Secret/LegacyCredentialReader.cs",
+            "Utils/Secret/PasswordCredentialVault.cs",
             "IO/Files.cs",
             "IO/PipeComm.cs",
             "Minecraft/Java/Scanner/DefaultPathsScanner.cs",

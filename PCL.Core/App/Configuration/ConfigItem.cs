@@ -4,6 +4,7 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using PCL.Core.Utils.Exts;
+using PCL.Core.Utils.Secret;
 
 namespace PCL.Core.App.Configuration;
 
@@ -57,6 +58,22 @@ public class ConfigItem<TValue>(
     private IConfigProvider _Provider { get => field ??= ConfigService.GetProvider(Source); } = null!;
 
     private ConfigValueCache<TValue> _valueCache = new();
+    private int _policyRevision = ConfigurationPolicy.Revision;
+    private bool _vaultWasUnlocked;
+
+    private bool IsVaultLocked => Source == ConfigSource.SharedEncrypt && CredentialVaultService.IsEnabled && !CredentialVaultService.IsUnlocked;
+
+    private void EnsureFreshPolicy()
+    {
+        var revision = ConfigurationPolicy.Revision;
+        var unlocked = Source == ConfigSource.SharedEncrypt && !IsVaultLocked;
+        if (revision == _policyRevision && unlocked == _vaultWasUnlocked) return;
+        _valueCache.InvalidateAll();
+        _policyRevision = revision;
+        _vaultWasUnlocked = unlocked;
+    }
+
+    public void InvalidateCache() => _valueCache.InvalidateAll();
 
     /// <summary>
     /// 指定是否启用缓存。<br/>
@@ -67,7 +84,8 @@ public class ConfigItem<TValue>(
         get;
         set
         {
-            if (!field) _valueCache.InvalidateAll();
+            if (field == value) return;
+            _valueCache.InvalidateAll();
             field = value;
         }
     } = true;
@@ -103,7 +121,10 @@ public class ConfigItem<TValue>(
     /// <returns>已设置的配置值或默认值</returns>
     public TValue GetValue(object? argument = null)
     {
-        TValue? value = default; // 这个初始化是多余的，但是煞笔巨硬不初始化会报错
+        EnsureFreshPolicy();
+        if (IsVaultLocked) return DefaultValue;
+        if (ConfigurationPolicy.TryGetForced<TValue>(Key, Source, argument, out var forced)) return forced;
+        TValue? value = default;
         var exists = EnableCache && _valueCache.TryRead(out value, argument);
         var newValue = false;
         if (!exists)
@@ -137,6 +158,8 @@ public class ConfigItem<TValue>(
     /// <returns>是否成功设置值，若成功则为 <c>true</c></returns>
     public bool SetValue(TValue value, object? argument = null, bool forceNewValue = false, bool bypassCache = false)
     {
+        EnsureFreshPolicy();
+        if (IsVaultLocked || !ConfigurationPolicy.CanWrite(Key, Source, argument)) return false;
         var e = _TriggerEvent(ConfigEvent.Set, argument, value, isPreview: true);
         if (e is not null)
         {
@@ -171,6 +194,8 @@ public class ConfigItem<TValue>(
 
     public bool Reset(object? argument = null)
     {
+        EnsureFreshPolicy();
+        if (IsVaultLocked || !ConfigurationPolicy.CanWrite(Key, Source, argument)) return false;
         var e = _TriggerEvent(ConfigEvent.Reset, argument, null, isPreview: true);
         if (e is { Cancelled: true }) return false;
         _Provider.Delete(Key, argument);
@@ -181,6 +206,9 @@ public class ConfigItem<TValue>(
 
     public bool IsDefault(object? argument = null)
     {
+        EnsureFreshPolicy();
+        if (IsVaultLocked) return false;
+        if (ConfigurationPolicy.Current.TryGetForcedValue(Key, Source, argument, out _)) return false;
         var result = !_Provider.Exists(Key, argument);
         var e = _TriggerEvent(ConfigEvent.CheckDefault, argument, result);
         if (e is { NewValueReplacement: not null }) result = (bool)e.NewValueReplacement;
@@ -206,6 +234,8 @@ public class ConfigItem<TValue>(
     // 获取值，若未设置则返回 null
     private object? _GetValueOrNull(object? argument)
     {
+        if (IsVaultLocked) return null;
+        if (ConfigurationPolicy.TryGetForced<TValue>(Key, Source, argument, out var forced)) return forced;
         var exists = _Provider.GetValue<TValue>(Key, out var value, argument);
         return exists ? value : null;
     }
@@ -366,4 +396,7 @@ public interface ConfigItem
     /// 是否启用值缓存，默认为 <c>true</c>。设为 <c>false</c> 将清除已存在的缓存。
     /// </summary>
     public bool EnableCache { get; set; }
+
+    /// <summary>Discard cached values after credential or preset state changes.</summary>
+    public void InvalidateCache();
 }

@@ -1008,7 +1008,7 @@ public partial class PageInstanceCompResource
             var folder = Path.Combine(
                 instance.PathIndie,
                 LocalComp.GetPathNameByCompType(Comp.CompType.Mod));
-            PageDownloadCompDetail.SetCachedFolder(Comp.CompType.Mod, folder);
+            PCL.Navigation.ResourceSaveFolders.SetCachedFolder(Comp.CompType.Mod, folder);
             PageRouter.Navigate(
                 PageIds.Download,
                 SubPageIds.DownloadMod,
@@ -1102,7 +1102,7 @@ public partial class PageInstanceCompResource
             var folder = Path.Combine(
                 instance.PathIndie,
                 LocalComp.GetPathNameByCompType(_compType));
-            PageDownloadCompDetail.SetCachedFolder(_compType, folder);
+            PCL.Navigation.ResourceSaveFolders.SetCachedFolder(_compType, folder);
         }
 
         var subType = _compType switch

@@ -1,4 +1,6 @@
 using System.Collections.ObjectModel;
+using System.Threading;
+using PCL.Core.Utils.Secret;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App;
@@ -18,6 +20,34 @@ public partial class PageLoginProfileViewModel : ViewModelBase
 {
     private const string DefaultAuthServer = "https://littleskin.cn/api/yggdrasil";
 
+    private readonly Func<CancellationToken, Task<bool>> _unlockVault;
+    private readonly Func<bool> _isVaultUnlocked;
+    private readonly Func<CancellationToken, Task<IReadOnlyList<McProfile>>> _readProfiles;
+    private CancellationTokenSource? _reloadCancellation;
+    private int _reloadVersion;
+
+    public PageLoginProfileViewModel() : this(
+        ct => CredentialVaultService.EnsureUnlockedAsync(ct),
+        () => CredentialVaultService.IsUnlocked,
+        ct => Task.Run<IReadOnlyList<McProfile>>(() => { ProfileService.Load(); return ProfileService.Profiles; }, ct)) { }
+
+    public PageLoginProfileViewModel(Func<CancellationToken, Task<bool>> unlockVault, Func<bool> isVaultUnlocked,
+        Func<CancellationToken, Task<IReadOnlyList<McProfile>>> readProfiles)
+    {
+        _unlockVault = unlockVault;
+        _isVaultUnlocked = isVaultUnlocked;
+        _readProfiles = readProfiles;
+        IsVaultLocked = !isVaultUnlocked();
+    }
+
+    [ObservableProperty] public partial bool IsVaultLocked { get; set; }
+    [ObservableProperty] public partial bool IsReloading { get; set; }
+    public bool CanCreateProfile => !IsVaultLocked && !IsReloading && !IsProfileLoadFailed;
+    partial void OnIsVaultLockedChanged(bool value) => OnPropertyChanged(nameof(CanCreateProfile));
+    partial void OnIsReloadingChanged(bool value) => OnPropertyChanged(nameof(CanCreateProfile));
+    partial void OnIsProfileLoadFailedChanged(bool value) => OnPropertyChanged(nameof(CanCreateProfile));
+    [ObservableProperty] public partial bool IsProfileLoadFailed { get; set; }
+
     public ObservableCollection<ProfileItem> Profiles { get; } = [];
 
     [ObservableProperty] public partial bool ShowSelectHint { get; set; }
@@ -36,45 +66,70 @@ public partial class PageLoginProfileViewModel : ViewModelBase
     public event Action<GameLaunch.McLoginType>? LoginTypeRequested;
 
     [RelayCommand]
-    public async Task ReloadAsync()
-    {
-        LauncherCommon.Log("[Profile] 刷新档案列表");
-        var profiles = await RunAsync(ct => ProfileService.IsLoaded
-            ? Task.FromResult(ProfileService.Profiles.ToList())
-            : Task.Run(
-                () =>
-                {
-                    ProfileService.Load();
-                    return ProfileService.Profiles.ToList();
-                },
-                ct));
-        if (profiles is null)
-            return;
+    public Task ReloadAsync() => ReloadCoreAsync(true);
 
+    // Passive page refreshes must not display a password dialog at startup or after locking.
+    public Task RefreshVaultStateAsync() => ReloadCoreAsync(false);
+
+    [RelayCommand]
+    private Task UnlockVaultAsync() => ReloadAsync();
+
+    public void CancelReload()
+    {
+        _reloadVersion++;
+        _reloadCancellation?.Cancel();
+        _reloadCancellation = null;
+        IsReloading = false;
+    }
+
+    private void ShowLockedState()
+    {
+        IsVaultLocked = true;
+        Profiles.Clear();
+        ShowSelectHint = ShowCreateHint = ShowMicrosoftHint = IsProfileLoadFailed = false;
+        ProfilesUpdated?.Invoke();
+    }
+
+    private async Task ReloadCoreAsync(bool requestUnlock)
+    {
+        CancelReload();
+        var version = _reloadVersion;
+        using var cancellation = new CancellationTokenSource();
+        _reloadCancellation = cancellation;
+        IsReloading = true;
         try
         {
+            if (!_isVaultUnlocked())
+            {
+                ShowLockedState();
+                if (!requestUnlock || !await _unlockVault(cancellation.Token)) return;
+            }
+            cancellation.Token.ThrowIfCancellationRequested();
+            if (!_isVaultUnlocked()) { ShowLockedState(); return; }
+            var profiles = await _readProfiles(cancellation.Token);
+            cancellation.Token.ThrowIfCancellationRequested();
+            if (version != _reloadVersion) return;
+            if (!_isVaultUnlocked()) { ShowLockedState(); return; }
+            IsVaultLocked = false;
             Profiles.Clear();
-            foreach (var profile in profiles)
-                Profiles.Add(new ProfileItem(profile));
-            LauncherCommon.Log("[Profile] 档案列表刷新完成");
+            foreach (var profile in profiles) Profiles.Add(new ProfileItem(profile));
+            var isEmpty = Profiles.Count == 0;
+            ShowSelectHint = !isEmpty && !States.Hint.LaunchWithProfile;
+            ShowCreateHint = isEmpty;
+            ShowMicrosoftHint = isEmpty && (!AccountPolicy.CanCreateOffline || !AccountPolicy.CanCreateThirdParty);
+            if (isEmpty) States.Hint.LaunchWithProfile = true;
+            ProfilesUpdated?.Invoke();
         }
+        catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            LauncherCommon.Log(
-                ex,
-                Lang.Text("Launch.Account.Profile.Error.Read"),
-                LauncherLogLevel.Feedback,
+            ShowLockedState();
+            LauncherCommon.Log(ex, Lang.Text("Launch.Account.Profile.Error.Read"), LauncherLogLevel.Feedback,
                 userSummary: Lang.Text("Launch.Account.Profile.Error.Read"));
         }
         finally
         {
-            var isEmpty = Profiles.Count == 0;
-            ShowSelectHint = !isEmpty && !States.Hint.LaunchWithProfile;
-            ShowMicrosoftHint = isEmpty;
-            ShowCreateHint = isEmpty;
-            if (isEmpty)
-                States.Hint.LaunchWithProfile = true;
-            ProfilesUpdated?.Invoke();
+            if (version == _reloadVersion) { _reloadCancellation = null; IsReloading = false; }
         }
     }
 
@@ -83,7 +138,13 @@ public partial class PageLoginProfileViewModel : ViewModelBase
     {
         try
         {
-            var includeOthers = PageInstanceSetupViewModel.CanCreateOtherProfile();
+            if (IsReloading) return;
+            if (!_isVaultUnlocked())
+            {
+                await ReloadAsync();
+                if (IsVaultLocked) return;
+            }
+            var includeOthers = AccountPolicy.CanCreateOffline && AccountPolicy.CanCreateThirdParty;
             var options = new List<DialogOption>
             {
                 new()
@@ -272,7 +333,18 @@ public sealed class ProfileItem
 
     public string Username => Profile.UserName;
 
-    public string Info => LaunchLoginHelper.GetProfileInfo(Profile);
+    public string Info
+    {
+        get
+        {
+            var info = LaunchLoginHelper.GetProfileInfo(Profile);
+            if (Profile.ProfileType != ProfileType.Microsoft) return info;
+            var expiry = Profile.IsExpired ? Lang.Text("Launch.Account.Token.Expired")
+                : Profile.ExpiresAt is { } at ? Lang.Text("Launch.Account.Token.ExpiresAt", at.ToLocalTime().ToString("g"))
+                : Lang.Text("Launch.Account.Token.ExpiryUnknown");
+            return $"{info} · {expiry} · {Lang.Text(Profile.EffectiveRefreshCapability == RefreshCapability.RefreshToken ? "Launch.Account.Token.Refreshable" : "Launch.Account.Token.AccessOnly")}";
+        }
+    }
 
     public string Logo { get; }
 

@@ -56,6 +56,7 @@ public partial class PageInstanceLeftViewModel : ViewModelBase
     public static void SetCurrentInstance(McInstance? instance)
     {
         CurrentInstance = instance;
+        PCL.Launcher.Contracts.InstanceContext.CurrentInstance = instance;
     }
 
     public static McInstance? ResolveInstance()
@@ -86,6 +87,7 @@ public partial class PageInstanceLeftViewModel : ViewModelBase
             if (!ReferenceEquals(CurrentInstance, instance))
                 IsRefreshed = false;
             CurrentInstance = instance;
+        PCL.Launcher.Contracts.InstanceContext.CurrentInstance = instance;
         }
         else if (CurrentInstance is null)
         {
@@ -275,7 +277,7 @@ public partial class PageInstanceLeftViewModel : ViewModelBase
                         PageIds.InstanceSetup,
                         SubPageIds.VersionSetup,
                         targetInstance));
-            if (PageRouter.CurrentPage is PageInstanceSetup setup)
+            if (PageRouter.CurrentPage is PCL.Views.Pages.Setup.ISetupResetPage setup)
                 setup.Reset();
             return true;
         }

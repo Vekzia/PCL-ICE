@@ -3,12 +3,13 @@ using PCL.Core.Logging;
 using PCL.Navigation;
 using PCL.UI.Controls;
 using PCL.Views.Pages;
-using PCL.Views.Pages.Tools;
+using PCL.Launcher.Contracts;
+using PCL.Core.UI;
 
 namespace PCL.UI.Bridges;
 
 /// <summary>自定义事件涉及的页面/工具操作。</summary>
-public sealed class EventUiBridge : IEventUi
+public sealed class EventUiBridge(IEnumerable<IUtilityActions> utilityActions) : IEventUi
 {
     public bool RefreshPage()
     {
@@ -24,12 +25,12 @@ public sealed class EventUiBridge : IEventUi
 
     public void ShowDailyFortune()
     {
-        PageToolsTest.ShowDailyFortune();
+        foreach (var actions in utilityActions) actions.ShowDailyFortune();
     }
 
     public void ClearTrash()
     {
-        PageToolsTest.ClearTrash();
+        foreach (var actions in utilityActions) actions.ClearTrash();
     }
 
     public void SwitchPage(string pageType, string? subType)
@@ -70,20 +71,17 @@ public sealed class EventUiBridge : IEventUi
 
     public void StartCustomDownload(string url, string savePath, string? fileName)
     {
-        _ = PageToolsTest.StartCustomDownloadAsync(url, fileName, savePath);
+        foreach (var actions in utilityActions) _ = actions.StartCustomDownloadAsync(url, fileName, savePath);
     }
 
     public void OpenHelp(string location)
     {
         try
         {
-            var title = PageHelpDetail.ReadTitle(location);
-            LauncherCommon.RunInUiWait(() => PageRouter.Navigate(
-                new PageRoute(
-                    PageIds.HelpDetail,
-                    null,
-                    location,
-                    string.IsNullOrEmpty(title) ? null : title)));
+            if (HelpFeatures.Current is { } help)
+                help.Open(location);
+            else
+                LogWrapper.Info("UI", "帮助模块未安装，已跳过打开帮助。");
         }
         catch (Exception ex)
         {

@@ -7,7 +7,7 @@ using PCL.Views.Pages.Download;
 
 namespace PCL.UI.Install;
 
-internal static class McInstallFlow
+public static class McInstallFlow
 {
     public static Loading.LoaderCombo<string>? TryStart(
         McInstallRequest request,

@@ -18,7 +18,7 @@ namespace PCL.Views.Shell;
 /// 主窗口右下角的快捷按钮组：更新重启、返回顶部、任务管理、愚人节、关闭游戏、游戏日志、背景音乐。 每个按钮通过
 /// <see cref="MyExtraButton.showCheck" /> 按实时状态显隐，状态在页面切换与定时轮询时刷新。
 /// </summary>
-public sealed class ExtraButtonsPanel : StackPanel
+public sealed class ExtraButtonsPanel : StackPanel, IQuickActionPanel
 {
     private static readonly TimeSpan StateRefreshInterval = TimeSpan.FromSeconds(1d);
 
@@ -39,6 +39,8 @@ public sealed class ExtraButtonsPanel : StackPanel
     public ExtraButtonsPanel()
     {
         Current = this;
+        QuickActionPanel.Attach(this);
+        PCL.Launcher.Contracts.ShellEvents.QuickActionsRefreshRequested += RefreshAllStates;
         Orientation = Orientation.Vertical;
         Spacing = 0d;
         HorizontalAlignment = HorizontalAlignment.Right;

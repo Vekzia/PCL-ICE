@@ -1,3 +1,4 @@
+using PCL.Core.App.Branding;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Threading;
@@ -22,9 +23,9 @@ public partial class PageSetupLauncherLanguage : MyPageRight, ISetupResetPage
 
         ViewModel.ReloadRequested += OnReloadRequested;
         BtnTranslateWebsite.Click += (_, _) =>
-            Basics.OpenPath("https://translate.pclc.cc/projects/pcl-ce/");
+            Basics.OpenPath(EndpointCatalog.Current.Translation.AbsoluteUri);
         BtnSubmitPullRequest.Click += (_, _) =>
-            Basics.OpenPath("https://github.com/PCL-Community/PCL-CE/pulls");
+            Basics.OpenPath(EndpointCatalog.Current.PullRequests.AbsoluteUri);
 
         Loaded += (_, _) =>
         {

@@ -22,17 +22,18 @@ public sealed partial class LocalizationService
     public const string FormatCultureFollowLanguage = "ui-language";
 
     /// <summary>默认语言，也是语言资源的完整兜底。</summary>
-    public const string DefaultLanguageCode = "zh-CN";
+    public const string DefaultLanguageCode = "en-US";
 
     private static readonly LocalizationLanguage _DefaultLanguage = new(
         DefaultLanguageCode,
-        "简体中文（中国大陆）",
-        "zh-CN",
-        LocalizationFontProfile.SimplifiedChinese);
+        "English (US)",
+        "en-US",
+        LocalizationFontProfile.English);
 
     private static bool _isLanguageResourcesApplied;
-    private static CultureInfo _systemFormatCulture = CultureInfo.CurrentCulture;
-    private static CultureInfo _systemUiCulture = CultureInfo.CurrentUICulture;
+    // 在第一次应用 UI 文化前记录系统设置；早期应用资源后再捕获会把 auto 固定为已选择的语言。
+    private static readonly CultureInfo _systemFormatCulture = CultureInfo.CurrentCulture;
+    private static readonly CultureInfo _systemUiCulture = CultureInfo.CurrentUICulture;
 
     /// <summary>当前 UI 语言。</summary>
     public static LocalizationLanguage CurrentLanguage { get; private set; } = _DefaultLanguage;
@@ -44,9 +45,9 @@ public sealed partial class LocalizationService
     /// <summary>受支持的 UI 语言。</summary>
     public static IReadOnlyList<LocalizationLanguage> SupportedLanguages { get; } =
     [
-        _DefaultLanguage,
+        new("zh-CN", "简体中文（中国大陆）", "zh-CN", LocalizationFontProfile.SimplifiedChinese),
         new("zh-TW", "繁體中文（台灣）", "zh-TW", LocalizationFontProfile.TraditionalChinese),
-        new("en-US", "English (US)", "en-US", LocalizationFontProfile.English),
+        _DefaultLanguage,
         new("en-GB", "English (United Kingdom)", "en-GB", LocalizationFontProfile.English),
         new("ja-JP", "日本語（日本）", "ja-JP", LocalizationFontProfile.Japanese),
         new("fr-FR", "Français (France)", "fr-FR", LocalizationFontProfile.Other),
@@ -71,8 +72,6 @@ public sealed partial class LocalizationService
     [LifecycleStart]
     private static void _Start()
     {
-        _systemFormatCulture = CultureInfo.CurrentCulture;
-        _systemUiCulture = CultureInfo.CurrentUICulture;
         ApplyFromConfig();
     }
 
@@ -181,14 +180,18 @@ public sealed partial class LocalizationService
             Config.Preference.Localization.FormatCulture = normalizedFormatCultureCode;
     }
 
-    private static LocalizationLanguage _ResolveSystemLanguage()
+    private static LocalizationLanguage _ResolveSystemLanguage() => ResolveSystemLanguage(_systemUiCulture);
+
+    /// <summary>解析系统 UI 文化；区域变体优先匹配完整语言，其次匹配已支持的同语种资源。</summary>
+    internal static LocalizationLanguage ResolveSystemLanguage(CultureInfo systemUiCulture)
     {
-        var systemLanguage = _NormalizeCultureCode(_systemUiCulture.Name);
+        ArgumentNullException.ThrowIfNull(systemUiCulture);
+        var systemLanguage = _NormalizeCultureCode(systemUiCulture.Name);
         var exact = SupportedLanguages.FirstOrDefault(language =>
             string.Equals(language.Code, systemLanguage, StringComparison.OrdinalIgnoreCase));
         if (exact is not null) return exact;
 
-        var neutral = _systemUiCulture.TwoLetterISOLanguageName;
+        var neutral = systemUiCulture.TwoLetterISOLanguageName;
         return SupportedLanguages.FirstOrDefault(language =>
                 language.Code.StartsWith(neutral + "-", StringComparison.OrdinalIgnoreCase))
             ?? _DefaultLanguage;
@@ -250,7 +253,8 @@ public sealed partial class LocalizationService
         if (backend is null)
         {
             _ApplyCultures(uiCulture, formatCulture);
-            _isLanguageResourcesApplied = true;
+            // 早期尚无资源后端时仅同步文化；后端就绪后仍需真正加载字典。
+            _isLanguageResourcesApplied = false;
             return;
         }
 
